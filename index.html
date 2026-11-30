@@ -4162,41 +4162,13 @@ body { font-variant-numeric: tabular-nums; }
             </button>
           </div>
           <div class="flex items-center gap-2 text-[11px] font-mono-code text-emerald-300">
-            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30">Fri, Nov 27 • 🌅 Pulse 1 Armed (11-Game NBA Cup Slate • 4 Openers)</span>
+            <span id="briefTodayStatusBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30">Mon, Nov 30 • ⚡ Live Slate Armed</span>
           </div>
         </div>
 
         <div id="briefTodayPanel" class="space-y-4 mb-6">
-          <div class="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-slate-900 via-[#0d1d18] to-slate-950 p-5">
-            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-4">
-              <div>
-                <div class="text-[11px] font-mono-code uppercase tracking-wider text-emerald-300 mb-1">SharpSlate™ Morning Intelligence • Fri, Nov 27, 2026</div>
-                <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">Black Friday NBA Cup: 11 Games, 4 Early Opener Monopolies</h2>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-3xl">Every NBA team is rested off Thanksgiving (zero B2Bs). Five-Lens v8.6 isolates 4 confirmed multi-week injury monopolies at 5 AM opener value while holding Cade Cunningham (knee Q / -10.5), Nikola Jokić (-9.5 gate), Tyrese Maxey (Embiid/Brown Q), Giannis (Probable / Anunoby DTD), and Podziemski (POR -8.5) safely at 0.00u.</p>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono-code text-xs font-extrabold">4 NBA Opener Locks (5.0u)</span>
-                <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-300 font-mono-code text-xs font-extrabold">5 Bubble Holds (0.00u)</span>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4 text-xs">
-              <div class="rounded-xl bg-slate-950/80 border border-emerald-500/30 p-3.5 space-y-1">
-                <div class="flex items-center justify-between gap-2"><strong class="text-white">1. Jaden McDaniels (MIN vs MEM)</strong><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono-code font-bold">O23.5 P+R (-115) • 1.5u</span></div>
-                <p class="text-slate-300">Edwards &amp; DiVincenzo OUT (42 P+R Wed, 44 P+R Mon); MEM missing 4 frontcourt/wing pieces in tight -3.5 Cup clash (60.4% True Win).</p>
-              </div>
-              <div class="rounded-xl bg-slate-950/80 border border-emerald-500/30 p-3.5 space-y-1">
-                <div class="flex items-center justify-between gap-2"><strong class="text-white">2. Scottie Barnes (TOR vs BKN)</strong><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono-code font-bold">O24.5 PTS (-115) • 1.5u</span></div>
-                <p class="text-slate-300">Kawhi Leonard &amp; RJ Barrett OUT; TOR rested 3 full days since Monday vs 4-13 BKN bottom-6 paint defense (58.6% True Win).</p>
-              </div>
-              <div class="rounded-xl bg-slate-950/80 border border-sky-500/30 p-3.5 space-y-1">
-                <div class="flex items-center justify-between gap-2"><strong class="text-white">3. Darius Garland (LAC vs NOP)</strong><span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono-code font-bold">O20.5 PTS (-112) • 1.0u</span></div>
-                <p class="text-slate-300">Beal &amp; Miller OUT; Herb Jones shadows Ingram, leaving rookie Jeremiah Fears on Garland in 230.5-total pace-up spot (58.2% True Win).</p>
-              </div>
-              <div class="rounded-xl bg-slate-950/80 border border-emerald-500/30 p-3.5 space-y-1">
-                <div class="flex items-center justify-between gap-2"><strong class="text-white">4. Deni Avdija (POR @ GSW)</strong><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono-code font-bold">O24.5 PTS (-110) • 1.0u</span></div>
-                <p class="text-slate-300">Sharpe &amp; Morant OUT; POR (2-1 Cup) pushes point differential after Avdija's 33/12/7 Wed vs 4-star-depleted GSW (57.9% True Win).</p>
-              </div>
-            </div>
+          <div class="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-slate-900 via-[#0d1d18] to-slate-950 p-5 text-xs text-slate-300">
+            Loading today's live intelligence brief...
           </div>
         </div>
         <div class="glass-card rounded-2xl p-5 border-t-4 border-t-teal-400 space-y-5">
@@ -13982,6 +13954,66 @@ updateBetSlipCartWidget();
       }
     };
 
+        function renderBriefTodayPanel() {
+      const panel = document.getElementById('briefTodayPanel');
+      const badge = document.getElementById('briefTodayStatusBadge');
+      const isNfl = state && state.activeSport === 'NFL';
+      const propsList = (state && Array.isArray(state.props)) ? state.props : [];
+      const bubbleList = (state && Array.isArray(state.bubbleWatchlist)) ? state.bubbleWatchlist : [];
+      const matchupsList = (typeof SLATE_MATCHUPS !== 'undefined' && Array.isArray(SLATE_MATCHUPS)) ? SLATE_MATCHUPS : [];
+      const totalUnits = propsList.reduce((acc, p) => acc + (parseFloat(p.units) || 0), 0).toFixed(1);
+      const dateStr = (typeof CURRENT_SLATE_DATE === 'string' && CURRENT_SLATE_DATE) ? CURRENT_SLATE_DATE : '2026-11-30';
+      const dObj = new Date(dateStr + 'T12:00:00');
+      const shortDate = isNaN(dObj.getTime()) ? dateStr : dObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      const fullDate = isNaN(dObj.getTime()) ? dateStr : dObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      const activeWave = (propsList[0] && propsList[0].timing) ? propsList[0].timing : '⚡ Live Slate Lock';
+
+      if (badge) {
+        badge.textContent = isNfl
+          ? `NFL Week 12 • ${activeWave} (${matchupsList.length} Games • ${propsList.length} Locks)`
+          : `${shortDate} • ${activeWave} (${matchupsList.length}-Game Slate • ${propsList.length} Locks)`;
+      }
+      if (!panel) return;
+
+      const cardsHtml = propsList.map((p, idx) => {
+        const oddsNum = Number(p.baseOdds);
+        const oddsStr = !isNaN(oddsNum) ? (oddsNum > 0 ? `+${oddsNum}` : `${oddsNum}`) : (p.baseOdds || '-110');
+        const sideShort = p.side === 'UNDER' ? 'U' : 'O';
+        const noteText = p.preTipNote || p.epmSummary || p.lens1 || '';
+        const borderCls = p.side === 'UNDER' ? 'border-rose-500/30' : (idx % 3 === 2 ? 'border-sky-500/30' : 'border-emerald-500/30');
+        const pillCls = p.side === 'UNDER' ? 'bg-rose-500/20 text-rose-300' : (idx % 3 === 2 ? 'bg-sky-500/20 text-sky-300' : 'bg-emerald-500/20 text-emerald-300');
+        return `
+          <div class="rounded-xl bg-slate-950/80 border ${borderCls} p-3.5 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-white">${idx + 1}. ${p.player} (${p.team} vs ${p.opp})</strong>
+              <span class="px-2 py-0.5 rounded ${pillCls} font-mono-code font-bold">${sideShort}${p.line} ${p.stat} (${oddsStr}) • ${Number(p.units || 0).toFixed(1)}u</span>
+            </div>
+            <p class="text-slate-300">${noteText} (${p.trueProb}% True Win).</p>
+          </div>
+        `;
+      }).join('');
+
+      const bubbleNames = bubbleList.slice(0, 5).map(b => `${b.player} (${b.stat})`).join(', ');
+      panel.innerHTML = `
+        <div class="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-slate-900 via-[#0d1d18] to-slate-950 p-5">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-4">
+            <div>
+              <div class="text-[11px] font-mono-code uppercase tracking-wider text-emerald-300 mb-1">SharpSlate™ Morning Intelligence • ${fullDate}</div>
+              <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">${isNfl ? 'NFL Week 12 MNF Lock' : `${shortDate} Slate: ${matchupsList.length} Games, ${propsList.length} High-Conviction Locks`}</h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-3xl">Five-Lens ${isNfl ? 'Gridiron v4.6' : 'v8.6'} isolates ${propsList.length} active ${isNfl ? 'NFL' : 'NBA'} plays (${totalUnits}u total) while holding ${bubbleList.length} situational/injury-watch candidates (${bubbleNames || 'none'}) safely at 0.00u.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono-code text-xs font-extrabold">${propsList.length} ${isNfl ? 'NFL' : 'NBA'} Locks (${totalUnits}u)</span>
+              <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-300 font-mono-code text-xs font-extrabold">${bubbleList.length} Bubble Holds (0.00u)</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4 text-xs">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
     function renderRecapTab() {
       const selEl = document.getElementById('recapDateSelect');
       const selectedDate = (selEl && selEl.value) || '2026-11-25';
@@ -15435,6 +15467,7 @@ updateBetSlipCartWidget();
       renderVipPropsBoard();
       renderBubbleWatchlist();
       renderParlaysTab();
+      renderBriefTodayPanel();
       renderRecapTab();
     }
 
