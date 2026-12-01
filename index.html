@@ -12597,6 +12597,7 @@ updateBetSlipCartWidget();
       state.ledger = deduplicateLedgerArray(state.ledger);
       if (typeof window.renderBankrollEquityAndClvDonut === 'function') window.renderBankrollEquityAndClvDonut();
       const tbody = document.getElementById('ledgerTableBody');
+      if (!tbody) return;
 
       const isRowPotd = (r) => r.category === 'POTD' || !!r.isPotd || String(r.player || '').includes('Pick of the Day') || ['led-nov13-wagner-potd', 'led-nov12-maxey', 'led-nov11-sengun', 'led-nov10-wagner', 'led-nov9-sengun', 'led-nov8-reaves', 'led-nov7-towns', 'led-nov6-reaves', 'led-nov5-1', 'led-1', 'led-14', 'led-20'].includes(r.id);
       const straightRows = state.ledger.filter(r => ['STRAIGHT', 'POTD'].includes(r.category || 'STRAIGHT'));
@@ -16977,12 +16978,12 @@ updateBetSlipCartWidget();
       });
 
       // Mode switcher buttons
-      document.getElementById('modeBtnVip').addEventListener('click', () => { state.viewMode = 'VIP'; renderModeUI(); showToast('Switched to Full VIP Subscriber View'); });
-      document.getElementById('modeBtnFree').addEventListener('click', () => { state.viewMode = 'FREE'; renderModeUI(); showToast('Switched to Free Visitor Paywall Demo'); });
-      document.getElementById('modeBtnAdmin').addEventListener('click', () => { state.viewMode = 'ADMIN'; renderModeUI(); switchTab('admin'); showToast('Opened Creator Admin & Daily Update Studio'); });
+      document.getElementById('modeBtnVip')?.addEventListener('click', () => { state.viewMode = 'VIP'; renderModeUI(); showToast('Switched to Full VIP Subscriber View'); });
+      document.getElementById('modeBtnFree')?.addEventListener('click', () => { state.viewMode = 'FREE'; renderModeUI(); showToast('Switched to Free Visitor Paywall Demo'); });
+      document.getElementById('modeBtnAdmin')?.addEventListener('click', () => { state.viewMode = 'ADMIN'; renderModeUI(); switchTab('admin'); showToast('Opened Creator Admin & Daily Update Studio'); });
 
       // Global Bookmaker & Unit Input
-      document.getElementById('globalBookSelect').addEventListener('change', e => {
+      document.getElementById('globalBookSelect')?.addEventListener('change', e => {
         state.selectedBook = e.target.value;
         renderVipPropsBoard();
         renderAuditorTab();
@@ -16990,7 +16991,7 @@ updateBetSlipCartWidget();
         showToast(`Recalculated all edges & alt lines for ${state.selectedBook}`);
       });
 
-      document.getElementById('unitDollarInput').addEventListener('input', e => {
+      document.getElementById('unitDollarInput')?.addEventListener('input', e => {
         state.unitDollar = Math.max(1, parseFloat(e.target.value) || 25);
         savePersonalBankrollSettings();
         renderVipPropsBoard();
@@ -17000,11 +17001,11 @@ updateBetSlipCartWidget();
         renderMyPlacedBetsTab();
       });
 
-      document.getElementById('bankrollDollarInput').addEventListener('input', e => {
+      document.getElementById('bankrollDollarInput')?.addEventListener('input', e => {
         applyPersonalBankrollChange(parseFloat(e.target.value) || 2500, true);
       });
 
-      document.getElementById('kellyFractionSelect').addEventListener('change', e => {
+      document.getElementById('kellyFractionSelect')?.addEventListener('change', e => {
         state.kellyFraction = parseFloat(e.target.value) || 0.25;
         savePersonalBankrollSettings();
         renderVipPropsBoard();
@@ -17142,8 +17143,8 @@ updateBetSlipCartWidget();
       const clearBar = document.getElementById('myBetsClearConfirmBar');
       if (clearBtn && clearBar) {
         clearBtn.addEventListener('click', () => clearBar.classList.toggle('hidden'));
-        document.getElementById('myBetsConfirmClearNoBtn').addEventListener('click', () => clearBar.classList.add('hidden'));
-        document.getElementById('myBetsConfirmClearYesBtn').addEventListener('click', () => {
+        document.getElementById('myBetsConfirmClearNoBtn')?.addEventListener('click', () => clearBar.classList.add('hidden'));
+        document.getElementById('myBetsConfirmClearYesBtn')?.addEventListener('click', () => {
           state.myPlacedBets = [];
           saveMyPlacedBets();
           clearBar.classList.add('hidden');
@@ -17253,24 +17254,24 @@ updateBetSlipCartWidget();
       }, 1000);
 
       // Automated Injury Sync & Modal Controls
-      document.getElementById('fireWebhookAlertBtn').addEventListener('click', () => {
+      document.getElementById('fireWebhookAlertBtn')?.addEventListener('click', () => {
         runPreTipSlateRecheck();
       });
 
       const injModal = document.getElementById('injuryFeedModal');
-      document.getElementById('openInjuryFeedModalBtn').addEventListener('click', () => {
+      document.getElementById('openInjuryFeedModalBtn')?.addEventListener('click', () => {
         const ta = document.getElementById('liveInjuryListTextarea');
         if (ta) ta.value = serializeInjuryFeed(liveInjuryFeed);
         injModal.classList.remove('hidden');
         injModal.classList.add('flex');
       });
 
-      document.getElementById('closeInjuryFeedModalBtn').addEventListener('click', () => {
+      document.getElementById('closeInjuryFeedModalBtn')?.addEventListener('click', () => {
         injModal.classList.add('hidden');
         injModal.classList.remove('flex');
       });
 
-      document.getElementById('pullEspnInjuriesNowBtn').addEventListener('click', async () => {
+      document.getElementById('pullEspnInjuriesNowBtn')?.addEventListener('click', async () => {
         const pulled = await fetchEspnLeagueInjuries();
         if (pulled && pulled.length > 0) {
           const existingMap = new Map(liveInjuryFeed.map(i => [i.player.toLowerCase(), i]));
@@ -17282,7 +17283,7 @@ updateBetSlipCartWidget();
         showToast(`Pulled ${liveInjuryFeed.length} injury records & auto-corrected slate!`);
       });
 
-      document.getElementById('applyCustomInjuryListBtn').addEventListener('click', () => {
+      document.getElementById('applyCustomInjuryListBtn')?.addEventListener('click', () => {
         const raw = document.getElementById('liveInjuryListTextarea').value;
         const parsed = parseInjuryTextarea(raw);
         if (parsed.length > 0) {
@@ -17295,7 +17296,7 @@ updateBetSlipCartWidget();
       });
 
             // Rerun 10,000 Monte Carlo button
-      document.getElementById('rerunMonteCarloBtn').addEventListener('click', () => {
+      document.getElementById('rerunMonteCarloBtn')?.addEventListener('click', () => {
         renderAuditorTab();
         showToast('Executed 10,000 fresh Monte Carlo trials!');
       });
@@ -17505,13 +17506,13 @@ updateBetSlipCartWidget();
         ctx.fillText(fTxt, (W - fw) / 2, H - 36);
       }
 
-      document.getElementById('closeSlipGraphicModalBtn').addEventListener('click', () => {
+      document.getElementById('closeSlipGraphicModalBtn')?.addEventListener('click', () => {
         const m = document.getElementById('slipGraphicModal');
         m.classList.add('hidden');
         m.classList.remove('flex');
       });
 
-      document.getElementById('downloadSlipPngBtn').addEventListener('click', () => {
+      document.getElementById('downloadSlipPngBtn')?.addEventListener('click', () => {
         const canvas = document.getElementById('shareableSlipCanvas');
         const link = document.createElement('a');
         link.download = 'alphaprop_vip_syndicate_slip.png';
@@ -17520,7 +17521,7 @@ updateBetSlipCartWidget();
         showToast('Downloaded VIP Syndicate Bet Slip (.PNG)!');
       });
 
-      document.getElementById('copySyndicateXTextBtn').addEventListener('click', () => {
+      document.getElementById('copySyndicateXTextBtn')?.addEventListener('click', () => {
         const combOdds = (document.getElementById('altCombinedOdds')?.textContent || '+135');
         const combProb = (document.getElementById('altCombinedTrueProb')?.textContent || '62.8%');
         const text = [
@@ -17546,7 +17547,7 @@ updateBetSlipCartWidget();
         };
       }
 
-      document.getElementById('downloadTodaySlateJsonBtn').addEventListener('click', () => {
+      document.getElementById('downloadTodaySlateJsonBtn')?.addEventListener('click', () => {
         const payload = generateTodaySlatePayload();
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
@@ -17556,7 +17557,7 @@ updateBetSlipCartWidget();
         showToast('Downloaded today_slate.json ready for hosting!');
       });
 
-      document.getElementById('copyTodaySlateJsonBtn').addEventListener('click', () => {
+      document.getElementById('copyTodaySlateJsonBtn')?.addEventListener('click', () => {
         const payload = generateTodaySlatePayload();
         copyTextToClipboard(JSON.stringify(payload, null, 2), 'Copied today_slate.json to clipboard (paste into GitHub Gist or JSONBin)!');
       });
@@ -17602,7 +17603,7 @@ updateBetSlipCartWidget();
       loadRemoteSlateFeed();
 
       // Download team_epm_config.json & GitHub Actions 4:00 AM ETL workflow
-      document.getElementById('downloadEpmConfigJsonBtn').addEventListener('click', () => {
+      document.getElementById('downloadEpmConfigJsonBtn')?.addEventListener('click', () => {
         const cfg = {
           updated_at: '2026-11-04T04:00:00Z',
           pipeline: 'AlphaProp Nightly 4AM EPM & Referee ETL v2.0',
@@ -17618,7 +17619,7 @@ updateBetSlipCartWidget();
         showToast('Downloaded team_epm_config.json!');
       });
 
-      document.getElementById('downloadGithubActionYmlBtn').addEventListener('click', () => {
+      document.getElementById('downloadGithubActionYmlBtn')?.addEventListener('click', () => {
         const yml = [
           'name: Nightly 4AM NBA EPM & Referee ETL Pipeline',
           'on:',
@@ -17804,13 +17805,13 @@ updateBetSlipCartWidget();
         });
       });
 
-      document.getElementById('minProbSlider').addEventListener('input', e => {
+      document.getElementById('minProbSlider')?.addEventListener('input', e => {
         state.minProb = parseInt(e.target.value, 10);
         document.getElementById('minProbValueLabel').textContent = `${state.minProb}%`;
         renderVipPropsBoard();
       });
 
-      document.getElementById('propSearchInput').addEventListener('input', e => {
+      document.getElementById('propSearchInput')?.addEventListener('input', e => {
         state.searchQuery = e.target.value;
         renderVipPropsBoard();
       });
@@ -18055,7 +18056,7 @@ updateBetSlipCartWidget();
       });
 
       // Auditor controls
-      document.getElementById('auditPlayerSelect').addEventListener('change', e => {
+      document.getElementById('auditPlayerSelect')?.addEventListener('change', e => {
         state.selectedAuditId = e.target.value;
         renderAuditorTab();
       });
@@ -18102,7 +18103,7 @@ updateBetSlipCartWidget();
         }
       });
 
-      document.getElementById('resetAuditModifiersBtn').addEventListener('click', () => {
+      document.getElementById('resetAuditModifiersBtn')?.addEventListener('click', () => {
         ['modLineupDelta', 'modGobertRule', 'modUsageVacuum', 'modFoulTrouble', 'modEpmAdvantage', 'modEpmStopper', 'modReturnCap', 'modPgGravityTax', 'modAltitudeDeadLegs', 'modFoulCascade', 'modClutchFtHook'].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.checked = false;
@@ -18120,18 +18121,18 @@ updateBetSlipCartWidget();
       });
 
       // Parlay template selectors
-      document.getElementById('sgpTemplateSelect').addEventListener('change', e => {
+      document.getElementById('sgpTemplateSelect')?.addEventListener('change', e => {
         state.selectedSgpIdx = parseInt(e.target.value, 10) || 0;
         renderParlaysTab();
       });
 
-      document.getElementById('moonshotTemplateSelect').addEventListener('change', e => {
+      document.getElementById('moonshotTemplateSelect')?.addEventListener('change', e => {
         state.selectedMoonshotKey = e.target.value;
         renderParlaysTab();
       });
 
       // Player Availability Status change delegation on VIP Props Grid
-      document.getElementById('vipPropsGrid').addEventListener('change', e => {
+      document.getElementById('vipPropsGrid')?.addEventListener('change', e => {
         const statusSel = e.target.closest('.player-status-select');
         if (!statusSel) return;
         const pid = statusSel.getAttribute('data-status-id');
@@ -18186,11 +18187,11 @@ updateBetSlipCartWidget();
         }, 300);
       }
 
-      document.getElementById('runPreTipRecheckBtn').addEventListener('click', runPreTipSlateRecheck);
-      document.getElementById('refreshPreTipNowBtn').addEventListener('click', runPreTipSlateRecheck);
+      document.getElementById('runPreTipRecheckBtn')?.addEventListener('click', runPreTipSlateRecheck);
+      document.getElementById('refreshPreTipNowBtn')?.addEventListener('click', runPreTipSlateRecheck);
 
       // Parlay Tally Toggle (OFF by default)
-      document.getElementById('includeParlaysToggle').addEventListener('change', e => {
+      document.getElementById('includeParlaysToggle')?.addEventListener('change', e => {
         state.includeParlaysInTotals = e.target.checked;
         renderLedgerTab();
         showToast(state.includeParlaysInTotals
@@ -18199,7 +18200,7 @@ updateBetSlipCartWidget();
       });
 
       // Copy Daily VIP Drop for Discord / Telegram / Substack
-      document.getElementById('exportSubscriberPostBtn').addEventListener('click', () => {
+      document.getElementById('exportSubscriberPostBtn')?.addEventListener('click', () => {
         const lines = [
           `🏀 ${state.saasConfig.brandName} — DAILY 5-LENS v11.2 VIP BRIEFING (WED, NOV. 18, 2026 • 12-GAME SLATE) 🏀`,
           `📊 Cumulative Verified Bankroll: +92.57u (+$8,524 @ $100/u) • ⭐ Pick of the Day: 16-2 (88.9% • +17.19u) | Tue Recap (+1.13u): Both 4-Leg SGPs Swept 8/8 ✅, Grimes 10 3PM (+105 & +215) ✅!`,
@@ -18247,12 +18248,12 @@ updateBetSlipCartWidget();
       }
 
       // Ledger controls
-      document.getElementById('ledgerFilterSelect').addEventListener('change', e => {
+      document.getElementById('ledgerFilterSelect')?.addEventListener('change', e => {
         state.ledgerFilter = e.target.value;
         renderLedgerTab();
       });
 
-      document.getElementById('ledgerSortSelect').addEventListener('change', e => {
+      document.getElementById('ledgerSortSelect')?.addEventListener('change', e => {
         state.ledgerSort = e.target.value;
         renderLedgerTab();
       });
@@ -18279,7 +18280,7 @@ updateBetSlipCartWidget();
         });
       });
 
-      document.getElementById('addLedgerRowBtn').addEventListener('click', () => {
+      document.getElementById('addLedgerRowBtn')?.addEventListener('click', () => {
         const date = document.getElementById('newLedgerDate').value.trim() || '2026-11-04';
         const player = document.getElementById('newLedgerPlayer').value.trim();
         const prop = document.getElementById('newLedgerProp').value.trim();
@@ -18312,7 +18313,7 @@ updateBetSlipCartWidget();
         showToast('Logged graded pick to historical ledger!');
       });
 
-      document.getElementById('exportLedgerCsvBtn').addEventListener('click', () => {
+      document.getElementById('exportLedgerCsvBtn')?.addEventListener('click', () => {
         const csv = [
           'Date,Player,Prop,Odds,ClosingLine,ModelProb,Result,Units',
           ...state.ledger.map(r => `${r.date},"${r.player}","${r.prop || r.pick || ''}",${r.odds || (r.pick && (r.pick.match(/\([+-]\d+\)/) || [])[0]) || '—'},"${r.clv || '—'}",${r.prob || '—'},${r.result},${r.units}`)
@@ -18328,15 +18329,15 @@ updateBetSlipCartWidget();
       });
 
       // Creator Admin Studio controls
-      document.getElementById('loadNov5PresetBtn').addEventListener('click', () => {
+      document.getElementById('loadNov5PresetBtn')?.addEventListener('click', () => {
         document.getElementById('dailyCsvInput').value = NOV5_CSV_SAMPLE;
         showToast('Loaded Fri Nov. 20 Briefing CSV into importer!');
       });
 
-      document.getElementById('publishDailyCsvBtn').addEventListener('click', () => parseAndPublishCsv(false));
-      document.getElementById('replaceAndPublishCsvBtn').addEventListener('click', () => parseAndPublishCsv(true));
+      document.getElementById('publishDailyCsvBtn')?.addEventListener('click', () => parseAndPublishCsv(false));
+      document.getElementById('replaceAndPublishCsvBtn')?.addEventListener('click', () => parseAndPublishCsv(true));
 
-      document.getElementById('saveSaaSConfigBtn').addEventListener('click', () => {
+      document.getElementById('saveSaaSConfigBtn')?.addEventListener('click', () => {
         state.saasConfig.brandName = document.getElementById('cfgBrandName').value.trim() || 'SharpSlate™';
         state.saasConfig.monthlyPrice = parseInt(document.getElementById('cfgMonthlyPrice').value, 10) || 29;
         state.saasConfig.syndicatePrice = parseInt(document.getElementById('cfgSyndicatePrice').value, 10) || 79;
@@ -18359,7 +18360,7 @@ updateBetSlipCartWidget();
         showToast('Saved brand, pricing, and remote feed URL settings!');
       });
 
-      document.getElementById('downloadStandaloneAppBtn').addEventListener('click', () => {
+      document.getElementById('downloadStandaloneAppBtn')?.addEventListener('click', () => {
         const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
         const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
@@ -18640,21 +18641,21 @@ updateBetSlipCartWidget();
       const modalDlBtn = document.getElementById('modalDownloadStandaloneBtn');
       if (modalDlBtn) {
         modalDlBtn.addEventListener('click', () => {
-          document.getElementById('downloadStandaloneAppBtn').click();
+          document.getElementById('downloadStandaloneAppBtn')?.click();
         });
       }
 
       // Pricing Modal controls
       const modal = document.getElementById('pricingModal');
-      document.getElementById('openPricingModalBtn').addEventListener('click', () => {
+      document.getElementById('openPricingModalBtn')?.addEventListener('click', () => {
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       });
-      document.getElementById('unlockAllDemoBtn').addEventListener('click', () => {
+      document.getElementById('unlockAllDemoBtn')?.addEventListener('click', () => {
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       });
-      document.getElementById('closePricingModalBtn').addEventListener('click', () => {
+      document.getElementById('closePricingModalBtn')?.addEventListener('click', () => {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       });
@@ -18680,7 +18681,7 @@ updateBetSlipCartWidget();
         });
       });
 
-      document.getElementById('verifyPasscodeBtn').addEventListener('click', () => {
+      document.getElementById('verifyPasscodeBtn')?.addEventListener('click', () => {
         const entered = document.getElementById('subscriberPasscodeInput').value.trim();
         if (entered.toUpperCase() === state.saasConfig.passcode.toUpperCase()) {
           state.viewMode = 'VIP';
@@ -20734,11 +20735,7 @@ updateBetSlipCartWidget();
           groupMap.get(gk).rows.push(r);
         });
 
-        // Auto-expand the newest group if none expanded yet
-        if (groups.length > 0 && window.SSOT_FILTERS.expandedKeys.size === 0) {
-          window.SSOT_FILTERS.expandedKeys.add(groups[0].key);
-        }
-
+        // All daily accordions start collapsed by default and toggle open/closed cleanly on tap
         const accEl = document.getElementById('ssotDailyAccordions');
         if (!accEl) return;
         if (groups.length === 0) {
@@ -20756,12 +20753,71 @@ updateBetSlipCartWidget();
 
           const winners = g.rows.filter(r => r.result === 'WON');
           const losers = g.rows.filter(r => r.result === 'LOST');
-          const nailedLine = winners.length > 0
-            ? winners.slice(0, 3).map(r => `${r.player} (${r.actual || fmtUnits(r.units)})`).join(' • ')
-            : 'No winning plays in this filter bucket.';
-          const missedLine = losers.length > 0
-            ? losers.slice(0, 3).map(r => `${r.player} (${r.actual || r.note || fmtUnits(r.units)})`).join(' • ')
-            : 'Clean sweep — zero losses in this filter bucket.';
+          const archiveRecap = (g.sport === 'NBA' && typeof RECAP_ARCHIVE !== 'undefined' && RECAP_ARCHIVE[g.date]) ? RECAP_ARCHIVE[g.date] : null;
+
+          const buildFallbackReason = (r, isWin) => {
+            const propTxt = String(r.prop || '');
+            const clvTxt = String(r.clv || '');
+            const cleanProp = propTxt.replace(/\s*[✅❌]\s*/g, '').trim();
+            if (isWin) {
+              const clvNote = (clvTxt.includes('✅') || clvTxt.includes('+')) ? `Beat/held close (${clvTxt.replace('✅', '').trim()})` : 'Model projection & usage thesis cleared cleanly';
+              return `${cleanProp} — ${clvNote} (${fmtUnits(r.units)}).`;
+            } else {
+              const clvNote = (clvTxt.includes('✅') || clvTxt.includes('+')) ? `CLV held (${clvTxt.replace('✅', '').trim()}); variance/game-script miss` : 'Game-script or shooting variance miss';
+              return `${cleanProp} — ${clvNote} (${fmtUnits(r.units)}).`;
+            }
+          };
+
+          const nailedItemsHtml = (archiveRecap && Array.isArray(archiveRecap.whatNailed) && archiveRecap.whatNailed.length > 0)
+            ? archiveRecap.whatNailed.map(item => `
+                <li class="rounded-lg bg-emerald-500/[0.06] border border-emerald-500/20 px-2.5 py-2 space-y-0.5">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span class="font-extrabold text-white text-[11.5px]">${item.title}</span>
+                    ${item.lensTag ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono-code text-[9.5px] font-bold">${item.lensTag}</span>` : ''}
+                  </div>
+                  <p class="text-[11px] text-slate-300 leading-relaxed"><strong class="text-emerald-300">Why it hit:</strong> ${item.detail}</p>
+                </li>`).join('')
+            : (winners.length > 0
+                ? winners.map(r => `
+                    <li class="rounded-lg bg-emerald-500/[0.06] border border-emerald-500/20 px-2.5 py-2 space-y-0.5">
+                      <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <span class="font-extrabold text-white text-[11.5px]">${r.player}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono-code text-[9.5px] font-bold">${fmtUnits(r.units)}</span>
+                      </div>
+                      <p class="text-[11px] text-slate-300 leading-relaxed"><strong class="text-emerald-300">Why it hit:</strong> ${buildFallbackReason(r, true)}</p>
+                    </li>`).join('')
+                : '<li class="text-[11px] text-slate-400">No winning plays in this filter bucket.</li>');
+
+          const missedItemsHtml = (archiveRecap && Array.isArray(archiveRecap.whereMissed) && archiveRecap.whereMissed.length > 0)
+            ? archiveRecap.whereMissed.map(item => `
+                <li class="rounded-lg bg-rose-500/[0.06] border border-rose-500/20 px-2.5 py-2 space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span class="font-extrabold text-white text-[11.5px]">${item.title}</span>
+                    ${item.rootCauseTag ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono-code text-[9.5px] font-bold">${item.rootCauseTag}</span>` : ''}
+                  </div>
+                  <p class="text-[11px] text-slate-300 leading-relaxed"><strong class="text-rose-300">Why it missed:</strong> ${item.detail}</p>
+                  ${item.calibrationAdjustment ? `<p class="text-[10.5px] text-cyan-300/90 font-mono-code">↳ Takeaway: ${item.calibrationAdjustment}</p>` : ''}
+                </li>`).join('')
+            : (losers.length > 0
+                ? losers.map(r => `
+                    <li class="rounded-lg bg-rose-500/[0.06] border border-rose-500/20 px-2.5 py-2 space-y-0.5">
+                      <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <span class="font-extrabold text-white text-[11.5px]">${r.player}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono-code text-[9.5px] font-bold">${fmtUnits(r.units)}</span>
+                      </div>
+                      <p class="text-[11px] text-slate-300 leading-relaxed"><strong class="text-rose-300">Why it missed:</strong> ${buildFallbackReason(r, false)}</p>
+                    </li>`).join('')
+                : '<li class="text-[11px] text-emerald-300">Clean sweep — zero losses in this filter bucket.</li>');
+
+          const slateSummaryHtml = archiveRecap && (archiveRecap.executiveSummary || archiveRecap.openingHook)
+            ? `<div class="rounded-xl bg-slate-950/90 border border-cyan-500/25 px-3 py-2.5 text-[11px] text-slate-300 leading-relaxed space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="font-mono-code uppercase text-[10px] font-extrabold text-cyan-300">🧠 Slate Diagnostic &amp; CLV Audit</span>
+                  ${archiveRecap.clvBeatRate ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono-code text-[9.5px] font-bold">${archiveRecap.clvBeatRate}</span>` : ''}
+                </div>
+                <p>${archiveRecap.executiveSummary || archiveRecap.openingHook}</p>
+              </div>`
+            : '';
 
           const rowsHtml = g.rows.map(r => {
             const resCls = r.result === 'WON' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
@@ -20787,9 +20843,16 @@ updateBetSlipCartWidget();
               <span class="text-xs font-mono-code text-slate-400">${g.rows.length} plays ${isOpen ? '▲' : '▼'}</span>
             </button>
             ${isOpen ? `<div class="px-4 pb-4 space-y-3 border-t border-white/10 pt-3">
-              <div class="rounded-xl bg-slate-900/90 border border-white/10 p-3 text-xs space-y-1">
-                <div class="text-emerald-300"><strong class="font-mono-code uppercase text-[10px] mr-1.5">✅ What Nailed:</strong><span class="text-slate-200">${nailedLine}</span></div>
-                <div class="text-rose-300"><strong class="font-mono-code uppercase text-[10px] mr-1.5">🔍 What Missed:</strong><span class="text-slate-300">${missedLine}</span></div>
+              ${slateSummaryHtml}
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="rounded-xl bg-slate-900/90 border border-emerald-500/25 p-3 space-y-2">
+                  <div class="text-emerald-300 font-mono-code uppercase text-[10.5px] font-extrabold tracking-wider">✅ What Hit &amp; Why (${winners.length})</div>
+                  <ul class="space-y-2">${nailedItemsHtml}</ul>
+                </div>
+                <div class="rounded-xl bg-slate-900/90 border border-rose-500/25 p-3 space-y-2">
+                  <div class="text-rose-300 font-mono-code uppercase text-[10.5px] font-extrabold tracking-wider">🔍 What Missed &amp; Why (${losers.length})</div>
+                  <ul class="space-y-2">${missedItemsHtml}</ul>
+                </div>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-xs text-left">
