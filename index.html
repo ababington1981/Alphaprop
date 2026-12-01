@@ -1218,6 +1218,89 @@ body { font-variant-numeric: tabular-nums; }
 .text-\[11px\] { font-size: 13.5px !important; line-height: 1.4 !important; }
 .text-xs { font-size: 0.875rem !important; line-height: 1.4 !important; }
 
+
+  /* === SHARPSLATE V2.1 WORLD-CLASS VISUALS === */
+  .og-prob-compare-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.52rem 0.68rem;
+    border-radius: 13px;
+    background: rgba(5, 7, 10, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .og-dual-bar-track {
+    position: relative;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.95);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .og-dual-bar-true {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #059669 0%, #34D399 100%);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+    transition: width 0.25s ease;
+  }
+  .og-dual-bar-book {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 2.5px;
+    background: #F8FAFC;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+    z-index: 2;
+  }
+  .og-unit-tap-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 58px;
+    padding: 0.36rem 0.6rem;
+    border-radius: 11px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 900;
+    line-height: 1.05;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.12) 100%);
+    color: #34D399;
+    box-shadow: 0 0 14px -4px rgba(16, 185, 129, 0.45);
+  }
+  .og-unit-tap-btn:hover {
+    background: rgba(16, 185, 129, 0.34);
+    transform: translateY(-1px);
+  }
+  .og-unit-tap-btn.is-logged {
+    background: linear-gradient(135deg, #34D399 0%, #06B6D4 100%);
+    color: #020617;
+    border-color: #6EE7B7;
+  }
+  .og-unit-tap-btn.is-pass {
+    background: rgba(244, 63, 94, 0.16);
+    border-color: rgba(244, 63, 94, 0.45);
+    color: #FDA4AF;
+    box-shadow: none;
+  }
+  .og-bell-card {
+    background: linear-gradient(180deg, rgba(5, 13, 10, 0.92) 0%, rgba(9, 15, 24, 0.94) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    border-radius: 13px;
+    padding: 0.6rem 0.72rem;
+  }
+  .og-cushion-track, .og-vgap-track, .og-pace-track {
+    position: relative;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(2, 6, 23, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: visible;
+  }
+
 </style>
 <style id="obsidian-glass-terminal-v2">
   /* =====================================================================
@@ -3807,6 +3890,23 @@ body { font-variant-numeric: tabular-nums; }
     </section>
 
     <section id="tabPanel-slate" class="hidden space-y-5">
+
+      <!-- PHASE B: Interactive Slate Quadrant Scatter Plot (Pace/Spread vs Vegas Total) -->
+      <div id="slateQuadrantPlotCard" class="glass-card rounded-2xl p-4 border border-cyan-500/30 bg-slate-950/90 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-mono-code uppercase tracking-wider text-cyan-400 font-bold">🧭 Slate Environment Matrix</div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white">Slate Quadrant Scatter Plot (Vegas Total vs. Spread Tightness)</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono-code">
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">🚀 Shootout &amp; Tight</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">⚡ Blowout Watch</span>
+            <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">🛡️ Grind &amp; Tight</span>
+          </div>
+        </div>
+        <div id="slateQuadrantSvgHost" class="w-full overflow-hidden rounded-xl bg-slate-950/85 border border-white/5 p-2"></div>
+      </div>
+
       <!-- AUTOMATED LIVE INJURY LIST INGESTION & BOARD AUTO-CORRECTION ENGINE -->
     <div id="underdogWebhookBanner" class="glass-card rounded-2xl p-4 border-l-4 border-l-emerald-400 space-y-3 transition-all">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -3877,6 +3977,37 @@ body { font-variant-numeric: tabular-nums; }
       <span id="lastBoxGradeTimestamp" class="text-[11px] text-emerald-300 font-mono-code font-bold px-2 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25">Last Graded: Loading...</span>
     </div>
     <section id="tabPanel-ledger" class="hidden space-y-4">
+
+      <!-- PHASE A: Bankroll Equity Curve + CLV Beat-Rate Donut -->
+      <div id="bankrollEquityClvGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8 glass-card rounded-2xl p-4 border border-emerald-500/30 bg-slate-950/90 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-mono-code uppercase tracking-wider text-emerald-400 font-bold">📈 Verified Cumulative Growth</div>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">Bankroll Equity Curve (Net Units)</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="equityCurveNetBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono-code font-extrabold text-xs">+0.00u</span>
+              <span id="equityCurvePeakBadge" class="px-2 py-1 rounded-full bg-slate-900 border border-white/10 text-slate-300 font-mono-code text-[10px] font-bold">Peak: +0.00u</span>
+            </div>
+          </div>
+          <div id="bankrollEquityCurveSvgHost" class="w-full overflow-hidden rounded-xl bg-slate-950/80 border border-white/5 p-2"></div>
+        </div>
+        <div class="lg:col-span-4 glass-card rounded-2xl p-4 border border-cyan-500/30 bg-slate-950/90 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[10px] font-mono-code uppercase tracking-wider text-cyan-400 font-bold">🎯 Closing Line Value</div>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">CLV Beat &amp; Hold Rate</h3>
+            </div>
+            <button type="button" onclick="window.openWinReceiptModal('RECEIPT')" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[10px] cursor-pointer transition shadow-sm">
+              🧾 Win Receipt
+            </button>
+          </div>
+          <div id="clvDonutSvgHost" class="flex items-center justify-center py-1"></div>
+          <div id="clvDonutFooterMeta" class="grid grid-cols-2 gap-2 text-center font-mono-code text-[10px]"></div>
+        </div>
+      </div>
+
       <!-- Top Action & Filter Strip -->
       <div class="glass-card rounded-2xl p-4 border border-emerald-500/30 bg-slate-950/90 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -4417,9 +4548,13 @@ body { font-variant-numeric: tabular-nums; }
               </p>
             </div>
 
-            <!-- Chart Container (Fixed Height per guidelines) -->
-            <div class="pt-2">
-              <div class="text-xs font-semibold text-slate-400 mb-2">Model True Probability vs. Sportsbook Implied (%)</div>
+            <!-- Interactive True-Score vs. Vegas Distribution Bell Curve (Replaced Hidden Chart) -->
+            <div class="pt-2 space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-extrabold text-emerald-300">📊 True-Score™ vs. Vegas Distribution Bell Curve</div>
+                <span class="text-[10px] font-mono-code text-slate-400">Emerald = Win Tail • Dashed = Vegas Line</span>
+              </div>
+              <div id="auditorBellCurveContainer" class="relative w-full bg-slate-950/85 rounded-xl p-3 border border-emerald-500/30"></div>
               <div class="relative w-full bg-slate-950/70 rounded-xl p-3 border border-slate-800">
                 <div id="nativeMobileProbBars" class="space-y-2.5 py-1"></div>
                 <canvas id="auditProbChart" class="hidden"></canvas>
@@ -4828,7 +4963,13 @@ body { font-variant-numeric: tabular-nums; }
         </button>
       </div>
       <div class="bg-slate-950 p-3 rounded-2xl border border-slate-800 flex justify-center">
-        <canvas id="shareableSlipCanvas" width="540" height="360" class="w-full h-auto rounded-xl border border-slate-800"></canvas>
+        <div class="w-full space-y-2">
+          <div class="flex items-center justify-center gap-1.5">
+            <button type="button" id="slipModePickBtn" onclick="window.setShareReceiptMode('PICK')" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-400 text-slate-950 cursor-pointer transition">🎫 Pick Edge Card</button>
+            <button type="button" id="slipModeReceiptBtn" onclick="window.setShareReceiptMode('RECEIPT')" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition">🧾 CLV &amp; Win Receipt</button>
+          </div>
+          <canvas id="shareableSlipCanvas" width="1080" height="1350" style="max-height:430px;width:auto;margin:0 auto;" class="block rounded-xl border border-emerald-500/30 shadow-2xl"></canvas>
+        </div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <button id="downloadSlipPngBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">
@@ -9442,33 +9583,36 @@ updateBetSlipCartWidget();
                 </span>
               </div>
 
-              <!-- 3-METRIC MINIMAL FOOTER GRID (Win Prob · Edge EV · Stake) -->
-              <div class="og-3metric-grid">
-                <div class="og-metric-cell">
-                  <div class="og-metric-label">True Prob</div>
-                  <div data-card-win-edge="${p.id}" class="og-metric-val ${rt.adjustedTrueProb >= 58 ? 'text-emerald-400' : 'text-amber-300'}">${rt.adjustedTrueProb.toFixed(1)}%</div>
+              <!-- 3-SECOND PICK CARD ELEMENT 3 & 4: True Prob vs. Book Implied Mini-Bar + 1-Tap Unit Size -->
+              <div class="og-prob-compare-row">
+                <div class="flex-1 min-w-0 space-y-1.5">
+                  <div class="flex items-center justify-between gap-1 text-[10px] font-mono-code">
+                    <span class="text-emerald-300 font-extrabold">True <span data-card-win-edge="${p.id}">${rt.adjustedTrueProb.toFixed(1)}%</span></span>
+                    <span class="text-slate-400">vs Book <strong class="text-slate-200">${implied.toFixed(1)}%</strong></span>
+                    <span class="px-1.5 py-0.2 rounded font-extrabold ${rt.curEdge >= 0 ? 'bg-cyan-500/20 text-cyan-300' : 'bg-rose-500/20 text-rose-300'}">${rt.curEdge >= 0 ? '+' : ''}${rt.curEdge.toFixed(1)}% EV</span>
+                  </div>
+                  <div class="og-dual-bar-track" title="SharpSlate True Prob (${rt.adjustedTrueProb.toFixed(1)}%) vs Book Implied (${implied.toFixed(1)}%)">
+                    <div class="og-dual-bar-true" style="width:${Math.min(100, Math.max(8, rt.adjustedTrueProb)).toFixed(1)}%;"></div>
+                    <div class="og-dual-bar-book" style="left:${Math.min(97, Math.max(3, implied)).toFixed(1)}%;" title="Book Implied ${implied.toFixed(1)}%"></div>
+                  </div>
                 </div>
-                <div class="og-metric-cell">
-                  <div class="og-metric-label">Edge / EV</div>
-                  <div class="og-metric-val ${rt.curEdge >= 0 ? 'text-cyan-300' : 'text-rose-400'}">${rt.curEdge >= 0 ? '+' : ''}${rt.curEdge.toFixed(1)}%</div>
-                </div>
-                <div class="og-metric-cell">
-                  <div class="og-metric-label">Unit Stake</div>
-                  <div data-card-kelly="${p.id}" class="og-metric-val ${rt.status === 'PASS' ? 'text-rose-400' : 'text-white'}">${p.playerStatus === 'OUT' ? 'VOID' : (rt.status === 'PASS' ? 'PASS' : `${kStake.wagerUnits.toFixed(1)}u`)}</div>
-                </div>
+                <button type="button" data-log-placed-bet="${p.id}" data-card-kelly="${p.id}" class="og-unit-tap-btn shrink-0 ${rt.status === 'PASS' ? 'is-pass' : (isPlacedBetLoggedToday(p.id) ? 'is-logged' : '')}" title="1-Tap Log ${kStake.wagerUnits.toFixed(1)}u ($${kStake.wagerDollars}) to My Placed Bets">
+                  <span class="text-xs">${p.playerStatus === 'OUT' ? 'VOID' : (rt.status === 'PASS' ? 'PASS' : `${isPlacedBetLoggedToday(p.id) ? '✓ ' : ''}${kStake.wagerUnits.toFixed(1)}u`)}</span>
+                  <span class="text-[8.5px] opacity-80 font-sans uppercase tracking-wider">${isPlacedBetLoggedToday(p.id) ? 'Logged' : `$${kStake.wagerDollars}`}</span>
+                </button>
               </div>
 
-              <!-- UNIFIED TAP-TO-EXPAND DRAWER BAR + 1-TAP BET ACTIONS -->
+              <!-- UNIFIED TAP-TO-EXPAND DRAWER BAR + 1-TAP RECEIPT & BET -->
               <div class="flex items-center gap-1.5 pt-0.5">
                 <button type="button" data-toggle-quant="${p.id}" class="toggle-quant-btn og-drawer-trigger flex-1 ${anyDrawerOpen ? 'is-open' : ''}">
                   <span class="flex items-center gap-1.5 truncate">
-                    <i class="fa-solid fa-layer-group text-[11px] text-emerald-400"></i>
-                    <span class="truncate">${anyDrawerOpen ? 'Hide 5-Lens Drawer' : '5-Lens Math, Buy-Stop & Splits'}</span>
+                    <i class="fa-solid fa-chart-area text-[11px] text-emerald-400"></i>
+                    <span class="truncate">${anyDrawerOpen ? 'Hide 5-Lens & Bell Curve' : '5-Lens Bell Curve, Buy-Stop & Intel'}</span>
                   </span>
                   <i class="fa-solid fa-chevron-${anyDrawerOpen ? 'up' : 'down'} text-[10px]"></i>
                 </button>
-                <button type="button" data-log-placed-bet="${p.id}" class="px-2.5 py-2 rounded-xl ${isPlacedBetLoggedToday(p.id) ? 'bg-cyan-400 text-slate-950' : 'bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10'} font-extrabold text-[11px] transition cursor-pointer shrink-0" title="Log to My Placed Bets">
-                  ${isPlacedBetLoggedToday(p.id) ? '✅' : `+$${kStake.wagerDollars}`}
+                <button type="button" data-share-card-id="${p.id}" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-extrabold text-[11px] transition cursor-pointer shrink-0" title="1-Tap Branded CLV & Edge Receipt Graphic">
+                  🧾
                 </button>
                 <a href="${getSportsbookDeepLink(mb.bestBook.key)}" target="_blank" rel="noopener noreferrer" data-launch-book-pick="${p.id}" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] transition flex items-center gap-1 cursor-pointer no-underline shrink-0" title="Open ${mb.bestBook.name || mb.bestBook.key || 'Sportsbook'}">
                   <span>Bet</span><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
@@ -9594,6 +9738,7 @@ updateBetSlipCartWidget();
 
               <!-- TAP-TO-EXPAND DRAWER C: L10 / L5 / H2H Split Chart, On/Off Bars, U1-U8 Checks & Lineup Status -->
               <div class="${isQuantOpen ? 'rounded-xl bg-slate-950/90 border border-emerald-500/30 p-2.5 space-y-2.5 text-xs' : 'hidden'}">
+                ${window.renderTrueScoreBellCurveSvg ? window.renderTrueScoreBellCurveSvg(p, rt, false) : ''}
                 <div class="flex flex-wrap items-center gap-1">${renderUpgradeBadgesHtml(p.id, p, false)}</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[10px] font-mono-code">
                   <div class="px-2 py-1 rounded bg-slate-900 border border-cyan-500/30 text-cyan-200 truncate">${getPropV9Meta(p.id).shotZonePill}</div>
@@ -10562,6 +10707,12 @@ updateBetSlipCartWidget();
         `).join('');
       }
 
+      // Render Interactive True-Score vs. Vegas Distribution Bell Curve
+      const bellHost = document.getElementById('auditorBellCurveContainer');
+      if (bellHost && typeof window.renderTrueScoreBellCurveSvg === 'function') {
+        bellHost.innerHTML = window.renderTrueScoreBellCurveSvg(p, { adjustedTrueProb: modProb, curEdge: (modProb - implied) }, true);
+      }
+
       // Update Chart.js
       const ctx = document.getElementById('auditProbChart');
       if (ctx && typeof Chart !== 'undefined') {
@@ -11309,6 +11460,29 @@ updateBetSlipCartWidget();
               </div>
             </div>
 
+            <!-- PHASE C: Cushion Distance Bar (Alt Floor vs. Standard Vegas Line) -->
+            ${(() => {
+              const altN = Number(item.altLine || 0);
+              const stdN = Number(item.stdLine || Math.max(altN + 2, 10));
+              const maxScale = Math.max(stdN * 1.18, altN + 4, 5);
+              const altPct = Math.min(82, Math.max(12, Math.round((altN / maxScale) * 100)));
+              const stdPct = Math.min(96, Math.max(altPct + 8, Math.round((stdN / maxScale) * 100)));
+              const gapW = Math.max(6, stdPct - altPct);
+              return `
+                <div class="rounded-xl bg-slate-950/80 border border-emerald-500/25 px-2.5 py-2 space-y-1">
+                  <div class="flex items-center justify-between text-[10px] font-mono-code">
+                    <span class="text-emerald-300 font-bold">🛡️ Cushion Buffer: <strong>+${item.cushion}</strong> below Vegas</span>
+                    <span class="text-slate-400">Alt <strong class="text-emerald-300">${altN}</strong> → Std <strong class="text-white">${stdN}</strong></span>
+                  </div>
+                  <div class="og-cushion-track">
+                    <div style="position:absolute;left:0;top:0;bottom:0;width:${altPct}%;background:rgba(52,211,153,0.28);border-radius:999px 0 0 999px;"></div>
+                    <div style="position:absolute;left:${altPct}%;top:0;bottom:0;width:${gapW}%;background:linear-gradient(90deg,#10b981,#34d399);box-shadow:0 0 10px rgba(16,185,129,0.7);border-radius:2px;"></div>
+                    <div title="Alt Floor ${altN}" style="position:absolute;left:${altPct}%;top:-2px;bottom:-2px;width:2.5px;background:#34d399;border-radius:2px;"></div>
+                    <div title="Standard Vegas Line ${stdN}" style="position:absolute;left:${stdPct}%;top:-2px;bottom:-2px;width:2.5px;background:#f8fafc;border-radius:2px;"></div>
+                  </div>
+                </div>
+              `;
+            })()}
             <!-- NEW v9.6: Live Alt-Floor Progress Bar & RoG Telemetry -->
             <div class="rounded-xl bg-slate-950/90 border border-white/10 px-3 py-2 space-y-1.5 font-mono-code text-[11px]">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -11676,7 +11850,7 @@ updateBetSlipCartWidget();
     // =========================================================================
     // PER-MATCHUP BREAKDOWN INTEL: MOST LIKELY TO SCORE/COVER + BEST VALUE PLAYS
     // =========================================================================
-    const MATCHUP_BREAKDOWN_INTEL = {"NFL": {"NYG_IND": {"mostLikely": [{"player": "Cam Skattebo", "team": "NYG", "pos": "RB", "market": "Anytime TD", "odds": "-145", "prob": 61.2, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "32 of 34 NYG RB carries in L2 games; goal-line bellcow"}, {"player": "Jonathan Taylor", "team": "IND", "pos": "RB", "market": "Anytime TD", "odds": "-110", "prob": 54.5, "stars": 4.5, "tag": "VALUE LEAN", "note": "Primary IND red-zone runner at home"}], "bestValue": [{"player": "Isaiah Likely", "team": "NYG", "pos": "TE", "market": "Anytime TD", "odds": "+190", "prob": 40.0, "ev": "+16.0% EV", "stars": 5.0, "tag": "BUBBLE VALUE", "note": "IND allowed 8 TDs to TEs; NYG #1 RZ target"}, {"player": "Anthony Richardson Sr.", "team": "IND", "pos": "QB", "market": "Anytime TD", "odds": "+310", "prob": 33.3, "ev": "+36.5% EV", "stars": 5.0, "tag": "VALUE LEAN", "note": "10 rushing TDs in 15 career starts"}]}, "ATL_MIN": {"mostLikely": [{"player": "Bijan Robinson", "team": "ATL", "pos": "RB", "market": "Anytime TD", "odds": "-125", "prob": 58.0, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "MIN LB Blake Cashman OUT; ATL entire RZ offense"}, {"player": "Justin Jefferson", "team": "MIN", "pos": "WR", "market": "Anytime TD", "odds": "-110", "prob": 55.2, "stars": 5.0, "tag": "VALUE LEAN", "note": "Addison OUT; 29.9% target share w/ Cousins"}], "bestValue": [{"player": "Justin Jefferson", "team": "MIN", "pos": "WR", "market": "Over 69.5 Rec Yds", "odds": "-114", "prob": 60.4, "ev": "+12.4% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "#1 Sunday VIP Lock • Jordan Addison OUT confirmed"}, {"player": "Bijan Robinson", "team": "ATL", "pos": "RB", "market": "Over 19.5 Rush Att", "odds": "-128", "prob": 60.8, "ev": "+11.2% EV", "stars": 4.5, "tag": "OFFICIAL", "note": "20+ carries in 5 of 6 games; Cashman OUT"}]}, "TEN_JAX": {"mostLikely": [{"player": "Travis Etienne Jr.", "team": "JAX", "pos": "RB", "market": "Anytime TD", "odds": "-135", "prob": 59.5, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "JAX -13.5 favorite in 48.5 highest Sunday total"}, {"player": "Josh Cameron", "team": "JAX", "pos": "WR", "market": "Anytime TD", "odds": "+180", "prob": 40.2, "stars": 4.5, "tag": "VALUE LEAN", "note": "TEN CB Flott & S Burgess OUT"}], "bestValue": [{"player": "Trevor Lawrence", "team": "JAX", "pos": "QB", "market": "Over 254.5 Pass Yds", "odds": "-113", "prob": 58.6, "ev": "+10.9% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "1-9 TEN missing starting CB Flott & S Burgess"}, {"player": "Tony Pollard", "team": "TEN", "pos": "RB", "market": "4+ Receptions", "odds": "+181", "prob": 49.0, "ev": "+31.0% EV", "stars": 4.5, "tag": "VALUE LEAN", "note": "Trailing +13.5 dump-off script"}]}, "BAL_HOU": {"mostLikely": [{"player": "Nico Collins", "team": "HOU", "pos": "WR", "market": "Anytime TD", "odds": "-115", "prob": 54.0, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "Boutte & Brevin Jordan OUT concentrates HOU RZ targets"}, {"player": "Derrick Henry", "team": "BAL", "pos": "RB", "market": "Anytime TD", "odds": "-120", "prob": 55.5, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "Primary goal-line finisher"}], "bestValue": [{"player": "C.J. Stroud", "team": "HOU", "pos": "QB", "market": "Under 260.5 Pass Yds", "odds": "-111", "prob": 57.6, "ev": "+8.9% EV", "stars": 4.5, "tag": "OFFICIAL", "note": "Boutte & Jordan OUT + HOU -6.5 run-heavy script"}, {"player": "Jacoby Brissett", "team": "BAL", "pos": "QB", "market": "Over 34.5 Pass Att", "odds": "-120", "prob": 58.0, "ev": "+6.3% EV", "stars": 4.5, "tag": "VALUE LEAN", "note": "BAL 70.9% pass rate in Brissett's starts"}]}, "NO_CIN": {"mostLikely": [{"player": "Ja'Marr Chase", "team": "CIN", "pos": "WR", "market": "Anytime TD", "odds": "-130", "prob": 60.5, "stars": 5.0, "tag": "VALUE LEAN", "note": "Tee Higgins OUT; Burrow's undisputed #1 RZ weapon"}, {"player": "Chase Brown", "team": "CIN", "pos": "RB", "market": "Anytime TD", "odds": "-125", "prob": 58.2, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "CIN -9.5 home favorite in 47.5 total"}], "bestValue": [{"player": "Ja'Marr Chase", "team": "CIN", "pos": "WR", "market": "Over 84.5 Rec Yds", "odds": "-115", "prob": 59.6, "ev": "+11.8% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "Tee Higgins OUT confirmed on 11:30 AM inactive list"}, {"player": "Chris Olave", "team": "NO", "pos": "WR", "market": "100+ Rec Yds", "odds": "+350", "prob": 28.5, "ev": "+28.2% EV", "stars": 4.5, "tag": "VALUE LEAN", "note": "CIN #30 DVOA vs WR1s; Olave cleared 100 4x"}]}, "NYJ_MIA": {"mostLikely": [{"player": "Garrett Wilson", "team": "NYJ", "pos": "WR", "market": "Anytime TD", "odds": "+125", "prob": 48.0, "stars": 4.5, "tag": "VALUE LEAN", "note": "Cooper Jr. OUT + MIA CBs Brents & Simpson OUT"}, {"player": "Breece Hall", "team": "NYJ", "pos": "RB", "market": "Anytime TD", "odds": "-120", "prob": 56.0, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "NYJ -5.5 favorite"}], "bestValue": [{"player": "Garrett Wilson", "team": "NYJ", "pos": "WR", "market": "Over 52.5 Rec Yds", "odds": "-114", "prob": 58.4, "ev": "+10.5% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "Cooper Jr. OUT + MIA CBs JuJu Brents & Jaylin Simpson OUT"}]}, "NE_LAC": {"mostLikely": [{"player": "Hunter Henry", "team": "NE", "pos": "TE", "market": "Anytime TD", "odds": "+165", "prob": 42.5, "stars": 4.5, "tag": "VALUE LEAN", "note": "A.J. Brown on IR opens primary NE red-zone role"}, {"player": "Rhamondre Stevenson", "team": "NE", "pos": "RB", "market": "Anytime TD", "odds": "-115", "prob": 54.5, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "NE -2.5 favorite indoors at SoFi"}], "bestValue": [{"player": "Hunter Henry", "team": "NE", "pos": "TE", "market": "Over 42.5 Rec Yds", "odds": "-114", "prob": 58.2, "ev": "+10.4% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "4:05 PM ET Pre-Kickoff Lock • A.J. Brown on IR"}]}, "WAS_ARI": {"mostLikely": [{"player": "Jayden Daniels", "team": "WAS", "pos": "QB", "market": "Anytime TD", "odds": "+115", "prob": 49.0, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "WAS -6.5 road favorite in 45.5 dome"}, {"player": "Trey McBride", "team": "ARI", "pos": "TE", "market": "Anytime TD", "odds": "+230", "prob": 34.8, "stars": 4.5, "tag": "BUBBLE VALUE", "note": "16.1 projected targets in trailing script"}], "bestValue": [{"player": "Trey McBride", "team": "ARI", "pos": "TE", "market": "Anytime TD", "odds": "+230", "prob": 34.8, "ev": "+14.8% EV", "stars": 4.5, "tag": "BUBBLE VALUE", "note": "4:25 PM ET Action Network ATD Value"}, {"player": "Jayden Daniels", "team": "WAS", "pos": "QB", "market": "Over 0.5 INT", "odds": "+178", "prob": 41.0, "ev": "+14.0% EV", "stars": 4.0, "tag": "VALUE LEAN", "note": "7 turnover-worthy plays vs only 2 INTs"}]}, "SEA_SF": {"mostLikely": [{"player": "Jaxon Smith-Njigba", "team": "SEA", "pos": "WR", "market": "Anytime TD", "odds": "+120", "prob": 50.0, "stars": 5.0, "tag": "VALUE LEAN", "note": "10 TDs in 10 games; Darnold returns vs SF"}, {"player": "Christian McCaffrey", "team": "SF", "pos": "RB", "market": "Anytime TD", "odds": "-145", "prob": 61.5, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "Mac Jones checkdown & goal-line anchor"}], "bestValue": [{"player": "Jaxon Smith-Njigba", "team": "SEA", "pos": "WR", "market": "Over 89.5 Rec Yds", "odds": "-114", "prob": 59.8, "ev": "+11.6% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "4:25 PM ET Core Lock • 37.1% target share"}, {"player": "Mike Evans", "team": "SF", "pos": "WR", "market": "Anytime TD", "odds": "+255", "prob": 33.4, "ev": "+18.6% EV", "stars": 4.5, "tag": "BUBBLE VALUE", "note": "113 yds & TD vs SEA in Meeting 1"}]}, "LV_CLE": {"mostLikely": [{"player": "Nick Chubb", "team": "CLE", "pos": "RB", "market": "Anytime TD", "odds": "-115", "prob": 54.5, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "CLE -4.5 SNF home favorite"}, {"player": "Jakobi Meyers", "team": "LV", "pos": "WR", "market": "Anytime TD", "odds": "+195", "prob": 37.5, "stars": 4.0, "tag": "VALUE LEAN", "note": "LV #1 passing option in SNF"}], "bestValue": [{"player": "Deshaun Watson", "team": "CLE", "pos": "QB", "market": "Over 217.5 Pass Yds", "odds": "-117", "prob": 57.9, "ev": "+9.8% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "SNF 8:20 PM ET • CLE -4.5 home fav vs 4-7 LV"}, {"player": "Jakobi Meyers", "team": "LV", "pos": "WR", "market": "Over 49.5 Rec Yds", "odds": "-121", "prob": 58.1, "ev": "+9.4% EV", "stars": 4.5, "tag": "OFFICIAL", "note": "SNF trailing-script WR1 target share"}]}}, "NBA": {"MIA_CLE": {"mostLikely": [{"player": "Giannis Antetokounmpo", "team": "MIA", "pos": "PF", "market": "22+ PTS", "odds": "-360", "prob": 91.2, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "238.5 highest total • CLE missing Evan Mobley"}, {"player": "Bam Adebayo", "team": "MIA", "pos": "C", "market": "15+ PTS", "odds": "-320", "prob": 90.4, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "21.9 PPG & 8.7 FTA over L7"}], "bestValue": [{"player": "Bam Adebayo", "team": "MIA", "pos": "C", "market": "O18.5 PTS", "odds": "-122", "prob": 59.8, "ev": "+8.6%", "stars": 4.5, "tag": "OFFICIAL", "note": "Mobley OUT + line flipped to MIA -1.5"}, {"player": "Donovan Mitchell", "team": "CLE", "pos": "SG", "market": "U26.5 PTS", "odds": "-130", "prob": 59.4, "ev": "+4.8%", "stars": 4.0, "tag": "BUBBLE VALUE", "note": "Statz 24.1 proj vs MIA #1 guard defense"}]}, "LAL_MEM": {"mostLikely": [{"player": "Luka Doncic", "team": "LAL", "pos": "PG", "market": "25+ PTS", "odds": "-420", "prob": 92.6, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "Cleared 25+ in 5 straight (36,29,25,28,31)"}, {"player": "Cam Spencer", "team": "MEM", "pos": "SG", "market": "10+ PTS", "odds": "-290", "prob": 89.2, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "8/10 L10 over 11.5 with 4 MEM rotation players OUT"}], "bestValue": [{"player": "Luka Doncic", "team": "LAL", "pos": "PG", "market": "U35.5 PTS", "odds": "-111", "prob": 61.4, "ev": "+16.6%", "stars": 5.0, "tag": "OFFICIAL", "note": "#1 Statz Sunday edge (33.0 proj; 4/5 Under L5)"}, {"player": "Isaiah Stewart", "team": "MEM", "pos": "PF", "market": "O8.5 PTS", "odds": "+102", "prob": 54.8, "ev": "+10.7%", "stars": 4.0, "tag": "VALUE LEAN", "note": "4/5 L5 & 7/10 L10 at plus-money FD"}]}, "BOS_SAS": {"mostLikely": [{"player": "Stephon Castle", "team": "SAS", "pos": "PG", "market": "12+ PTS", "odds": "-380", "prob": 92.1, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "5/5 L5 over 15.5 (min 19 PTS) vs BOS #29 G def"}, {"player": "Victor Wembanyama", "team": "SAS", "pos": "C", "market": "22+ PTS", "odds": "-350", "prob": 91.0, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "30.4 PPG for 16-4 Spurs"}], "bestValue": [{"player": "Stephon Castle", "team": "SAS", "pos": "PG", "market": "O15.5 PTS", "odds": "-116", "prob": 63.2, "ev": "+17.7%", "stars": 5.0, "tag": "OFFICIAL POTD", "note": "5/5 L5 (21.0 median) & 7/10 L10 vs BOS #29 vs G"}, {"player": "Dylan Harper", "team": "SAS", "pos": "SG", "market": "O13.5 PTS", "odds": "-112", "prob": 58.0, "ev": "+9.8%", "stars": 4.5, "tag": "VALUE LEAN", "note": "4/5 L5 & 8/10 L10; held off VIP by 1-Over/game rule"}]}, "PHX_UTA": {"mostLikely": [{"player": "Devin Booker", "team": "PHX", "pos": "SG", "market": "20+ PTS", "odds": "-360", "prob": 91.4, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "25.3 Statz proj vs UTA in 223.5 total"}, {"player": "Miles Bridges", "team": "PHX", "pos": "PF", "market": "10+ PTS", "odds": "-310", "prob": 90.0, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "4/5 L5 over 12.5 PTS"}], "bestValue": [{"player": "Jusuf Nurkic", "team": "UTA", "pos": "C", "market": "O4.5 AST", "odds": "-115", "prob": 56.4, "ev": "+5.1%", "stars": 4.0, "tag": "BUBBLE VALUE", "note": "11 AST in season debut as Utah's high-post hub"}, {"player": "Utah Jazz +4.5", "team": "UTA", "pos": "TEAM", "market": "Spread +4.5", "odds": "-106", "prob": 54.6, "ev": "+6.1%", "stars": 4.0, "tag": "VALUE LEAN", "note": "72% sharp handle on just 19% of tickets (DK)"}]}, "ORL_DET": {"mostLikely": [{"player": "Isaiah Joe", "team": "DET", "pos": "SG", "market": "12+ PTS", "odds": "-310", "prob": 90.2, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "Cade & Duren OUT; 19+ PTS in 3 straight"}, {"player": "Franz Wagner", "team": "ORL", "pos": "SF", "market": "18+ PTS", "odds": "-340", "prob": 90.8, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "Banchero OUT primary creator on road B2B"}], "bestValue": [{"player": "Isaiah Joe", "team": "DET", "pos": "SG", "market": "O15.5 PTS", "odds": "-109", "prob": 60.8, "ev": "+16.6%", "stars": 5.0, "tag": "OFFICIAL", "note": "Cade/Duren OUT + Robinson Doubtful vs ORL B2B"}, {"player": "Desmond Bane", "team": "ORL", "pos": "SG", "market": "2+ 3PM", "odds": "-340", "prob": 88.5, "ev": "+14.4%", "stars": 4.0, "tag": "VALUE LEAN", "note": "29 of L50 Over 3PM; Splash Floor anchor"}]}, "DEN_TOR": {"mostLikely": [{"player": "Christian Braun", "team": "DEN", "pos": "SG", "market": "10+ PTS", "odds": "-340", "prob": 91.6, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "5/5 L5 (15,19,21,15,20) & 7/10 L10 over 11.5"}, {"player": "Nikola Jokic", "team": "DEN", "pos": "C", "market": "8+ REB", "odds": "-420", "prob": 92.8, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "10.8 RPG baseline vs shorthanded TOR"}], "bestValue": [{"player": "Scottie Barnes", "team": "TOR", "pos": "PF", "market": "O25.5 PTS", "odds": "-108", "prob": 55.2, "ev": "+3.6%", "stars": 4.0, "tag": "BUBBLE VALUE", "note": "4/5 L5 & 7/10 L10; monitor Quickley Q status"}, {"player": "Christian Braun", "team": "DEN", "pos": "SG", "market": "O11.5 PTS", "odds": "-133", "prob": 61.8, "ev": "+8.2%", "stars": 4.5, "tag": "VALUE LEAN", "note": "5/5 L5 (18.0 PPG L5); -133 vig trims to SGP floor"}]}, "ATL_NYK": {"mostLikely": [{"player": "Karl-Anthony Towns", "team": "NYK", "pos": "C", "market": "11+ REB", "odds": "-360", "prob": 91.8, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "15.4 Statz REB proj with ATL Jock Landale OUT"}, {"player": "OG Anunoby", "team": "NYK", "pos": "SF", "market": "10+ PTS", "odds": "-350", "prob": 91.0, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "4/5 L5 & 8/10 L10 over 13.5 PTS"}], "bestValue": [{"player": "Karl-Anthony Towns", "team": "NYK", "pos": "C", "market": "O13.5 REB", "odds": "-115", "prob": 60.4, "ev": "+12.9%", "stars": 5.0, "tag": "OFFICIAL", "note": "#1 rebound projection on slate (15.4) • Landale OUT"}, {"player": "OG Anunoby", "team": "NYK", "pos": "SF", "market": "O13.5 PTS", "odds": "-120", "prob": 58.2, "ev": "+6.7%", "stars": 4.5, "tag": "VALUE LEAN", "note": "8/10 L10; held by 1-Over/matchup rule"}]}, "NOP_POR": {"mostLikely": [{"player": "Derik Queen", "team": "NOP", "pos": "C", "market": "8+ PTS", "odds": "-240", "prob": 91.5, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "10/10 L10 (100% hit rate) & 5/5 L5 over 8.5"}, {"player": "Zion Williamson", "team": "NOP", "pos": "PF", "market": "18+ PTS", "odds": "-320", "prob": 90.6, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "4/5 L5 & 8/10 L10 over 21.5 vs POR #27 F def"}], "bestValue": [{"player": "Derik Queen", "team": "NOP", "pos": "C", "market": "O8.5 PTS", "odds": "-115", "prob": 60.2, "ev": "+12.5%", "stars": 5.0, "tag": "OFFICIAL", "note": "10/10 L10 (100% hit rate) • Blowout-proof big"}, {"player": "Zion Williamson", "team": "NOP", "pos": "PF", "market": "O21.5 PTS", "odds": "-118", "prob": 57.6, "ev": "+6.4%", "stars": 4.0, "tag": "BUBBLE VALUE", "note": "8/10 L10; held 0.00u for POR -10.5 Blowout Gate"}]}, "LAC_GSW": {"mostLikely": [{"player": "Rui Hachimura", "team": "LAC", "pos": "PF", "market": "12+ PTS", "odds": "-260", "prob": 90.4, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "5/5 L5 (17,19,19,14,14) & 7/10 L10 over 13.5"}, {"player": "Darius Garland", "team": "LAC", "pos": "PG", "market": "15+ PTS", "odds": "-340", "prob": 90.8, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "GSW #28 def vs Guards; 6/10 L10 over 19.5"}], "bestValue": [{"player": "Rui Hachimura", "team": "LAC", "pos": "PF", "market": "O13.5 PTS", "odds": "-130", "prob": 58.6, "ev": "+3.8%", "stars": 4.0, "tag": "BUBBLE VALUE", "note": "5/5 L5; -130 vig trims to alt floor"}, {"player": "Yaxel Lendeborg", "team": "GSW", "pos": "PF", "market": "U20.5 PTS", "odds": "-111", "prob": 57.8, "ev": "+9.8%", "stars": 4.5, "tag": "VALUE LEAN", "note": "0/5 L5 (13,11,12,15,18) — public vacuum trap fade"}]}, "MIN_SAC": {"mostLikely": [{"player": "Domantas Sabonis", "team": "SAC", "pos": "C", "market": "10+ REB", "odds": "-380", "prob": 92.0, "stars": 5.0, "tag": "ALT FLOOR LOCK", "note": "13.5 RPG elite glass floor at home"}, {"player": "Jaden McDaniels", "team": "MIN", "pos": "PF", "market": "20+ P+R", "odds": "-310", "prob": 90.2, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "Edwards & DiVincenzo OUT usage anchor"}], "bestValue": [{"player": "Darius Acuff Jr.", "team": "SAC", "pos": "PG", "market": "20+ PTS", "odds": "-240", "prob": 78.5, "ev": "+11.2%", "stars": 4.0, "tag": "VALUE LEAN", "note": "24.4 PPG baseline for 2-16 SAC"}, {"player": "MIN -8.5 / Alt Floors", "team": "MIN", "pos": "TEAM", "market": "Blowout Caution", "odds": "-110", "prob": 53.0, "ev": "+1.2%", "stars": 3.5, "tag": "NON-OFFICIAL FLOOR", "note": "MIN 14-6 vs SAC 2-16; keep props on 3Q floors"}]}}};
+    const MATCHUP_BREAKDOWN_INTEL = {"NFL": {"NYG_IND": {"mostLikely": [{"player": "Cam Skattebo", "team": "NYG", "pos": "RB", "market": "Anytime TD", "odds": "-145", "prob": 61.2, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "32 of 34 NYG RB carries in L2 games; goal-line bellcow"}, {"player": "Jonathan Taylor", "team": "IND", "pos": "RB", "market": "Anytime TD", "odds": "-110", "prob": 54.5, "stars": 4.5, "tag": "VALUE LEAN", "note": "Primary IND red-zone runner at home"}], "bestValue": [{"player": "Isaiah Likely", "team": "NYG", "pos": "TE", "market": "Anytime TD", "odds": "+190", "prob": 40.0, "ev": "+16.0% EV", "stars": 5.0, "tag": "BUBBLE VALUE", "note": "IND allowed 8 TDs to TEs; NYG #1 RZ target"}, {"player": "Anthony Richardson Sr.", "team": "IND", "pos": "QB", "market": "Anytime TD", "odds": "+310", "prob": 33.3, "ev": "+36.5% EV", "stars": 5.0, "tag": "VALUE LEAN", "note": "10 rushing TDs in 15 career starts"}]}, "ATL_MIN": {"mostLikely": [{"player": "Bijan Robinson", "team": "ATL", "pos": "RB", "market": "Anytime TD", "odds": "-125", "prob": 58.0, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "MIN LB Blake Cashman OUT; ATL entire RZ offense"}, {"player": "Justin Jefferson", "team": "MIN", "pos": "WR", "market": "Anytime TD", "odds": "-110", "prob": 55.2, "stars": 5.0, "tag": "VALUE LEAN", "note": "Addison OUT; 29.9% target share w/ Cousins"}], "bestValue": [{"player": "Justin Jefferson", "team": "MIN", "pos": "WR", "market": "Over 69.5 Rec Yds", "odds": "-114", "prob": 60.4, "ev": "+12.4% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "#1 Sunday VIP Lock • Jordan Addison OUT confirmed"}, {"player": "Bijan Robinson", "team": "ATL", "pos": "RB", "market": "Over 19.5 Rush Att", "odds": "-128", "prob": 60.8, "ev": "+11.2% EV", "stars": 4.5, "tag": "OFFICIAL", "note": "20+ carries in 5 of 6 games; Cashman OUT"}]}, "TEN_JAX": {"mostLikely": [{"player": "Travis Etienne Jr.", "team": "JAX", "pos": "RB", "market": "Anytime TD", "odds": "-135", "prob": 59.5, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "JAX -13.5 favorite in 48.5 highest Sunday total"}, {"player": "Josh Cameron", "team": "JAX", "pos": "WR", "market": "Anytime TD", "odds": "+180", "prob": 40.2, "stars": 4.5, "tag": "VALUE LEAN", "note": "TEN CB Flott & S Burgess OUT"}], "bestValue": [{"player": "Trevor Lawrence", "team": "JAX", "pos": "QB", "market": "Over 254.5 Pass Yds", "odds": "-113", "prob": 58.6, "ev": "+10.9% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "1-9 TEN missing starting CB Flott & S Burgess"}, {"player": "Tony Pollard", "team": "TEN", "pos": "RB", "market": "4+ Receptions", "odds": "+181", "prob": 49.0, "ev": "+31.0% EV", "stars": 4.5, "tag": "VALUE LEAN", "note": "Trailing +13.5 dump-off script"}]}, "BAL_HOU": {"mostLikely": [{"player": "Nico Collins", "team": "HOU", "pos": "WR", "market": "Anytime TD", "odds": "-115", "prob": 54.0, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "Boutte & Brevin Jordan OUT concentrates HOU RZ targets"}, {"player": "Derrick Henry", "team": "BAL", "pos": "RB", "market": "Anytime TD", "odds": "-120", "prob": 55.5, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "Primary goal-line finisher"}], "bestValue": [{"player": "C.J. Stroud", "team": "HOU", "pos": "QB", "market": "Under 260.5 Pass Yds", "odds": "-111", "prob": 57.6, "ev": "+8.9% EV", "stars": 4.5, "tag": "OFFICIAL", "note": "Boutte & Jordan OUT + HOU -6.5 run-heavy script"}, {"player": "Jacoby Brissett", "team": "BAL", "pos": "QB", "market": "Over 34.5 Pass Att", "odds": "-120", "prob": 58.0, "ev": "+6.3% EV", "stars": 4.5, "tag": "VALUE LEAN", "note": "BAL 70.9% pass rate in Brissett's starts"}]}, "NO_CIN": {"mostLikely": [{"player": "Ja'Marr Chase", "team": "CIN", "pos": "WR", "market": "Anytime TD", "odds": "-130", "prob": 60.5, "stars": 5.0, "tag": "VALUE LEAN", "note": "Tee Higgins OUT; Burrow's undisputed #1 RZ weapon"}, {"player": "Chase Brown", "team": "CIN", "pos": "RB", "market": "Anytime TD", "odds": "-125", "prob": 58.2, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "CIN -9.5 home favorite in 47.5 total"}], "bestValue": [{"player": "Ja'Marr Chase", "team": "CIN", "pos": "WR", "market": "Over 84.5 Rec Yds", "odds": "-115", "prob": 59.6, "ev": "+11.8% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "Tee Higgins OUT confirmed on 11:30 AM inactive list"}, {"player": "Chris Olave", "team": "NO", "pos": "WR", "market": "100+ Rec Yds", "odds": "+350", "prob": 28.5, "ev": "+28.2% EV", "stars": 4.5, "tag": "VALUE LEAN", "note": "CIN #30 DVOA vs WR1s; Olave cleared 100 4x"}]}, "NYJ_MIA": {"mostLikely": [{"player": "Garrett Wilson", "team": "NYJ", "pos": "WR", "market": "Anytime TD", "odds": "+125", "prob": 48.0, "stars": 4.5, "tag": "VALUE LEAN", "note": "Cooper Jr. OUT + MIA CBs Brents & Simpson OUT"}, {"player": "Breece Hall", "team": "NYJ", "pos": "RB", "market": "Anytime TD", "odds": "-120", "prob": 56.0, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "NYJ -5.5 favorite"}], "bestValue": [{"player": "Garrett Wilson", "team": "NYJ", "pos": "WR", "market": "Over 52.5 Rec Yds", "odds": "-114", "prob": 58.4, "ev": "+10.5% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "Cooper Jr. OUT + MIA CBs JuJu Brents & Jaylin Simpson OUT"}]}, "NE_LAC": {"mostLikely": [{"player": "Hunter Henry", "team": "NE", "pos": "TE", "market": "Anytime TD", "odds": "+165", "prob": 42.5, "stars": 4.5, "tag": "VALUE LEAN", "note": "A.J. Brown on IR opens primary NE red-zone role"}, {"player": "Rhamondre Stevenson", "team": "NE", "pos": "RB", "market": "Anytime TD", "odds": "-115", "prob": 54.5, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "NE -2.5 favorite indoors at SoFi"}], "bestValue": [{"player": "Hunter Henry", "team": "NE", "pos": "TE", "market": "Over 42.5 Rec Yds", "odds": "-114", "prob": 58.2, "ev": "+10.4% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "4:05 PM ET Pre-Kickoff Lock • A.J. Brown on IR"}]}, "WAS_ARI": {"mostLikely": [{"player": "Jayden Daniels", "team": "WAS", "pos": "QB", "market": "Anytime TD", "odds": "+115", "prob": 49.0, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "WAS -6.5 road favorite in 45.5 dome"}, {"player": "Trey McBride", "team": "ARI", "pos": "TE", "market": "Anytime TD", "odds": "+230", "prob": 34.8, "stars": 4.5, "tag": "BUBBLE VALUE", "note": "16.1 projected targets in trailing script"}], "bestValue": [{"player": "Trey McBride", "team": "ARI", "pos": "TE", "market": "Anytime TD", "odds": "+230", "prob": 34.8, "ev": "+14.8% EV", "stars": 4.5, "tag": "BUBBLE VALUE", "note": "4:25 PM ET Action Network ATD Value"}, {"player": "Jayden Daniels", "team": "WAS", "pos": "QB", "market": "Over 0.5 INT", "odds": "+178", "prob": 41.0, "ev": "+14.0% EV", "stars": 4.0, "tag": "VALUE LEAN", "note": "7 turnover-worthy plays vs only 2 INTs"}]}, "SEA_SF": {"mostLikely": [{"player": "Jaxon Smith-Njigba", "team": "SEA", "pos": "WR", "market": "Anytime TD", "odds": "+120", "prob": 50.0, "stars": 5.0, "tag": "VALUE LEAN", "note": "10 TDs in 10 games; Darnold returns vs SF"}, {"player": "Christian McCaffrey", "team": "SF", "pos": "RB", "market": "Anytime TD", "odds": "-145", "prob": 61.5, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "Mac Jones checkdown & goal-line anchor"}], "bestValue": [{"player": "Jaxon Smith-Njigba", "team": "SEA", "pos": "WR", "market": "Over 89.5 Rec Yds", "odds": "-114", "prob": 59.8, "ev": "+11.6% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "4:25 PM ET Core Lock • 37.1% target share"}, {"player": "Mike Evans", "team": "SF", "pos": "WR", "market": "Anytime TD", "odds": "+255", "prob": 33.4, "ev": "+18.6% EV", "stars": 4.5, "tag": "BUBBLE VALUE", "note": "113 yds & TD vs SEA in Meeting 1"}]}, "LV_CLE": {"mostLikely": [{"player": "Nick Chubb", "team": "CLE", "pos": "RB", "market": "Anytime TD", "odds": "-115", "prob": 54.5, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "CLE -4.5 SNF home favorite"}, {"player": "Jakobi Meyers", "team": "LV", "pos": "WR", "market": "Anytime TD", "odds": "+195", "prob": 37.5, "stars": 4.0, "tag": "VALUE LEAN", "note": "LV #1 passing option in SNF"}], "bestValue": [{"player": "Deshaun Watson", "team": "CLE", "pos": "QB", "market": "Over 217.5 Pass Yds", "odds": "-117", "prob": 57.9, "ev": "+9.8% EV", "stars": 5.0, "tag": "OFFICIAL", "note": "SNF 8:20 PM ET • CLE -4.5 home fav vs 4-7 LV"}, {"player": "Jakobi Meyers", "team": "LV", "pos": "WR", "market": "Over 49.5 Rec Yds", "odds": "-121", "prob": 58.1, "ev": "+9.4% EV", "stars": 4.5, "tag": "OFFICIAL", "note": "SNF trailing-script WR1 target share"}]}}, "NBA": {"WAS_CHA": {"mostLikely": [{"player": "Anthony Davis", "team": "WAS", "pos": "C", "market": "Over 8.5 REB", "odds": "-132", "prob": 64.2, "stars": 5.0, "tag": "OFFICIAL VIP", "note": "Primary interior anchor in tight -2.5 214.5 grind"}, {"player": "Brandon Miller", "team": "CHA", "pos": "SF", "market": "15+ PTS Alt Floor", "odds": "-310", "prob": 90.4, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "Schröder & Knueppel OUT concentrates CHA wing usage"}], "bestValue": [{"player": "Kyshawn George", "team": "WAS", "pos": "SF", "market": "Over 15.5 PTS", "odds": "+102", "prob": 58.6, "ev": "+18.4% EV", "stars": 5.0, "tag": "OFFICIAL VIP", "note": "Plus-money opener with Vukcevic & Champagnie OUT"}, {"player": "LaMelo Ball", "team": "CHA", "pos": "PG", "market": "Over 7.5 AST", "odds": "-108", "prob": 56.8, "ev": "+9.2% EV", "stars": 4.5, "tag": "VALUE LEAN", "note": "Schröder OUT boosts CHA primary playmaking share"}]}, "DEN_DET": {"mostLikely": [{"player": "Nikola Jokic", "team": "DEN", "pos": "C", "market": "Over 44.5 PRA", "odds": "+104", "prob": 59.4, "stars": 5.0, "tag": "OFFICIAL VIP", "note": "Pulse 3 Active Lock in tight DET -2.5 matchup"}, {"player": "Cade Cunningham", "team": "DET", "pos": "PG", "market": "6+ AST Alt Floor", "odds": "-340", "prob": 91.2, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "Primary hub in 219.5 total home showcase"}], "bestValue": [{"player": "Nikola Jokic", "team": "DEN", "pos": "C", "market": "Over 44.5 PRA", "odds": "+104", "prob": 59.4, "ev": "+21.2% EV", "stars": 5.0, "tag": "OFFICIAL VIP", "note": "Plus-money +104 opener vs 47.2 True-Score PRA proj"}, {"player": "Jamal Murray", "team": "DEN", "pos": "PG", "market": "Over 2.5 3PM", "odds": "+115", "prob": 52.0, "ev": "+11.8% EV", "stars": 4.5, "tag": "BUBBLE VALUE", "note": "DET drop coverage funnels pull-up 3PA"}]}, "LAL_HOU": {"mostLikely": [{"player": "Alperen Sengun", "team": "HOU", "pos": "C", "market": "5+ AST Alt Floor", "odds": "-320", "prob": 90.8, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "High-post hub averaging 7.0 APG at Toyota Center"}, {"player": "Luka Doncic", "team": "LAL", "pos": "PG", "market": "25+ PTS Alt Floor", "odds": "-350", "prob": 91.5, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "34%+ usage floor in high-leverage West clash"}], "bestValue": [{"player": "Austin Reaves", "team": "LAL", "pos": "SG", "market": "Over 19.5 PTS", "odds": "-108", "prob": 58.2, "ev": "+12.0% EV", "stars": 4.5, "tag": "BUBBLE VALUE", "note": "Secondary PnR creator attacking HOU switches"}, {"player": "Amen Thompson", "team": "HOU", "pos": "SF", "market": "Over 7.5 REB", "odds": "+105", "prob": 54.5, "ev": "+11.7% EV", "stars": 4.5, "tag": "VALUE LEAN", "note": "Elite offensive glass rate against LAL small lineups"}]}, "OKC_BKN": {"mostLikely": [{"player": "Shai Gilgeous-Alexander", "team": "OKC", "pos": "PG", "market": "25+ PTS Alt Floor", "odds": "-380", "prob": 92.4, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "32.1 PPG scoring leader; 3Q-safe floor"}, {"player": "Michael Porter Jr.", "team": "BKN", "pos": "SF", "market": "2+ 3PM Alt Floor", "odds": "-340", "prob": 89.2, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "High-volume catch-and-shoot spacer at home"}], "bestValue": [{"player": "Isaiah Hartenstein", "team": "OKC", "pos": "C", "market": "Over 10.5 REB", "odds": "-110", "prob": 59.0, "ev": "+12.6% EV", "stars": 5.0, "tag": "OFFICIAL VIP", "note": "Holmgren OUT locks 32+ mins & glass monopoly"}, {"player": "Cam Thomas", "team": "BKN", "pos": "SG", "market": "Under 23.5 PTS", "odds": "-112", "prob": 57.6, "ev": "+9.0% EV", "stars": 4.5, "tag": "VALUE LEAN", "note": "OKC #1 perimeter defense + blowout sit risk"}]}, "BOS_DAL": {"mostLikely": [{"player": "Jayson Tatum", "team": "BOS", "pos": "SF", "market": "20+ PTS Alt Floor", "odds": "-370", "prob": 91.8, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "Consistent 26+ PPG primary creator"}, {"player": "Cooper Flagg", "team": "DAL", "pos": "SF", "market": "18+ PTS Alt Floor", "odds": "-340", "prob": 90.2, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "24.3 PPG focal point at home"}], "bestValue": [{"player": "Kyrie Irving", "team": "DAL", "pos": "PG", "market": "Over 26.5 P+A", "odds": "-110", "prob": 58.4, "ev": "+11.5% EV", "stars": 5.0, "tag": "BUBBLE VALUE", "note": "Positive regression after cold 3PT outing"}, {"player": "Derrick White", "team": "BOS", "pos": "SG", "market": "Over 2.5 3PM", "odds": "-115", "prob": 58.8, "ev": "+9.9% EV", "stars": 4.5, "tag": "VALUE LEAN", "note": "DAL allows bottom-10 corner 3PA volume"}]}, "SAS_MIL": {"mostLikely": [{"player": "Victor Wembanyama", "team": "SAS", "pos": "C", "market": "10+ REB Alt Floor", "odds": "-360", "prob": 91.4, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "12.3 RPG anchor in high-pace clash"}, {"player": "Tyler Herro", "team": "MIL", "pos": "SG", "market": "18+ PTS Alt Floor", "odds": "-330", "prob": 90.5, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "21.9 PPG primary perimeter scorer for MIL"}], "bestValue": [{"player": "Stephon Castle", "team": "SAS", "pos": "PG", "market": "Over 5.5 AST", "odds": "+105", "prob": 55.2, "ev": "+13.2% EV", "stars": 5.0, "tag": "VALUE LEAN", "note": "Expanding on-ball creation share"}, {"player": "Myles Turner", "team": "MIL", "pos": "C", "market": "Over 1.5 3PM", "odds": "-118", "prob": 59.5, "ev": "+10.0% EV", "stars": 4.5, "tag": "VALUE LEAN", "note": "Pulls Wembanyama out to the 3PT arc"}]}, "NOP_SAC": {"mostLikely": [{"player": "Domantas Sabonis", "team": "SAC", "pos": "C", "market": "10+ REB Alt Floor", "odds": "-380", "prob": 92.2, "stars": 5.0, "tag": "NON-OFFICIAL FLOOR", "note": "13.5 RPG elite glass dominance at home"}, {"player": "Trey Murphy III", "team": "NOP", "pos": "SF", "market": "2+ 3PM Alt Floor", "odds": "-350", "prob": 90.0, "stars": 4.5, "tag": "NON-OFFICIAL FLOOR", "note": "High-volume perimeter sniper vs SAC"}], "bestValue": [{"player": "Darius Acuff Jr.", "team": "SAC", "pos": "PG", "market": "Over 22.5 PTS", "odds": "-105", "prob": 58.9, "ev": "+15.0% EV", "stars": 5.0, "tag": "OFFICIAL VIP", "note": "24.6 PPG avg vs NOP bottom-5 guard defense"}, {"player": "Zion Williamson", "team": "NOP", "pos": "PF", "market": "Over 24.5 PTS", "odds": "-110", "prob": 57.8, "ev": "+10.3% EV", "stars": 4.5, "tag": "BUBBLE VALUE", "note": "Paint mismatch against SAC drop interior"}]}}};
 
     function renderStarRatingBadge(stars) {
       const s = Number(stars || 4.0);
@@ -11692,7 +11866,8 @@ updateBetSlipCartWidget();
 
     function renderMatchupBreakdownPanel(gameKey, isNfl) {
       const sportPool = isNfl ? (MATCHUP_BREAKDOWN_INTEL.NFL || {}) : (MATCHUP_BREAKDOWN_INTEL.NBA || {});
-      const intel = sportPool[gameKey];
+      const revKey = String(gameKey || '').split('_').reverse().join('_');
+      const intel = sportPool[gameKey] || sportPool[revKey];
       if (!intel) return '';
       const leftTitle = isNfl ? '🏈 Most Likely to Score (ATD)' : '🔥 Most Likely to Cover (High-Floor)';
       const rightTitle = isNfl ? '💎 Best Value Plays (ATD & Props)' : '💎 Best Value Plays (Official & Non-Official)';
@@ -11754,6 +11929,7 @@ updateBetSlipCartWidget();
     }
 
     function renderSlateTab() {
+      if (typeof window.renderSlateQuadrantScatterPlot === 'function') window.renderSlateQuadrantScatterPlot();
       renderTrueScoreStrip();
       const grid = document.getElementById('slateGamesGrid');
       if (!grid) return;
@@ -12179,8 +12355,247 @@ updateBetSlipCartWidget();
       `;
     }
 
+    
+    // =========================================================================
+    // SHARPSLATE V2.1 VISUAL ENGINES (PHASE A BELL CURVE, EQUITY/CLV, PHASE B QUADRANT)
+    // =========================================================================
+    window.renderTrueScoreBellCurveSvg = function(p, rt, isLarge) {
+      if (!p) return '';
+      const prob = Math.min(92, Math.max(8, Number((rt && rt.adjustedTrueProb) || p.trueProb || 56)));
+      const line = Number(p.line || 18.5);
+      const isUnder = p.side === 'UNDER';
+      const syn = (typeof PROP_SYNDICATE_META !== 'undefined' && PROP_SYNDICATE_META[p.id]) || {};
+      const arr = (Array.isArray(syn.l10) && syn.l10.length >= 4) ? syn.l10 : [line - 3, line - 1, line + 1, line + 3, line + 2];
+      const meanL10 = arr.reduce((a, b) => a + b, 0) / arr.length;
+      const variance = arr.reduce((a, b) => a + Math.pow(b - meanL10, 2), 0) / arr.length;
+      const sigma = Math.max(line <= 4 ? 1.05 : 2.2, Math.min(line * 0.45, Math.sqrt(variance) || (line * 0.22)));
+
+      const pFrac = prob / 100;
+      const z = (pFrac - 0.5) * 2.55;
+      const projMean = isUnder ? +(line - z * sigma).toFixed(1) : +(line + z * sigma).toFixed(1);
+
+      const W = isLarge ? 560 : 340;
+      const H = isLarge ? 148 : 108;
+      const padL = 18, padR = 18, padT = 22, padB = 24;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const xMin = Math.min(projMean, line) - 2.6 * sigma;
+      const xMax = Math.max(projMean, line) + 2.6 * sigma;
+      const toX = (v) => padL + ((v - xMin) / Math.max(0.1, xMax - xMin)) * plotW;
+      const pdf = (v) => Math.exp(-0.5 * Math.pow((v - projMean) / sigma, 2));
+
+      const N = 64;
+      const pts = [];
+      for (let i = 0; i <= N; i++) {
+        const xv = xMin + (i / N) * (xMax - xMin);
+        const yv = padT + plotH - pdf(xv) * (plotH - 4);
+        pts.push({ xv, x: toX(xv), y: yv });
+      }
+      const lineX = toX(line);
+      const meanX = toX(projMean);
+      const baseY = padT + plotH;
+
+      const winPts = pts.filter(pt => isUnder ? pt.xv <= line : pt.xv >= line);
+      const lossPts = pts.filter(pt => isUnder ? pt.xv >= line : pt.xv <= line);
+      const lineY = padT + plotH - pdf(line) * (plotH - 4);
+
+      const makeArea = (subset, isRight) => {
+        if (!subset.length) return '';
+        const ordered = isRight
+          ? [{ x: lineX, y: baseY }, { x: lineX, y: lineY }, ...subset, { x: subset[subset.length - 1].x, y: baseY }]
+          : [{ x: subset[0].x, y: baseY }, ...subset, { x: lineX, y: lineY }, { x: lineX, y: baseY }];
+        return ordered.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ') + ' Z';
+      };
+
+      const winPath = makeArea(winPts, !isUnder);
+      const lossPath = makeArea(lossPts, isUnder);
+      const strokePath = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
+      const uid = `bell_${String(p.id || 'x').replace(/[^a-zA-Z0-9]/g, '')}_${isLarge ? 'lg' : 'sm'}`;
+
+      return `
+        <div class="og-bell-card space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono-code">
+            <span class="text-emerald-300 font-extrabold">📈 True-Score™ vs. Vegas Curve</span>
+            <span class="text-slate-300">Proj <strong class="text-cyan-300">${projMean}</strong> vs Line <strong class="text-white">${line}</strong> <span class="text-emerald-400 font-extrabold">(${p.side} ${prob.toFixed(1)}%)</span></span>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block" role="img" aria-label="True-Score vs Vegas probability bell curve for ${p.player}">
+            <defs>
+              <linearGradient id="${uid}_win" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#34D399" stop-opacity="0.62"/>
+                <stop offset="100%" stop-color="#059669" stop-opacity="0.06"/>
+              </linearGradient>
+              <linearGradient id="${uid}_loss" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#0F172A" stop-opacity="0.04"/>
+              </linearGradient>
+            </defs>
+            <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+            <path d="${lossPath}" fill="url(#${uid}_loss)"/>
+            <path d="${winPath}" fill="url(#${uid}_win)"/>
+            <path d="${strokePath}" fill="none" stroke="#34D399" stroke-width="2.2"/>
+            <line x1="${lineX.toFixed(1)}" y1="${padT - 6}" x2="${lineX.toFixed(1)}" y2="${baseY}" stroke="#F8FAFC" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="${Math.min(W - 58, Math.max(40, lineX)).toFixed(1)}" y="${padT - 9}" fill="#F8FAFC" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace" text-anchor="middle">VEGAS ${line}</text>
+            <circle cx="${meanX.toFixed(1)}" cy="${(padT + 4).toFixed(1)}" r="3.2" fill="#38BDF8"/>
+            <text x="${Math.min(W - 44, Math.max(44, meanX)).toFixed(1)}" y="${H - 6}" fill="#38BDF8" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace" text-anchor="middle">PROJ ${projMean}</text>
+          </svg>
+        </div>
+      `;
+    };
+
+    window.renderBankrollEquityAndClvDonut = function() {
+      const curveHost = document.getElementById('bankrollEquityCurveSvgHost');
+      const donutHost = document.getElementById('clvDonutSvgHost');
+      if (!curveHost && !donutHost) return;
+      const rows = (state.ledger || []).slice();
+
+      const byDate = {};
+      rows.forEach(r => {
+        const d = String(r.date || '2026-11-20');
+        byDate[d] = (byDate[d] || 0) + (Number(r.units) || 0);
+      });
+      const dates = Object.keys(byDate).sort();
+      let cum = 0;
+      const series = [{ date: 'Start', val: 0 }];
+      dates.forEach(d => {
+        cum = +(cum + byDate[d]).toFixed(2);
+        series.push({ date: d.slice(5), val: cum });
+      });
+
+      const netUnits = series[series.length - 1].val;
+      const peakUnits = Math.max(...series.map(s => s.val), 0);
+      const netEl = document.getElementById('equityCurveNetBadge');
+      const peakEl = document.getElementById('equityCurvePeakBadge');
+      if (netEl) netEl.textContent = `${netUnits >= 0 ? '+' : ''}${netUnits.toFixed(2)}u`;
+      if (peakEl) peakEl.textContent = `Peak: ${peakUnits >= 0 ? '+' : ''}${peakUnits.toFixed(2)}u`;
+
+      if (curveHost) {
+        const W = 580, H = 152, pL = 36, pR = 16, pT = 16, pB = 24;
+        const vals = series.map(s => s.val);
+        const minV = Math.min(0, ...vals) - 1;
+        const maxV = Math.max(2, ...vals) + 1;
+        const toX = (i) => pL + (i / Math.max(1, series.length - 1)) * (W - pL - pR);
+        const toY = (v) => pT + (1 - (v - minV) / Math.max(0.5, maxV - minV)) * (H - pT - pB);
+        const zeroY = toY(0);
+        const lineD = series.map((s, i) => `${i === 0 ? 'M' : 'L'}${toX(i).toFixed(1)},${toY(s.val).toFixed(1)}`).join(' ');
+        const areaD = `${lineD} L${toX(series.length - 1).toFixed(1)},${zeroY.toFixed(1)} L${toX(0).toFixed(1)},${zeroY.toFixed(1)} Z`;
+
+        curveHost.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">
+            <defs>
+              <linearGradient id="eqGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#34D399" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#059669" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <line x1="${pL}" y1="${zeroY.toFixed(1)}" x2="${W - pR}" y2="${zeroY.toFixed(1)}" stroke="rgba(148,163,184,0.35)" stroke-dasharray="4 3" stroke-width="1"/>
+            <text x="4" y="${(zeroY + 3).toFixed(1)}" fill="#94A3B8" font-size="9" font-family="JetBrains Mono, monospace">0u</text>
+            <path d="${areaD}" fill="url(#eqGrad)"/>
+            <path d="${lineD}" fill="none" stroke="#34D399" stroke-width="2.5"/>
+            ${series.map((s, i) => {
+              const cx = toX(i).toFixed(1), cy = toY(s.val).toFixed(1);
+              const showLbl = i === 0 || i === series.length - 1 || (series.length <= 8) || (i % Math.ceil(series.length / 6) === 0);
+              return `
+                <circle cx="${cx}" cy="${cy}" r="${i === series.length - 1 ? 4.2 : 2.6}" fill="${s.val >= 0 ? '#34D399' : '#FB7185'}">
+                  <title>${s.date}: ${s.val >= 0 ? '+' : ''}${s.val.toFixed(2)}u</title>
+                </circle>
+                ${showLbl ? `<text x="${cx}" y="${H - 6}" fill="#94A3B8" font-size="8.5" font-family="JetBrains Mono, monospace" text-anchor="middle">${s.date}</text>` : ''}
+              `;
+            }).join('')}
+          </svg>
+        `;
+      }
+
+      if (donutHost) {
+        const activeRows = rows.filter(r => r.result !== 'VOID');
+        const clvHits = activeRows.filter(r => {
+          const c = String(r.clv || '');
+          return c.includes('✅') || c.includes('+') || c.toLowerCase().includes('beat');
+        }).length;
+        const pct = Math.round((clvHits / Math.max(1, activeRows.length)) * 100);
+        const R = 44, C = 2 * Math.PI * R;
+        const dash = ((pct / 100) * C).toFixed(1);
+        donutHost.innerHTML = `
+          <svg width="116" height="116" viewBox="0 0 116 116">
+            <circle cx="58" cy="58" r="${R}" fill="none" stroke="rgba(30,41,59,0.9)" stroke-width="11"/>
+            <circle cx="58" cy="58" r="${R}" fill="none" stroke="#34D399" stroke-width="11" stroke-linecap="round"
+              stroke-dasharray="${dash} ${C.toFixed(1)}" transform="rotate(-90 58 58)"/>
+            <text x="58" y="55" fill="#FFFFFF" font-size="20" font-weight="900" font-family="JetBrains Mono, monospace" text-anchor="middle">${pct}%</text>
+            <text x="58" y="71" fill="#34D399" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">CLV BEAT</text>
+          </svg>
+        `;
+        const foot = document.getElementById('clvDonutFooterMeta');
+        if (foot) {
+          const wins = activeRows.filter(r => r.result === 'WON').length;
+          foot.innerHTML = `
+            <div class="rounded-lg bg-slate-900/90 border border-white/10 p-1.5">
+              <div class="text-slate-400">CLV Verified</div>
+              <div class="text-emerald-300 font-extrabold">${clvHits}/${activeRows.length}</div>
+            </div>
+            <div class="rounded-lg bg-slate-900/90 border border-white/10 p-1.5">
+              <div class="text-slate-400">Graded Wins</div>
+              <div class="text-cyan-300 font-extrabold">${wins}/${activeRows.length}</div>
+            </div>
+          `;
+        }
+      }
+    };
+
+    window.renderSlateQuadrantScatterPlot = function() {
+      const host = document.getElementById('slateQuadrantSvgHost');
+      if (!host) return;
+      const games = (SLATE_MATCHUPS || []);
+      if (!games.length) { host.innerHTML = ''; return; }
+
+      const W = 620, H = 205, pL = 44, pR = 24, pT = 22, pB = 28;
+      const totals = games.map(g => Number(g.total || g.bookTotal || 222));
+      const spreads = games.map(g => {
+        const m = String(g.spread || g.bookSpread || '0').match(/([0-9]+(?:\.[0-9]+)?)/);
+        return m ? parseFloat(m[1]) : 4.5;
+      });
+      const minT = Math.min(...totals) - 4, maxT = Math.max(...totals) + 4;
+      const maxS = Math.max(12.5, ...spreads) + 1;
+      const midT = (minT + maxT) / 2;
+      const midS = 6.5;
+
+      const toX = (sp) => pL + (1 - Math.min(maxS, Math.max(0, sp)) / maxS) * (W - pL - pR);
+      const toY = (tot) => pT + (1 - (tot - minT) / Math.max(1, maxT - minT)) * (H - pT - pB);
+      const midX = toX(midS), midY = toY(midT);
+
+      host.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">
+          <rect x="${midX.toFixed(1)}" y="${pT}" width="${(W - pR - midX).toFixed(1)}" height="${(midY - pT).toFixed(1)}" fill="rgba(16,185,129,0.08)"/>
+          <rect x="${pL}" y="${pT}" width="${(midX - pL).toFixed(1)}" height="${(midY - pT).toFixed(1)}" fill="rgba(245,158,11,0.06)"/>
+          <rect x="${midX.toFixed(1)}" y="${midY.toFixed(1)}" width="${(W - pR - midX).toFixed(1)}" height="${(H - pB - midY).toFixed(1)}" fill="rgba(6,182,212,0.06)"/>
+          <rect x="${pL}" y="${midY.toFixed(1)}" width="${(midX - pL).toFixed(1)}" height="${(H - pB - midY).toFixed(1)}" fill="rgba(244,63,94,0.06)"/>
+          <line x1="${midX.toFixed(1)}" y1="${pT}" x2="${midX.toFixed(1)}" y2="${H - pB}" stroke="rgba(148,163,184,0.3)" stroke-dasharray="4 3"/>
+          <line x1="${pL}" y1="${midY.toFixed(1)}" x2="${W - pR}" y2="${midY.toFixed(1)}" stroke="rgba(148,163,184,0.3)" stroke-dasharray="4 3"/>
+          <text x="${W - pR - 4}" y="${pT + 12}" fill="#34D399" font-size="8.5" font-weight="800" font-family="JetBrains Mono, monospace" text-anchor="end">🚀 PRIME OVERS (TIGHT + HIGH TOTAL)</text>
+          <text x="${pL + 4}" y="${pT + 12}" fill="#FBBF24" font-size="8.5" font-weight="800" font-family="JetBrains Mono, monospace">⚡ BLOWOUT WATCH</text>
+          <text x="${W - pR - 4}" y="${H - pB - 5}" fill="#38BDF8" font-size="8.5" font-weight="800" font-family="JetBrains Mono, monospace" text-anchor="end">🛡️ GRIND &amp; TIGHT</text>
+          <text x="${pL + 4}" y="${H - pB - 5}" fill="#FB7185" font-size="8.5" font-weight="800" font-family="JetBrains Mono, monospace">🛑 UNDER SNIPER ZONE</text>
+          <text x="${W / 2}" y="${H - 6}" fill="#94A3B8" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle">← Wider Spread (Blowout Risk)      Spread Tightness      Closer Spread (4Q Minutes) →</text>
+          <text x="12" y="${H / 2}" fill="#94A3B8" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle" transform="rotate(-90 12 ${H / 2})">Vegas Total</text>
+          ${games.map((g, i) => {
+            const cx = toX(spreads[i]);
+            const cy = toY(totals[i]);
+            const lbl = `${g.awayAbbr || ''}@${g.homeAbbr || ''}`;
+            const dotCol = (totals[i] >= midT && spreads[i] <= midS) ? '#34D399' : (spreads[i] > midS ? '#FBBF24' : '#38BDF8');
+            return `
+              <g style="cursor:pointer;">
+                <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="${dotCol}" stroke="#020617" stroke-width="1.8">
+                  <title>${g.away} @ ${g.home} • ${g.spread} • O/U ${totals[i]}</title>
+                </circle>
+                <text x="${cx.toFixed(1)}" y="${(cy - 9).toFixed(1)}" fill="#F8FAFC" font-size="9" font-weight="800" font-family="JetBrains Mono, monospace" text-anchor="middle">${lbl}</text>
+              </g>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    };
+
     function renderLedgerTab() {
       state.ledger = deduplicateLedgerArray(state.ledger);
+      if (typeof window.renderBankrollEquityAndClvDonut === 'function') window.renderBankrollEquityAndClvDonut();
       const tbody = document.getElementById('ledgerTableBody');
 
       const isRowPotd = (r) => r.category === 'POTD' || !!r.isPotd || String(r.player || '').includes('Pick of the Day') || ['led-nov13-wagner-potd', 'led-nov12-maxey', 'led-nov11-sengun', 'led-nov10-wagner', 'led-nov9-sengun', 'led-nov8-reaves', 'led-nov7-towns', 'led-nov6-reaves', 'led-nov5-1', 'led-1', 'led-14', 'led-20'].includes(r.id);
@@ -14013,6 +14428,30 @@ updateBetSlipCartWidget();
         return `
           <div class="prop-card-modern flex flex-col justify-between gap-3 border ${liveStarred ? 'border-cyan-400/70' : (item.isBubble ? 'border-purple-500/40' : 'border-white/10')}">
             <div class="space-y-2.5">
+              <!-- PHASE C: Live Pace Progress Track (Actual vs Expected vs Projected vs Line) -->
+              ${(() => {
+                const lineVal = Number(item.line || 10);
+                const curVal = Number(pace.current || 0);
+                const projVal = Number(pace.projFinal || lineVal);
+                const maxBar = Math.max(lineVal * 1.35, projVal * 1.15, curVal + 2, 5);
+                const curPct = Math.min(100, Math.max(3, Math.round((curVal / maxBar) * 100)));
+                const linePct = Math.min(94, Math.max(15, Math.round((lineVal / maxBar) * 100)));
+                const projPct = Math.min(98, Math.max(6, Math.round((projVal / maxBar) * 100)));
+                const isGood = item.side === 'UNDER' ? projVal < lineVal : projVal >= lineVal;
+                return `
+                  <div class="rounded-xl bg-slate-950/90 border border-white/10 px-2.5 py-2 space-y-1">
+                    <div class="flex items-center justify-between text-[10px] font-mono-code">
+                      <span class="text-slate-300 font-bold">📡 Pace Track: <strong class="text-white">${curVal}</strong> / ${lineVal} ${item.stat}</span>
+                      <span class="font-extrabold ${isGood ? 'text-emerald-400' : 'text-amber-300'}">Proj ${projVal} (${pace.liveProb.toFixed(0)}%)</span>
+                    </div>
+                    <div class="og-pace-track">
+                      <div style="position:absolute;left:0;top:0;bottom:0;width:${curPct}%;background:linear-gradient(90deg,#059669,#34d399);border-radius:999px;"></div>
+                      <div title="Target Line ${lineVal}" style="position:absolute;left:${linePct}%;top:-3px;bottom:-3px;width:2.5px;background:#fbbf24;box-shadow:0 0 6px rgba(251,191,36,0.9);"></div>
+                      <div title="Projected Final ${projVal}" style="position:absolute;left:calc(${projPct}% - 4px);top:-1px;width:9px;height:9px;border-radius:999px;background:#38bdf8;border:1.5px solid #020617;box-shadow:0 0 8px rgba(56,189,248,0.95);"></div>
+                    </div>
+                  </div>
+                `;
+              })()}
               <!-- Top Row: Tier Badge + Live Game Clock + Pre-Game & Live Slip Buttons -->
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -15163,6 +15602,24 @@ updateBetSlipCartWidget();
                 </div>
               </div>
 
+              <!-- PHASE C: DFS Value Gap Meter (DFS Line vs 5-Lens Projection) -->
+              ${(() => {
+                const dfsL = Number(p.currentLine || p.line || 0);
+                const projN = Number(p.projection || (p.direction === 'LESS' ? dfsL - 2 : dfsL + 2));
+                const gap = +(p.direction === 'LESS' ? (dfsL - projN) : (projN - dfsL)).toFixed(1);
+                const fillPct = Math.min(100, Math.max(18, Math.round(Math.abs(gap) / Math.max(1, dfsL * 0.18) * 100)));
+                return `
+                  <div class="rounded-xl bg-slate-950/85 border border-cyan-500/25 px-2.5 py-2 mb-2.5 space-y-1">
+                    <div class="flex items-center justify-between text-[10px] font-mono-code">
+                      <span class="text-cyan-300 font-extrabold">⚡ Value Gap Meter</span>
+                      <span class="text-emerald-300 font-extrabold">${gap >= 0 ? '+' : ''}${gap} ${p.stat} Discrepancy (${p.adjWinProb}% Win)</span>
+                    </div>
+                    <div class="og-vgap-track">
+                      <div style="position:absolute;left:0;top:0;bottom:0;width:${fillPct}%;background:linear-gradient(90deg,#06b6d4,#34d399);box-shadow:0 0 10px rgba(6,182,212,0.65);border-radius:999px;"></div>
+                    </div>
+                  </div>
+                `;
+              })()}
               <!-- Brief 1-Sentence Why + Goblin/Demon & Reboot Tags -->
               <p class="qv-hide-in-quick text-xs text-slate-200 leading-relaxed"><span class="text-cyan-400 font-extrabold uppercase text-[10px] mr-1">Why It's a Smash:</span>${p.briefWhy}</p>
 
@@ -16854,113 +17311,199 @@ updateBetSlipCartWidget();
         }
       }
 
+      state.shareReceiptMode = state.shareReceiptMode || 'PICK';
+      window.setShareReceiptMode = function(mode) {
+        state.shareReceiptMode = mode === 'RECEIPT' ? 'RECEIPT' : 'PICK';
+        const b1 = document.getElementById('slipModePickBtn');
+        const b2 = document.getElementById('slipModeReceiptBtn');
+        if (b1 && b2) {
+          b1.className = state.shareReceiptMode === 'PICK'
+            ? 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-400 text-slate-950 cursor-pointer transition'
+            : 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition';
+          b2.className = state.shareReceiptMode === 'RECEIPT'
+            ? 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-400 text-slate-950 cursor-pointer transition'
+            : 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition';
+        }
+        renderShareableSlipCanvas();
+      };
+      window.openWinReceiptModal = function(mode) {
+        state.shareReceiptMode = mode || 'RECEIPT';
+        const m = document.getElementById('slipGraphicModal');
+        if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        window.setShareReceiptMode(state.shareReceiptMode);
+      };
+
+      function drawCourtLineBackdrop(ctx, W, H) {
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#040d09');
+        bg.addColorStop(0.5, '#06150f');
+        bg.addColorStop(1, '#030907');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.11)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(36, 36, W - 72, H - 72);
+        ctx.strokeRect(W / 2 - 180, 36, 360, 290);
+        ctx.beginPath();
+        ctx.arc(W / 2, 326, 130, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(W / 2, 110, 440, 0.14 * Math.PI, 0.86 * Math.PI);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(36, H * 0.56);
+        ctx.lineTo(W - 36, H * 0.56);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(W / 2, H * 0.56, 145, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeRect(W / 2 - 180, H - 310, 360, 274);
+        ctx.restore();
+
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(92, 118, 86, 86);
+        ctx.fillStyle = '#34d399';
+        ctx.font = '900 44px Inter, sans-serif';
+        ctx.fillText('SS', 107, 178);
+      }
+
       function renderShareableSlipCanvas() {
         const canvas = document.getElementById('shareableSlipCanvas');
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
+        const W = canvas.width || 1080;
+        const H = canvas.height || 1350;
+        drawCourtLineBackdrop(ctx, W, H);
+
+        const isReceiptMode = state.shareReceiptMode === 'RECEIPT';
         const targetId = state.activeShareTarget;
-        if (targetId && (targetId.startsWith('p') || targetId.startsWith('b'))) {
-          const p = state.props.find(x => x.id === targetId) || (state.bubbleWatchlist || []).find(x => x.id === targetId);
-          if (p) {
-            const mb = computeMultiBookStrip(p);
-            ctx.fillStyle = '#060911';
-            ctx.fillRect(0, 0, 540, 360);
-            const grad = ctx.createLinearGradient(0, 0, 540, 64);
-            grad.addColorStop(0, '#064e3b');
-            grad.addColorStop(1, '#0f172a');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 540, 64);
-            ctx.fillStyle = '#34d399';
-            ctx.font = 'bold 18px Inter, sans-serif';
-            const isNflCard = state.activeSport === 'NFL';
-            ctx.fillText(`${state.saasConfig.brandName} — ${isNflCard ? 'SHARPSLATE NFL v4.4 NFL VIP TICKET' : 'VERIFIED SHARPSLATE v8.8 NBA VIP TICKET'}`, 20, 30);
-            ctx.fillStyle = '#cbd5e1';
-            ctx.font = '12px JetBrains Mono, monospace';
-            ctx.fillText(`${p.matchup}  |  BEST BOOK: ${mb.bestBook.key.toUpperCase()} (${formatOdds(mb.bestBook.odds)})`, 20, 50);
+        const p = (!isReceiptMode && targetId)
+          ? (state.props.find(x => x.id === targetId) || (state.bubbleWatchlist || []).find(x => x.id === targetId) || state.props[0])
+          : state.props[0];
 
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(20, 80, 500, 195);
-            ctx.strokeStyle = '#10b981';
-            ctx.strokeRect(20, 80, 500, 195);
+        if (!isReceiptMode && p) {
+          const mb = computeMultiBookStrip(p);
+          const adjOdds = mb.bestBook.odds;
+          const implied = oddsToImpliedProb(adjOdds);
+          const edge = p.trueProb - implied;
+          const sm = window.evaluateSharpMicrostructure ? window.evaluateSharpMicrostructure(p) : null;
+          const marketLabel = sm ? sm.badge.replace(/[^\w\s+-]/g, '').trim().toUpperCase().slice(0, 22) : 'SOFT-BOOK LAG';
 
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 22px Inter, sans-serif';
-            ctx.fillText(`${p.player} (${p.team} • ${p.pos})`, 36, 118);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '700 28px JetBrains Mono, monospace';
+          ctx.fillText('SHARPSLATE · VERIFIED EDGE', 208, 172);
 
-            ctx.fillStyle = '#34d399';
-            ctx.font = 'bold 20px JetBrains Mono, monospace';
-            ctx.fillText(`${p.side} ${p.line} ${p.stat} (${formatOdds(mb.bestBook.odds)})`, 36, 152);
-
-            ctx.fillStyle = '#38bdf8';
-            ctx.font = 'bold 14px JetBrains Mono, monospace';
-            ctx.fillText(`🎯 Cover Prob: ${p.trueProb.toFixed(1)}%  |  ⚡ Matchup Edge: +${(p.epmDelta || 4.5).toFixed(1)} EPM`, 36, 188);
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = '12px Inter, sans-serif';
-            ctx.fillText(`🔥 Catalyst: ${(p.epmSummary || p.preTipNote || '').slice(0, 66)}...`, 36, 220);
-
-            ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 12px JetBrains Mono, monospace';
-            ctx.fillText(`🛡️ 90% Alt-Floor & Ladder: ${(p.ladder || p.clvTarget || '').slice(0, 60)}`, 36, 250);
-
-            ctx.fillStyle = '#94a3b8';
-            ctx.font = '11px Inter, sans-serif';
-            ctx.fillText(isNflCard ? 'Median-Anchored Log-Normal & Power De-Vig Verified • alphaprop.pro' : '10,000-Trial Negative Binomial & Coach Presser Verified • alphaprop.pro', 20, 335);
-            return;
-          }
-        }
-
-        ctx.fillStyle = '#060911';
-        ctx.fillRect(0, 0, 540, 360);
-
-        // Header bar
-        const grad = ctx.createLinearGradient(0, 0, 540, 60);
-        grad.addColorStop(0, '#064e3b');
-        grad.addColorStop(1, '#1e1b4b');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 540, 64);
-
-        ctx.fillStyle = '#34d399';
-        ctx.font = 'bold 18px Inter, sans-serif';
-        const isNflSlip = state.activeSport === 'NFL';
-        ctx.fillText(`${state.saasConfig.brandName} — ${isNflSlip ? 'SHARPSLATE NFL v4.4 NFL SLIP' : 'SHARPSLATE v8.8 NBA VIP SLIP'}`, 20, 30);
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = '12px JetBrains Mono, monospace';
-        ctx.fillText(`BOOK: ${state.selectedBook.toUpperCase()}  |  10,000 MONTE CARLO VERIFIED`, 20, 50);
-
-        // List top 4 props or active ladder legs
-        const topPicks = state.props.slice(0, 4);
-        topPicks.forEach((p, i) => {
-          const y = 85 + i * 54;
-          ctx.fillStyle = '#0f172a';
-          ctx.fillRect(18, y, 504, 44);
-          ctx.strokeStyle = '#334155';
-          ctx.strokeRect(18, y, 504, 44);
-
+          const nameParts = String(p.player || 'SHARPSLATE PICK').toUpperCase().split(' ');
+          const firstName = nameParts[0] || '';
+          const lastName = nameParts.slice(1).join(' ') || '';
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 13px Inter, sans-serif';
-          ctx.fillText(`${i + 1}. ${p.player} (${p.team}) — ${p.side} ${p.line} ${p.stat}`, 28, y + 18);
-
-          ctx.fillStyle = '#c084fc';
-          ctx.font = '11px JetBrains Mono, monospace';
-          ctx.fillText(`EPM: +${p.epmTotal.toFixed(1)} (+${p.epmDelta.toFixed(1)} Δ) | True Win: ${p.trueProb.toFixed(1)}%`, 28, y + 36);
+          ctx.font = '900 108px Inter, sans-serif';
+          ctx.fillText(firstName.slice(0, 13), 92, 345);
+          ctx.fillText(lastName.slice(0, 13), 92, 458);
 
           ctx.fillStyle = '#34d399';
-          ctx.font = 'bold 13px JetBrains Mono, monospace';
-          ctx.fillText(`${formatOdds(getBookAdjustedOdds(p.baseOdds, state.selectedBook))}`, 465, y + 26);
-        });
+          ctx.fillRect(92, 505, W - 184, 110);
+          ctx.fillStyle = '#030a07';
+          ctx.font = '900 54px JetBrains Mono, monospace';
+          const pillText = `${p.side} ${p.line} ${p.stat} (${formatOdds(adjOdds)})`;
+          ctx.fillText(pillText.slice(0, 28), 118, 579);
 
-        // Footer
-        const combOdds = (document.getElementById('altCombinedOdds')?.textContent || '+135') || '+185';
-        const combProb = (document.getElementById('altCombinedTrueProb')?.textContent || '62.8%') || '46.2%';
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = 'bold 15px JetBrains Mono, monospace';
-        ctx.fillText(`LADDER ODDS: ${combOdds}   |   COVER PROB: ${combProb}`, 20, 332);
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '11px Inter, sans-serif';
-        ctx.fillText('Safe Bet Cap Bankroll Protected • Passcode: ' + state.saasConfig.passcode, 20, 350);
+          const rows = [
+            ['MODEL PROB:', `${p.trueProb.toFixed(1)}%`, '#34d399'],
+            ['BOOK IMPLIED:', `${implied.toFixed(1)}% (${edge >= 0 ? '+' : ''}${edge.toFixed(1)}% EV)`, '#38bdf8'],
+            ['MARKET SIGNAL:', marketLabel, '#ffffff'],
+            ['UNIT STAKE:', `${Number(p.units || 1.0).toFixed(1)}u VERIFIED`, '#fbbf24']
+          ];
+          rows.forEach((r, idx) => {
+            const y = 735 + idx * 116;
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.28)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(92, y - 56);
+            ctx.lineTo(W - 92, y - 56);
+            ctx.stroke();
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '700 32px JetBrains Mono, monospace';
+            ctx.fillText(r[0], 92, y);
+
+            ctx.fillStyle = r[2];
+            ctx.font = '800 34px JetBrains Mono, monospace';
+            const tw = ctx.measureText(r[1]).width;
+            ctx.fillText(r[1], W - 92 - tw, y);
+          });
+
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.28)';
+          ctx.beginPath();
+          ctx.moveTo(92, 1140);
+          ctx.lineTo(W - 92, 1140);
+          ctx.stroke();
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '600 24px JetBrains Mono, monospace';
+          ctx.fillText(`${p.matchup}  •  BEST BOOK: ${mb.bestBook.key.toUpperCase()}`, 92, 1192);
+        } else {
+          const wins = (state.ledger || []).filter(r => r.result === 'WON').slice(0, 5);
+          const allGraded = (state.ledger || []).filter(r => r.result === 'WON' || r.result === 'LOST');
+          const totalWins = allGraded.filter(r => r.result === 'WON').length;
+          const totalNet = (state.ledger || []).reduce((a, r) => a + (Number(r.units) || 0), 0);
+          const clvBeat = (state.ledger || []).filter(r => String(r.clv || '').includes('✅') || String(r.clv || '').includes('+')).length;
+          const clvPct = Math.round((clvBeat / Math.max(1, (state.ledger || []).length)) * 100);
+
+          ctx.fillStyle = '#34d399';
+          ctx.font = '700 28px JetBrains Mono, monospace';
+          ctx.fillText('SHARPSLATE · VERIFIED WIN RECEIPT', 208, 172);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 84px Inter, sans-serif';
+          ctx.fillText('CLV & WIN', 92, 320);
+          ctx.fillText('RECEIPT', 92, 412);
+
+          ctx.fillStyle = '#34d399';
+          ctx.fillRect(92, 456, W - 184, 96);
+          ctx.fillStyle = '#030a07';
+          ctx.font = '900 44px JetBrains Mono, monospace';
+          ctx.fillText(`${totalNet >= 0 ? '+' : ''}${totalNet.toFixed(2)}u NET  •  ${clvPct}% CLV BEAT`, 118, 520);
+
+          wins.forEach((w, idx) => {
+            const y = 638 + idx * 104;
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.22)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(92, y - 48);
+            ctx.lineTo(W - 92, y - 48);
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 30px Inter, sans-serif';
+            ctx.fillText(`✅ ${String(w.player || '').slice(0, 26)}`, 92, y - 6);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 22px JetBrains Mono, monospace';
+            ctx.fillText(String(w.prop || '').slice(0, 44), 92, y + 28);
+
+            const uTxt = `+${Number(w.units || 0).toFixed(2)}u`;
+            ctx.fillStyle = '#34d399';
+            ctx.font = '900 32px JetBrains Mono, monospace';
+            const uw = ctx.measureText(uTxt).width;
+            ctx.fillText(uTxt, W - 92 - uw, y + 4);
+          });
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '700 24px JetBrains Mono, monospace';
+          ctx.fillText(`VERIFIED LEDGER: ${totalWins}-${allGraded.length - totalWins}  •  100% TRANSPARENCY AUDIT`, 92, 1192);
+        }
+
+        ctx.fillStyle = '#34d399';
+        ctx.fillRect(0, H - 96, W, 96);
+        ctx.fillStyle = '#030a07';
+        ctx.font = '900 32px JetBrains Mono, monospace';
+        const fTxt = '7-DAY FREE TRIAL  ·  SHARPSLATE.PRO';
+        const fw = ctx.measureText(fTxt).width;
+        ctx.fillText(fTxt, (W - fw) / 2, H - 36);
       }
-
 
       document.getElementById('closeSlipGraphicModalBtn').addEventListener('click', () => {
         const m = document.getElementById('slipGraphicModal');
@@ -19293,10 +19836,10 @@ updateBetSlipCartWidget();
           const nflDfsLosses = (DFS_HISTORICAL_LEDGER || []).filter(r => r.result === 'LOST').length;
           const nflDfsTot = nflDfsWins + nflDfsLosses;
           const nflDfsPct = nflDfsTot > 0 ? ((nflDfsWins / nflDfsTot) * 100).toFixed(1) : '75.0';
-          setElTxt('dfsKpiSquareRecord', nflDfsTot > 0 ? `${nflDfsWins}-${nflDfsLosses} (${nflDfsPct}%)` : 'Week 11 Live');
+          setElTxt('dfsKpiSquareRecord', nflDfsTot > 0 ? `${nflDfsWins}-${nflDfsLosses} (${nflDfsPct}%)` : 'Week 12 Live');
           setElTxt('dfsKpiFlexRecord', '5-Pick 10x Armed');
           setElTxt('dfsKpiPowerRecord', '2-Pick 3x Armed');
-          setElTxt('dfsKpiTrapFadeRecord', `${(DFS_POPULAR_TRAPS || []).length} Week 11 Traps`);
+          setElTxt('dfsKpiTrapFadeRecord', `${(DFS_POPULAR_TRAPS || []).length} Week 12 Traps`);
         } else {
           setElTxt('dfsKpiSquareRecord', NBA_BANNER_SNAPSHOT.dfsKpis.sq);
           setElTxt('dfsKpiFlexRecord', NBA_BANNER_SNAPSHOT.dfsKpis.fl);
@@ -19319,7 +19862,7 @@ updateBetSlipCartWidget();
         // Re-render EVERY tab & drawer so all 9 tabs stay 100% synced!
         try { if (typeof renderVipPropsBoard === 'function') renderVipPropsBoard(); } catch (e) { console.warn('renderVipPropsBoard:', e); }
         try { if (typeof window.syncNflNativeChrome === 'function') window.syncNflNativeChrome();
-      // Default to NFL Week 11 SharpSlate NFL v4.4 view on first load (NBA 1 click away)
+      // Default to NFL Week 12 SharpSlate NFL v4.4 view on first load (NBA 1 click away)
       if (!window.__alphaAutoNflInitDone && typeof window.switchAlphaSport === 'function') {
         window.__alphaAutoNflInitDone = true;
         setTimeout(() => { try { window.switchAlphaSport('NFL'); } catch (e) {} }, 60);
