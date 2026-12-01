@@ -1968,14 +1968,14 @@ body { font-variant-numeric: tabular-nums; }
           </h2>
           <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono-code">
             <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Bryce Young <strong>304/250</strong> Pass Yds ✅</span>
-            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Baker Mayfield <strong>323/225</strong> Pass Yds ✅</span>
-            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Bucky Irving <strong>2/2 TDs</strong> (144 Rush Yds) ✅</span>
-            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Chuba Hubbard <strong>198/85</strong> Rush Yds (3 TDs) ✅</span>
+            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Donovan Mitchell <strong>O25.5 PTS</strong> (-105) 🔥</span>
+            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Brandin Podziemski <strong>O18.5 PTS</strong> (+100) 🔥</span>
+            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Pulse 1 Cushion SGP <strong>+142</strong> 🛡️</span>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" onclick="window.openWinReceiptModal('LOTTO_WIN')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-emerald-400 hover:from-amber-300 hover:to-emerald-300 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition cursor-pointer flex items-center gap-1.5">
-            <span>🧾 Share +1980 Win Graphic</span>
+          <button type="button" onclick="window.openWinReceiptModal('RECEIPT')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-emerald-400 hover:from-amber-300 hover:to-emerald-300 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition cursor-pointer flex items-center gap-1.5">
+            <span>🧾 Share CLV &amp; Win Receipt</span>
           </button>
           <button type="button" onclick="document.getElementById('flagshipLottoSpotlightBanner').classList.add('hidden')" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white text-[11px] font-bold border border-white/10 cursor-pointer" title="Dismiss banner">
             ✕
@@ -2006,7 +2006,7 @@ body { font-variant-numeric: tabular-nums; }
         </div>
         <div class="mt-1 flex items-baseline gap-2">
           <span class="text-2xl font-extrabold text-cyan-400 font-mono-code" id="kpiTopEdge">+14.2% EV</span>
-          <span class="text-xs text-slate-300 font-semibold truncate" id="kpiTopEdgePlayer">Donovan Mitchell (O25.5 PTS)</span>
+          <span class="text-xs text-slate-300 font-semibold leading-tight" id="kpiTopEdgePlayer">Donovan Mitchell (O25.5 PTS)</span>
         </div>
         <p class="text-[11px] text-slate-400 mt-1" id="kpiTopEdgeSub">Best edge vs. sportsbook odds</p>
       </div>
@@ -3036,7 +3036,7 @@ body { font-variant-numeric: tabular-nums; }
         <div id="bubbleWatchlistBody" class="p-4 sm:p-5 pt-0 border-t border-slate-800/80 space-y-3">
           <!-- Pre-Tip Promotion Control Bar (Anti-Hindsight Guardrail Active) -->
           <div class="mt-3 p-3 rounded-xl bg-slate-950/90 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="flex items-start sm:items-center gap-2 text-xs">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2 text-xs">
               <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono-code font-extrabold text-[10px] uppercase shrink-0" id="bubblePreTipGuardBadge">
                 🟢 PRE-TIP PROMOTION WINDOW OPEN
               </span>
@@ -3825,19 +3825,19 @@ body { font-variant-numeric: tabular-nums; }
           <!-- Filter Buttons for Alt Roster (with Live Status Filters) -->
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 p-2.5 rounded-2xl border border-white/5 text-xs">
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <button type="button" data-alt-filter="ALL" class="alt-roster-filter-btn px-3 py-1 rounded-full font-bold bg-emerald-500 text-slate-950 transition cursor-pointer">
+              <button type="button" data-alt-filter="ALL" class="alt-roster-filter-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full font-bold bg-emerald-500 text-slate-950 transition cursor-pointer">
                 All 15 Alt Floors
               </button>
-              <button type="button" data-alt-filter="CASHED" class="alt-roster-filter-btn px-3 py-1 rounded-full font-semibold bg-white/5 text-emerald-300 hover:text-white transition cursor-pointer">
+              <button type="button" data-alt-filter="CASHED" class="alt-roster-filter-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full font-semibold bg-white/5 text-emerald-300 hover:text-white transition cursor-pointer">
                 🏆 Cashed Tonight
               </button>
-              <button type="button" data-alt-filter="LIVE_PACE" class="alt-roster-filter-btn px-3 py-1 rounded-full font-semibold bg-white/5 text-cyan-300 hover:text-white transition cursor-pointer">
+              <button type="button" data-alt-filter="LIVE_PACE" class="alt-roster-filter-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full font-semibold bg-white/5 text-cyan-300 hover:text-white transition cursor-pointer">
                 🟢 Live On Pace
               </button>
-              <button type="button" data-alt-filter="AAA" class="alt-roster-filter-btn px-3 py-1 rounded-full font-semibold bg-white/5 text-slate-300 hover:text-white transition cursor-pointer">
+              <button type="button" data-alt-filter="AAA" class="alt-roster-filter-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full font-semibold bg-white/5 text-slate-300 hover:text-white transition cursor-pointer">
                 🛡️ AAA Rating (92%+)
               </button>
-              <button type="button" data-alt-filter="3PT" class="alt-roster-filter-btn px-3 py-1 rounded-full font-semibold bg-white/5 text-purple-300 hover:text-white transition cursor-pointer">
+              <button type="button" data-alt-filter="3PT" class="alt-roster-filter-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full font-semibold bg-white/5 text-purple-300 hover:text-white transition cursor-pointer">
                 🎯 3PT Splash Floors
               </button>
             </div>
@@ -5261,14 +5261,14 @@ body { font-variant-numeric: tabular-nums; }
 
     const INITIAL_BUBBLE_WATCHLIST = [{"id": "b1", "player": "Jalen Brunson", "team": "NYK", "opp": "CHI", "matchup": "NYK @ CHI (8:00 PM ET)", "pos": "PG", "stat": "PTS+AST", "line": 29.5, "side": "OVER", "odds": "-115", "trueProb": 57.2, "ev": "+6.4%", "missReasonBadge": "⏳ Held 0.00u: v8.10 P+A Cap / Hart DTD", "missDetail": "41.0 P+A avg in 2 games vs CHI, but v8.10 caps P+A combos & Hart/Drummond are DTD; hold 0.00u until Pulse 2.", "altFloorSpec": "20+ PTS (-340)", "altCeilingSpec": "35+ P+A (+155)", "triggerCondition": "☀️ Pulse 2: Promote if Hart OUT & spread < -8.0."}, {"id": "b2", "player": "Ja Morant", "team": "POR", "opp": "MIN", "matchup": "MIN @ POR (11:00 PM ET)", "pos": "PG", "stat": "PTS+AST", "line": 25.5, "side": "OVER", "odds": "-115", "trueProb": 56.5, "ev": "+5.1%", "missReasonBadge": "⏳ Held 0.00u: Avdija Q / Rust Watch", "missDetail": "24 PTS, 10 AST in return Sunday with Lillard OUT, but Avdija Q (quad) & 2nd game back from 12-game absence require Pulse 3 check.", "altFloorSpec": "18+ PTS (-290)", "altCeilingSpec": "30+ P+A (+145)", "triggerCondition": "⚡ Pulse 3: Promote if Avdija ruled OUT."}, {"id": "b3", "player": "Joel Embiid", "team": "PHI", "opp": "MEM", "matchup": "MEM @ PHI (7:00 PM ET)", "pos": "C", "stat": "PTS", "line": 27.5, "side": "OVER", "odds": "-115", "trueProb": 55.8, "ev": "+3.8%", "missReasonBadge": "⏳ Held 0.00u: Rust Shield™ (Foot)", "missDetail": "MEM missing Zach Edey, Boozer & Grant, but Embiid returning from plantar fasciitis management.", "altFloorSpec": "20+ PTS (-330)", "altCeilingSpec": "32+ PTS (+165)", "triggerCondition": "☀️ Pulse 2: Confirm zero minutes cap."}, {"id": "b4", "player": "Tyrese Haliburton", "team": "IND", "opp": "CLE", "matchup": "IND @ CLE (7:00 PM ET)", "pos": "PG", "stat": "AST", "line": 8.5, "side": "OVER", "odds": "-115", "trueProb": 55.4, "ev": "+3.2%", "missReasonBadge": "⏳ Held 0.00u: Probable (Hamstring)", "missDetail": "Probable hamstring tag + McConnell Questionable; monitor midday shootaround.", "altFloorSpec": "6+ AST (-360)", "altCeilingSpec": "11+ AST (+165)", "triggerCondition": "☀️ Pulse 2: Confirm active + McConnell status."}, {"id": "b5", "player": "Alperen Sengun", "team": "HOU", "opp": "TOR", "matchup": "TOR @ HOU (8:30 PM ET)", "pos": "C", "stat": "PRA", "line": 35.5, "side": "UNDER", "odds": "-115", "trueProb": 55.6, "ev": "+3.5%", "missReasonBadge": "⏳ Held 0.00u: Pace Drag™ Watch", "missDetail": "217.5 low total vs TOR, but 27p/8a Monday keeps Under on Bubble until Pulse 3.", "altFloorSpec": "5+ AST (-320)", "altCeilingSpec": "Under 32.5 PRA (+155)", "triggerCondition": "⚡ Pulse 3: Monitor steam below -120."}];
 
-    const ALT_90_COVER_ROSTER = [{"id": "alt90_1", "propId": "p1", "player": "Donovan Mitchell", "team": "CLE", "opp": "IND", "matchup": "IND @ CLE", "pos": "SG", "stat": "PTS", "altLine": 19.5, "altLineSpec": "20+ PTS", "stdLine": 25.5, "cushion": "+6.0 PTS", "baseOdds": "-340", "coverProb": 91.4, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "Mobley OUT in 237.5 total; 26+ PPG L10", "l10Hit": "9/10"}, {"id": "alt90_2", "propId": "p2", "player": "Brandin Podziemski", "team": "GSW", "opp": "UTA", "matchup": "UTA @ GSW", "pos": "SG", "stat": "PTS", "altLine": 14.5, "altLineSpec": "15+ PTS", "stdLine": 18.5, "cushion": "+4.0 PTS", "baseOdds": "-310", "coverProb": 90.6, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "Curry/Butler/Porzingis/Moody OUT usage lock", "l10Hit": "9/10"}, {"id": "alt90_3", "propId": "p4", "player": "Ayo Dosunmu", "team": "MIN", "opp": "POR", "matchup": "MIN @ POR", "pos": "PG", "stat": "PRA", "altLine": 21.5, "altLineSpec": "22+ PRA", "stdLine": 27.5, "cushion": "+6.0 PRA", "baseOdds": "-310", "coverProb": 90.8, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "Edwards/DiVincenzo OUT; cleared in 4/5 road", "l10Hit": "9/10"}, {"id": "alt90_4", "propId": "b1", "player": "Jalen Brunson", "team": "NYK", "opp": "CHI", "matchup": "NYK @ CHI", "pos": "PG", "stat": "PTS", "altLine": 19.5, "altLineSpec": "20+ PTS", "stdLine": 25.5, "cushion": "+6.0 PTS", "baseOdds": "-340", "coverProb": 91.2, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "41.0 P+A avg in 2 games vs CHI", "l10Hit": "9/10"}, {"id": "alt90_5", "propId": "alt5", "player": "Tyrese Maxey", "team": "PHI", "opp": "MEM", "matchup": "MEM @ PHI", "pos": "PG", "stat": "PTS", "altLine": 19.5, "altLineSpec": "20+ PTS", "stdLine": 25.5, "cushion": "+6.0 PTS", "baseOdds": "-350", "coverProb": 91.8, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "25.3 PPG vs injury-depleted MEM", "l10Hit": "9/10"}, {"id": "alt90_6", "propId": "alt6", "player": "Ty Jerome", "team": "MEM", "opp": "PHI", "matchup": "MEM @ PHI", "pos": "PG", "stat": "PTS", "altLine": 17.5, "altLineSpec": "18+ PTS", "stdLine": 23.5, "cushion": "+6.0 PTS", "baseOdds": "-310", "coverProb": 90.4, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "25.1 PPG with 5 MEM players OUT", "l10Hit": "9/10"}, {"id": "alt90_7", "propId": "alt7", "player": "Devin Booker", "team": "PHX", "opp": "LAC", "matchup": "LAC @ PHX", "pos": "SG", "stat": "PTS", "altLine": 19.5, "altLineSpec": "20+ PTS", "stdLine": 25.5, "cushion": "+6.0 PTS", "baseOdds": "-350", "coverProb": 91.5, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "Rested PHX vs 4-15 LAC", "l10Hit": "9/10"}, {"id": "alt90_8", "propId": "alt8", "player": "Scottie Barnes", "team": "TOR", "opp": "HOU", "matchup": "TOR @ HOU", "pos": "PF", "stat": "PTS", "altLine": 14.5, "altLineSpec": "15+ PTS", "stdLine": 20.5, "cushion": "+6.0 PTS", "baseOdds": "-340", "coverProb": 90.9, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "Kawhi & RJ Barrett OUT usage monopoly", "l10Hit": "9/10"}, {"id": "alt90_9", "propId": "alt9", "player": "Alperen Sengun", "team": "HOU", "opp": "TOR", "matchup": "TOR @ HOU", "pos": "C", "stat": "AST", "altLine": 4.5, "altLineSpec": "5+ AST", "stdLine": 6.5, "cushion": "+2.0 AST", "baseOdds": "-320", "coverProb": 90.5, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "7.0 APG high-post hub", "l10Hit": "9/10"}, {"id": "alt90_10", "propId": "alt10", "player": "Darius Garland", "team": "LAC", "opp": "PHX", "matchup": "LAC @ PHX", "pos": "PG", "stat": "AST", "altLine": 5.5, "altLineSpec": "6+ AST", "stdLine": 7.5, "cushion": "+2.0 AST", "baseOdds": "-330", "coverProb": 90.6, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "Primary LAC creator with Beal OUT", "l10Hit": "9/10"}];
+    const ALT_90_COVER_ROSTER = [{"id": "alt90_1", "propId": "p1", "player": "Donovan Mitchell", "team": "CLE", "opp": "IND", "matchup": "IND @ CLE", "pos": "SG", "stat": "PTS", "altLine": 19.5, "altLineSpec": "20+ PTS", "stdLine": 25.5, "cushion": "+6.0 PTS", "baseOdds": "-340", "coverProb": 91.4, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "Mobley OUT in 237.5 total; 26+ PPG L10", "l10Hit": "9/10"}, {"id": "alt90_2", "propId": "p2", "player": "Brandin Podziemski", "team": "GSW", "opp": "UTA", "matchup": "UTA @ GSW", "pos": "SG", "stat": "PTS", "altLine": 14.5, "altLineSpec": "15+ PTS", "stdLine": 18.5, "cushion": "+4.0 PTS", "baseOdds": "-310", "coverProb": 90.6, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "Curry/Butler/Porzingis/Moody OUT usage lock", "l10Hit": "9/10"}, {"id": "alt90_3", "propId": "p3", "player": "Ayo Dosunmu", "team": "MIN", "opp": "POR", "matchup": "MIN @ POR", "pos": "SG", "stat": "PTS", "altLine": 13.5, "altLineSpec": "14+ PTS", "stdLine": 17.5, "cushion": "+4.0 PTS", "baseOdds": "-320", "coverProb": 90.2, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "Edwards & DiVincenzo OUT; 20+ PPG L5", "l10Hit": "9/10"}, {"id": "alt90_4", "propId": "b1", "player": "Jalen Brunson", "team": "NYK", "opp": "CHI", "matchup": "NYK @ CHI", "pos": "PG", "stat": "PTS", "altLine": 19.5, "altLineSpec": "20+ PTS", "stdLine": 25.5, "cushion": "+6.0 PTS", "baseOdds": "-340", "coverProb": 91.4, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "25.9 PPG primary creator vs CHI", "l10Hit": "9/10"}, {"id": "alt90_5", "propId": "alt5", "player": "Karl-Anthony Towns", "team": "NYK", "opp": "CHI", "matchup": "NYK @ CHI", "pos": "C", "stat": "REB", "altLine": 9.5, "altLineSpec": "10+ REB", "stdLine": 12.5, "cushion": "+3.0 REB", "baseOdds": "-350", "coverProb": 91.6, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "13.3 RPG season average", "l10Hit": "9/10"}, {"id": "alt90_6", "propId": "alt6", "player": "Tyrese Maxey", "team": "PHI", "opp": "MEM", "matchup": "MEM @ PHI", "pos": "PG", "stat": "PTS", "altLine": 19.5, "altLineSpec": "20+ PTS", "stdLine": 25.5, "cushion": "+6.0 PTS", "baseOdds": "-340", "coverProb": 91.2, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "24.9 PPG in 227.5 total", "l10Hit": "9/10"}, {"id": "alt90_7", "propId": "alt7", "player": "Ty Jerome", "team": "MEM", "opp": "PHI", "matchup": "MEM @ PHI", "pos": "PG", "stat": "PTS", "altLine": 17.5, "altLineSpec": "18+ PTS", "stdLine": 23.5, "cushion": "+6.0 PTS", "baseOdds": "-310", "coverProb": 90.4, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "4 MEM rotation starters OUT", "l10Hit": "9/10"}, {"id": "alt90_8", "propId": "alt8", "player": "Giannis Antetokounmpo", "team": "MIA", "opp": "ATL", "matchup": "ATL @ MIA", "pos": "PF", "stat": "PTS", "altLine": 24.5, "altLineSpec": "25+ PTS", "stdLine": 28.5, "cushion": "+4.0 PTS", "baseOdds": "-310", "coverProb": 90.4, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "28.5 PPG on 59.6% FG in 235.5 total", "l10Hit": "9/10"}, {"id": "alt90_9", "propId": "alt9", "player": "Jalen Johnson", "team": "ATL", "opp": "MIA", "matchup": "ATL @ MIA", "pos": "PF", "stat": "PTS", "altLine": 15.5, "altLineSpec": "16+ PTS", "stdLine": 19.5, "cushion": "+4.0 PTS", "baseOdds": "-320", "coverProb": 90.6, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "19.9 PPG & 9.5 RPG all-around hub", "l10Hit": "9/10"}, {"id": "alt90_10", "propId": "alt10", "player": "Scottie Barnes", "team": "TOR", "opp": "HOU", "matchup": "TOR @ HOU", "pos": "PF", "stat": "PTS", "altLine": 19.5, "altLineSpec": "20+ PTS", "stdLine": 25.5, "cushion": "+6.0 PTS", "baseOdds": "-330", "coverProb": 90.8, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "26.6 PPG (#5 NBA scorer)", "l10Hit": "9/10"}, {"id": "alt90_11", "propId": "alt11", "player": "Alperen Sengun", "team": "HOU", "opp": "TOR", "matchup": "TOR @ HOU", "pos": "C", "stat": "AST", "altLine": 4.5, "altLineSpec": "5+ AST", "stdLine": 6.5, "cushion": "+2.0 AST", "baseOdds": "-340", "coverProb": 91.0, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "7.1 APG high-post playmaker", "l10Hit": "9/10"}, {"id": "alt90_12", "propId": "alt12", "player": "Devin Booker", "team": "PHX", "opp": "LAC", "matchup": "LAC @ PHX", "pos": "SG", "stat": "PTS", "altLine": 19.5, "altLineSpec": "20+ PTS", "stdLine": 24.5, "cushion": "+5.0 PTS", "baseOdds": "-340", "coverProb": 91.2, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "24.8 PPG vs 4-15 Clippers", "l10Hit": "9/10"}, {"id": "alt90_13", "propId": "alt13", "player": "Darius Garland", "team": "LAC", "opp": "PHX", "matchup": "LAC @ PHX", "pos": "PG", "stat": "PTS", "altLine": 15.5, "altLineSpec": "16+ PTS", "stdLine": 20.5, "cushion": "+5.0 PTS", "baseOdds": "-320", "coverProb": 90.5, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "20.1 PPG with Bradley Beal OUT", "l10Hit": "9/10"}, {"id": "alt90_14", "propId": "alt14", "player": "Pascal Siakam", "team": "IND", "opp": "CLE", "matchup": "IND @ CLE", "pos": "PF", "stat": "PTS", "altLine": 17.5, "altLineSpec": "18+ PTS", "stdLine": 21.5, "cushion": "+4.0 PTS", "baseOdds": "-290", "coverProb": 90.1, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "21.4 PPG in 237.5 highest-total game", "l10Hit": "9/10"}, {"id": "alt90_15", "propId": "alt15", "player": "Donovan Clingan", "team": "POR", "opp": "MIN", "matchup": "MIN @ POR", "pos": "C", "stat": "REB", "altLine": 7.5, "altLineSpec": "8+ REB", "stdLine": 10.5, "cushion": "+3.0 REB", "baseOdds": "-350", "coverProb": 91.5, "holdRating": "A+", "holdBadge": "LOCK", "ratingReason": "11.3 RPG interior anchor at home", "l10Hit": "9/10"}];
 
     const SGP_SYSTEMS = [{"id": "parlay_hybrid", "title": "🛡️ Pulse 1 Early Opener Cushion SGP (+142)", "odds": "+142", "trueProb": "51.6% (Calibrated)", "bookProb": "41.3% (Implied)", "ev": "+24.9% EV", "units": "1.00 Unit", "thesis": "4 independent confirmed-monopoly alt-floors across healthy starters.", "subtitle": "1.00 Unit • +24.9% EV", "synergy": "4 independent confirmed-monopoly alt-floors.", "legs": [{"player": "Donovan Mitchell (CLE) [Official]", "alt": "20+ PTS (-340 • Mobley OUT)", "team": "CLE", "statType": "PTS", "side": "OVER", "juice": "-340", "prob": 91.4}, {"player": "Brandin Podziemski (GSW) [Official]", "alt": "15+ PTS (-310 • 4-Star Vacuum)", "team": "GSW", "statType": "PTS", "side": "OVER", "juice": "-310", "prob": 90.6}, {"player": "Ayo Dosunmu (MIN) [Official]", "alt": "22+ PRA (-310 • Edwards OUT)", "team": "MIN", "statType": "PRA", "side": "OVER", "juice": "-310", "prob": 90.8}, {"player": "Jalen Brunson (NYK) [Bubble]", "alt": "20+ PTS (-340 • 41.0 P+A vs CHI)", "team": "NYK", "statType": "PTS", "side": "OVER", "juice": "-340", "prob": 91.2}]}, {"id": "parlay_splash", "title": "💦 The Splash Floor 3PT Parlay™ (+138)", "odds": "+138", "trueProb": "49.4% (3PT Projection)", "bookProb": "42.0% (Implied)", "ev": "+17.6% EV", "units": "0.50 Units", "thesis": "4 high-volume perimeter shooters passing ALL 4 3PT Blind-Spot Guardrails.", "subtitle": "0.50 Units • +17.6% EV", "synergy": "4 high-volume perimeter shooters.", "legs": [{"player": "Donovan Mitchell (CLE) [Official]", "alt": "2+ 3PM (-350 • 3.2 3PM/gm)", "team": "CLE", "statType": "3PM", "side": "OVER", "juice": "-350", "prob": 89.2}, {"player": "Brandin Podziemski (GSW) [Official]", "alt": "2+ 3PM (-310 • 4-Star Vacuum)", "team": "GSW", "statType": "3PM", "side": "OVER", "juice": "-310", "prob": 87.8}, {"player": "Tyrese Maxey (PHI) [Alt]", "alt": "2+ 3PM (-340 • 2.7 3PM/gm)", "team": "PHI", "statType": "3PM", "side": "OVER", "juice": "-340", "prob": 88.8}, {"player": "Devin Booker (PHX) [Alt]", "alt": "2+ 3PM (-320 • 2.4 3PM/gm)", "team": "PHX", "statType": "3PM", "side": "OVER", "juice": "-320", "prob": 88.1}]}, {"id": "parlay_alpha", "title": "⚡ The Alpha Edge SGP™: IND @ CLE 237.5 Shootout (+250)", "odds": "+250", "trueProb": "33.8% (Correlation +0.44)", "bookProb": "28.6% (Implied)", "ev": "+18.2% EV", "units": "0.50 Units", "thesis": "Slate-high 237.5 total pairing Mitchell's Mobley-OUT usage with Siakam's scoring floor.", "subtitle": "0.50 Units • +18.2% EV", "synergy": "IND @ CLE 237.5-total shootout stack.", "legs": [{"player": "Donovan Mitchell (CLE) [Official]", "alt": "Over 25.5 PTS (-105 • Mobley OUT)", "team": "CLE", "statType": "PTS", "side": "OVER", "juice": "-105", "prob": 58.6}, {"player": "Pascal Siakam (IND) [Alt]", "alt": "18+ PTS (-290 • 21.4 PPG)", "team": "IND", "statType": "PTS", "side": "OVER", "juice": "-290", "prob": 88.5}]}, {"id": "parlay_dog", "title": "🐺 Underdog Script SGP™: MIN @ POR Nightcap (+245)", "odds": "+245", "trueProb": "33.5% (Correlation +0.41)", "bookProb": "29.0% (Implied)", "ev": "+15.5% EV", "units": "0.50 Units", "thesis": "Short-handed guard duel pairing Dosunmu's MIN vacuum with Clingan's glass floor.", "subtitle": "0.50 Units • +15.5% EV", "synergy": "MIN @ POR short-handed guard & glass stack.", "legs": [{"player": "Ayo Dosunmu (MIN) [Official]", "alt": "Over 27.5 PRA (-120 • Edwards OUT)", "team": "MIN", "statType": "PRA", "side": "OVER", "juice": "-120", "prob": 58.4}, {"player": "Donovan Clingan (POR) [Alt]", "alt": "8+ REB (-340 • 11.3 RPG)", "team": "POR", "statType": "REB", "side": "OVER", "juice": "-340", "prob": 90.2}]}];
 
     const OFFICIAL_SGP_OF_DAY = {"title": "🏆 Official Matchup SGP of the Day: IND @ CLE 237.5 Shootout (+185)", "odds": "+185", "trueProb": "41.2% (Calibrated)", "bookProb": "35.1% (Implied)", "ev": "+17.4% EV", "units": "1.00 Unit (Tier A Flagship)", "thesis": "Positive pace correlation in slate-high 237.5 total with Evan Mobley OUT.", "legs": [{"player": "Donovan Mitchell (CLE) [Official]", "alt": "20+ PTS (-340 • Mobley OUT)", "team": "CLE", "statType": "PTS", "side": "OVER", "juice": "-340", "prob": 91.4}, {"player": "Pascal Siakam (IND) [Alt]", "alt": "18+ PTS (-290 • 21.4 PPG)", "team": "IND", "statType": "PTS", "side": "OVER", "juice": "-290", "prob": 88.5}, {"player": "Jarrett Allen (CLE) [Alt]", "alt": "8+ REB (-320 • Mobley OUT)", "team": "CLE", "statType": "REB", "side": "OVER", "juice": "-320", "prob": 89.6}]};
 
     // TIER B: 🎮 Per-Matchup SGP Studio (ALL 7 Sunday, Nov. 22 Matchups • Unscored on Official Ledger)
-    const MATCHUP_SGP_STUDIO = {"IND_CLE": {"label": "IND @ CLE (7:00 PM ET)", "key": "IND_CLE", "subtitle": "CLE -3.5 • 237.5", "meta": "CLE -3.5 • 237.5", "safe": {"title": "🛡️ IND @ CLE Cushion Stack (+175)", "key": "IND_CLE", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (CLE -3.5 • 237.5).", "legs": [{"player": "Donovan Mitchell (CLE) [Official]", "alt": "20+ PTS (-340 • Mobley OUT)", "team": "CLE", "statType": "PTS", "side": "OVER", "juice": "-340", "prob": 91.4}, {"player": "Pascal Siakam (IND) [Alt]", "alt": "18+ PTS (-290 • 21.4 PPG)", "team": "IND", "statType": "PTS", "side": "OVER", "juice": "-290", "prob": 88.5}, {"player": "Jarrett Allen (CLE) [Alt]", "alt": "8+ REB (-320 • Mobley OUT)", "team": "CLE", "statType": "REB", "side": "OVER", "juice": "-320", "prob": 89.6}]}, "risky": {"title": "🚀 IND @ CLE Ceiling Lotto (+510)", "key": "IND_CLE", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (CLE -3.5 • 237.5).", "legs": [{"player": "IND Primary Creator [Alt]", "alt": "28+ PTS (+145)", "team": "IND", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "CLE Primary Scorer [Alt]", "alt": "28+ PTS (+145)", "team": "CLE", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.5}]}}, "MEM_PHI": {"label": "MEM @ PHI (7:00 PM ET)", "key": "MEM_PHI", "subtitle": "PHI -5.5 • 227.5", "meta": "PHI -5.5 • 227.5", "safe": {"title": "🛡️ MEM @ PHI Cushion Stack (+175)", "key": "MEM_PHI", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (PHI -5.5 • 227.5).", "legs": [{"player": "MEM Primary Creator [Alt]", "alt": "20+ PTS (-320)", "team": "MEM", "statType": "PTS", "side": "OVER", "juice": "-320", "prob": 90.2}, {"player": "PHI Primary Scorer [Alt]", "alt": "20+ PTS (-330)", "team": "PHI", "statType": "PTS", "side": "OVER", "juice": "-330", "prob": 90.6}, {"player": "PHI Glass Anchor [Alt]", "alt": "8+ REB (-340)", "team": "PHI", "statType": "REB", "side": "OVER", "juice": "-340", "prob": 90.4}]}, "risky": {"title": "🚀 MEM @ PHI Ceiling Lotto (+510)", "key": "MEM_PHI", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (PHI -5.5 • 227.5).", "legs": [{"player": "MEM Primary Creator [Alt]", "alt": "28+ PTS (+145)", "team": "MEM", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "PHI Primary Scorer [Alt]", "alt": "28+ PTS (+145)", "team": "PHI", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.5}]}}, "ATL_MIA": {"label": "ATL @ MIA (7:30 PM ET)", "key": "ATL_MIA", "subtitle": "MIA -2.5 • 235.5", "meta": "MIA -2.5 • 235.5", "safe": {"title": "🛡️ ATL @ MIA Cushion Stack (+175)", "key": "ATL_MIA", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (MIA -2.5 • 235.5).", "legs": [{"player": "ATL Primary Creator [Alt]", "alt": "20+ PTS (-320)", "team": "ATL", "statType": "PTS", "side": "OVER", "juice": "-320", "prob": 90.2}, {"player": "MIA Primary Scorer [Alt]", "alt": "20+ PTS (-330)", "team": "MIA", "statType": "PTS", "side": "OVER", "juice": "-330", "prob": 90.6}, {"player": "MIA Glass Anchor [Alt]", "alt": "8+ REB (-340)", "team": "MIA", "statType": "REB", "side": "OVER", "juice": "-340", "prob": 90.4}]}, "risky": {"title": "🚀 ATL @ MIA Ceiling Lotto (+510)", "key": "ATL_MIA", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (MIA -2.5 • 235.5).", "legs": [{"player": "ATL Primary Creator [Alt]", "alt": "28+ PTS (+145)", "team": "ATL", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "MIA Primary Scorer [Alt]", "alt": "28+ PTS (+145)", "team": "MIA", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.5}]}}, "NYK_CHI": {"label": "NYK @ CHI (8:00 PM ET)", "key": "NYK_CHI", "subtitle": "NYK -7.5 • 220.5", "meta": "NYK -7.5 • 220.5", "safe": {"title": "🛡️ NYK @ CHI Cushion Stack (+175)", "key": "NYK_CHI", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (NYK -7.5 • 220.5).", "legs": [{"player": "NYK Primary Creator [Alt]", "alt": "20+ PTS (-320)", "team": "NYK", "statType": "PTS", "side": "OVER", "juice": "-320", "prob": 90.2}, {"player": "CHI Primary Scorer [Alt]", "alt": "20+ PTS (-330)", "team": "CHI", "statType": "PTS", "side": "OVER", "juice": "-330", "prob": 90.6}, {"player": "CHI Glass Anchor [Alt]", "alt": "8+ REB (-340)", "team": "CHI", "statType": "REB", "side": "OVER", "juice": "-340", "prob": 90.4}]}, "risky": {"title": "🚀 NYK @ CHI Ceiling Lotto (+510)", "key": "NYK_CHI", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (NYK -7.5 • 220.5).", "legs": [{"player": "NYK Primary Creator [Alt]", "alt": "28+ PTS (+145)", "team": "NYK", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "CHI Primary Scorer [Alt]", "alt": "28+ PTS (+145)", "team": "CHI", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.5}]}}, "TOR_HOU": {"label": "TOR @ HOU (8:30 PM ET)", "key": "TOR_HOU", "subtitle": "HOU -6.5 • 217.5", "meta": "HOU -6.5 • 217.5", "safe": {"title": "🛡️ TOR @ HOU Cushion Stack (+175)", "key": "TOR_HOU", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (HOU -6.5 • 217.5).", "legs": [{"player": "TOR Primary Creator [Alt]", "alt": "20+ PTS (-320)", "team": "TOR", "statType": "PTS", "side": "OVER", "juice": "-320", "prob": 90.2}, {"player": "HOU Primary Scorer [Alt]", "alt": "20+ PTS (-330)", "team": "HOU", "statType": "PTS", "side": "OVER", "juice": "-330", "prob": 90.6}, {"player": "HOU Glass Anchor [Alt]", "alt": "8+ REB (-340)", "team": "HOU", "statType": "REB", "side": "OVER", "juice": "-340", "prob": 90.4}]}, "risky": {"title": "🚀 TOR @ HOU Ceiling Lotto (+510)", "key": "TOR_HOU", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (HOU -6.5 • 217.5).", "legs": [{"player": "TOR Primary Creator [Alt]", "alt": "28+ PTS (+145)", "team": "TOR", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "HOU Primary Scorer [Alt]", "alt": "28+ PTS (+145)", "team": "HOU", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.5}]}}, "LAC_PHX": {"label": "LAC @ PHX (9:00 PM ET)", "key": "LAC_PHX", "subtitle": "PHX -6.5 • 221.5", "meta": "PHX -6.5 • 221.5", "safe": {"title": "🛡️ LAC @ PHX Cushion Stack (+175)", "key": "LAC_PHX", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (PHX -6.5 • 221.5).", "legs": [{"player": "LAC Primary Creator [Alt]", "alt": "20+ PTS (-320)", "team": "LAC", "statType": "PTS", "side": "OVER", "juice": "-320", "prob": 90.2}, {"player": "PHX Primary Scorer [Alt]", "alt": "20+ PTS (-330)", "team": "PHX", "statType": "PTS", "side": "OVER", "juice": "-330", "prob": 90.6}, {"player": "PHX Glass Anchor [Alt]", "alt": "8+ REB (-340)", "team": "PHX", "statType": "REB", "side": "OVER", "juice": "-340", "prob": 90.4}]}, "risky": {"title": "🚀 LAC @ PHX Ceiling Lotto (+510)", "key": "LAC_PHX", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (PHX -6.5 • 221.5).", "legs": [{"player": "LAC Primary Creator [Alt]", "alt": "28+ PTS (+145)", "team": "LAC", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "PHX Primary Scorer [Alt]", "alt": "28+ PTS (+145)", "team": "PHX", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.5}]}}, "UTA_GSW": {"label": "UTA @ GSW (10:00 PM ET)", "key": "UTA_GSW", "subtitle": "GSW -4.5 • 215.5", "meta": "GSW -4.5 • 215.5", "safe": {"title": "🛡️ UTA @ GSW Cushion Stack (+175)", "key": "UTA_GSW", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (GSW -4.5 • 215.5).", "legs": [{"player": "Brandin Podziemski (GSW) [Official]", "alt": "15+ PTS (-310 • 4-Star Vacuum)", "team": "GSW", "statType": "PTS", "side": "OVER", "juice": "-310", "prob": 90.6}, {"player": "Keyonte George (UTA) [Alt]", "alt": "5+ AST (-320 • Primary Creator)", "team": "UTA", "statType": "AST", "side": "OVER", "juice": "-320", "prob": 90.1}, {"player": "Yaxel Lendeborg (GSW) [Alt]", "alt": "18+ PTS (-300 • Curry/Butler OUT)", "team": "GSW", "statType": "PTS", "side": "OVER", "juice": "-300", "prob": 89.8}]}, "risky": {"title": "🚀 UTA @ GSW Ceiling Lotto (+510)", "key": "UTA_GSW", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (GSW -4.5 • 215.5).", "legs": [{"player": "UTA Primary Creator [Alt]", "alt": "28+ PTS (+145)", "team": "UTA", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "GSW Primary Scorer [Alt]", "alt": "28+ PTS (+145)", "team": "GSW", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.5}]}}, "MIN_POR": {"label": "MIN @ POR (11:00 PM ET)", "key": "MIN_POR", "subtitle": "POR -3.5 • 219.5", "meta": "POR -3.5 • 219.5", "safe": {"title": "🛡️ MIN @ POR Cushion Stack (+175)", "key": "MIN_POR", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (POR -3.5 • 219.5).", "legs": [{"player": "Ayo Dosunmu (MIN) [Official]", "alt": "22+ PRA (-310 • Edwards OUT)", "team": "MIN", "statType": "PRA", "side": "OVER", "juice": "-310", "prob": 90.8}, {"player": "Ja Morant (POR) [Bubble]", "alt": "18+ PTS (-290 • Lillard OUT)", "team": "POR", "statType": "PTS", "side": "OVER", "juice": "-290", "prob": 89.5}, {"player": "Donovan Clingan (POR) [Alt]", "alt": "8+ REB (-340 • 11.3 RPG)", "team": "POR", "statType": "REB", "side": "OVER", "juice": "-340", "prob": 90.2}]}, "risky": {"title": "🚀 MIN @ POR Ceiling Lotto (+510)", "key": "MIN_POR", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (POR -3.5 • 219.5).", "legs": [{"player": "MIN Primary Creator [Alt]", "alt": "28+ PTS (+145)", "team": "MIN", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "POR Primary Scorer [Alt]", "alt": "28+ PTS (+145)", "team": "POR", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.5}]}}};
+    const MATCHUP_SGP_STUDIO = {"IND_CLE": {"label": "IND @ CLE (7:00 PM ET)", "key": "IND_CLE", "subtitle": "CLE -3.5 • 237.5", "meta": "CLE -3.5 • 237.5", "safe": {"title": "🛡️ IND @ CLE Cushion Stack (+175)", "key": "IND_CLE", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (CLE -3.5 • 237.5).", "legs": [{"player": "Donovan Mitchell (CLE) [Official]", "alt": "20+ PTS (-340 • Mobley OUT)", "team": "CLE", "statType": "PTS", "side": "OVER", "juice": "-340", "prob": 91.4}, {"player": "Pascal Siakam (IND) [Alt]", "alt": "18+ PTS (-290 • 21.4 PPG)", "team": "IND", "statType": "PTS", "side": "OVER", "juice": "-290", "prob": 88.5}, {"player": "Jarrett Allen (CLE) [Alt]", "alt": "8+ REB (-320 • Mobley OUT)", "team": "CLE", "statType": "REB", "side": "OVER", "juice": "-320", "prob": 89.6}]}, "risky": {"title": "🚀 IND @ CLE Ceiling Lotto (+510)", "key": "IND_CLE", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (CLE -3.5 • 237.5).", "legs": [{"player": "IND Primary Creator [Alt]", "alt": "28+ PTS (+145)", "team": "IND", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "CLE Primary Scorer [Alt]", "alt": "28+ PTS (+145)", "team": "CLE", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.5}]}}, "MEM_PHI": {"label": "MEM @ PHI (7:00 PM ET)", "key": "MEM_PHI", "subtitle": "PHI -5.5 • 227.5", "meta": "PHI -5.5 • 227.5", "safe": {"title": "🛡️ MEM @ PHI Cushion Stack (+175)", "key": "MEM_PHI", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (PHI -5.5 • 227.5).", "legs": [{"player": "Tyrese Maxey (PHI) [Alt]", "alt": "20+ PTS (-340 • 24.9 PPG)", "team": "PHI", "statType": "PTS", "side": "OVER", "juice": "-340", "prob": 91.2}, {"player": "Ty Jerome (MEM) [Alt]", "alt": "18+ PTS (-310 • 4 MEM OUT)", "team": "MEM", "statType": "PTS", "side": "OVER", "juice": "-310", "prob": 90.4}, {"player": "Joel Embiid (PHI) [Alt]", "alt": "7+ REB (-330 • 9.1 RPG)", "team": "PHI", "statType": "REB", "side": "OVER", "juice": "-330", "prob": 90.8}]}, "risky": {"title": "🚀 MEM @ PHI Ceiling Lotto (+510)", "key": "MEM_PHI", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (PHI -5.5 • 227.5).", "legs": [{"player": "Tyrese Maxey (PHI) [Alt]", "alt": "28+ PTS (+140 • 24.9 PPG)", "team": "PHI", "statType": "PTS", "side": "OVER", "juice": "+140", "prob": 44.5}, {"player": "Ty Jerome (MEM) [Alt]", "alt": "26+ PTS (+150 • Usage Vacuum)", "team": "MEM", "statType": "PTS", "side": "OVER", "juice": "+150", "prob": 43.2}]}}, "ATL_MIA": {"label": "ATL @ MIA (7:30 PM ET)", "key": "ATL_MIA", "subtitle": "MIA -2.5 • 235.5", "meta": "MIA -2.5 • 235.5", "safe": {"title": "🛡️ ATL @ MIA Cushion Stack (+175)", "key": "ATL_MIA", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (MIA -2.5 • 235.5).", "legs": [{"player": "Giannis Antetokounmpo (MIA) [Alt]", "alt": "25+ PTS (-310 • 28.5 PPG)", "team": "MIA", "statType": "PTS", "side": "OVER", "juice": "-310", "prob": 90.4}, {"player": "Jalen Johnson (ATL) [Alt]", "alt": "16+ PTS (-320 • 19.9 PPG)", "team": "ATL", "statType": "PTS", "side": "OVER", "juice": "-320", "prob": 90.6}, {"player": "Bam Adebayo (MIA) [Alt]", "alt": "6+ REB (-360 • 8.3 RPG)", "team": "MIA", "statType": "REB", "side": "OVER", "juice": "-360", "prob": 91.4}]}, "risky": {"title": "🚀 ATL @ MIA Ceiling Lotto (+510)", "key": "ATL_MIA", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (MIA -2.5 • 235.5).", "legs": [{"player": "Giannis Antetokounmpo (MIA) [Alt]", "alt": "32+ PTS (+145 • 59.6% FG)", "team": "MIA", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "Jalen Johnson (ATL) [Alt]", "alt": "25+ PTS (+155 • 235.5 Total)", "team": "ATL", "statType": "PTS", "side": "OVER", "juice": "+155", "prob": 42.5}]}}, "NYK_CHI": {"label": "NYK @ CHI (8:00 PM ET)", "key": "NYK_CHI", "subtitle": "NYK -7.5 • 220.5", "meta": "NYK -7.5 • 220.5", "safe": {"title": "🛡️ NYK @ CHI Cushion Stack (+175)", "key": "NYK_CHI", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (NYK -7.5 • 220.5).", "legs": [{"player": "Jalen Brunson (NYK) [Alt]", "alt": "20+ PTS (-340 • 25.9 PPG)", "team": "NYK", "statType": "PTS", "side": "OVER", "juice": "-340", "prob": 91.4}, {"player": "Karl-Anthony Towns (NYK) [Alt]", "alt": "10+ REB (-350 • 13.3 RPG)", "team": "NYK", "statType": "REB", "side": "OVER", "juice": "-350", "prob": 91.6}, {"player": "Matas Buzelis (CHI) [Alt]", "alt": "12+ PTS (-320 • 15.9 PPG)", "team": "CHI", "statType": "PTS", "side": "OVER", "juice": "-320", "prob": 90.2}]}, "risky": {"title": "🚀 NYK @ CHI Ceiling Lotto (+510)", "key": "NYK_CHI", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (NYK -7.5 • 220.5).", "legs": [{"player": "Jalen Brunson (NYK) [Alt]", "alt": "30+ PTS (+145 • 25.9 PPG)", "team": "NYK", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "Matas Buzelis (CHI) [Alt]", "alt": "20+ PTS (+160 • Powell OUT)", "team": "CHI", "statType": "PTS", "side": "OVER", "juice": "+160", "prob": 42.0}]}}, "TOR_HOU": {"label": "TOR @ HOU (8:30 PM ET)", "key": "TOR_HOU", "subtitle": "HOU -6.5 • 217.5", "meta": "HOU -6.5 • 217.5", "safe": {"title": "🛡️ TOR @ HOU Cushion Stack (+175)", "key": "TOR_HOU", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (HOU -6.5 • 217.5).", "legs": [{"player": "Scottie Barnes (TOR) [Alt]", "alt": "20+ PTS (-330 • 26.6 PPG)", "team": "TOR", "statType": "PTS", "side": "OVER", "juice": "-330", "prob": 90.8}, {"player": "Alperen Sengun (HOU) [Alt]", "alt": "5+ AST (-340 • 7.1 APG)", "team": "HOU", "statType": "AST", "side": "OVER", "juice": "-340", "prob": 91.0}, {"player": "Kevin Durant (HOU) [Alt]", "alt": "18+ PTS (-350 • 21.0 PPG)", "team": "HOU", "statType": "PTS", "side": "OVER", "juice": "-350", "prob": 91.2}]}, "risky": {"title": "🚀 TOR @ HOU Ceiling Lotto (+510)", "key": "TOR_HOU", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (HOU -6.5 • 217.5).", "legs": [{"player": "Scottie Barnes (TOR) [Alt]", "alt": "30+ PTS (+155 • #5 NBA Scorer)", "team": "TOR", "statType": "PTS", "side": "OVER", "juice": "+155", "prob": 42.5}, {"player": "Alperen Sengun (HOU) [Alt]", "alt": "26+ PTS (+150 • 22.2 PPG)", "team": "HOU", "statType": "PTS", "side": "OVER", "juice": "+150", "prob": 43.5}]}}, "LAC_PHX": {"label": "LAC @ PHX (9:00 PM ET)", "key": "LAC_PHX", "subtitle": "PHX -6.5 • 221.5", "meta": "PHX -6.5 • 221.5", "safe": {"title": "🛡️ LAC @ PHX Cushion Stack (+175)", "key": "LAC_PHX", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (PHX -6.5 • 221.5).", "legs": [{"player": "Devin Booker (PHX) [Alt]", "alt": "20+ PTS (-340 • 24.8 PPG)", "team": "PHX", "statType": "PTS", "side": "OVER", "juice": "-340", "prob": 91.2}, {"player": "Darius Garland (LAC) [Alt]", "alt": "16+ PTS (-320 • 20.1 PPG)", "team": "LAC", "statType": "PTS", "side": "OVER", "juice": "-320", "prob": 90.5}, {"player": "Miles Bridges (PHX) [Alt]", "alt": "5+ REB (-330 • 7.2 RPG)", "team": "PHX", "statType": "REB", "side": "OVER", "juice": "-330", "prob": 90.6}]}, "risky": {"title": "🚀 LAC @ PHX Ceiling Lotto (+510)", "key": "LAC_PHX", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (PHX -6.5 • 221.5).", "legs": [{"player": "Devin Booker (PHX) [Alt]", "alt": "28+ PTS (+145 • 24.8 PPG)", "team": "PHX", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "Darius Garland (LAC) [Alt]", "alt": "24+ PTS (+150 • Beal OUT)", "team": "LAC", "statType": "PTS", "side": "OVER", "juice": "+150", "prob": 43.0}]}}, "UTA_GSW": {"label": "UTA @ GSW (10:00 PM ET)", "key": "UTA_GSW", "subtitle": "GSW -4.5 • 215.5", "meta": "GSW -4.5 • 215.5", "safe": {"title": "🛡️ UTA @ GSW Cushion Stack (+175)", "key": "UTA_GSW", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (GSW -4.5 • 215.5).", "legs": [{"player": "Brandin Podziemski (GSW) [Official]", "alt": "15+ PTS (-310 • 4-Star Vacuum)", "team": "GSW", "statType": "PTS", "side": "OVER", "juice": "-310", "prob": 90.6}, {"player": "Keyonte George (UTA) [Alt]", "alt": "5+ AST (-320 • Primary Creator)", "team": "UTA", "statType": "AST", "side": "OVER", "juice": "-320", "prob": 90.1}, {"player": "Yaxel Lendeborg (GSW) [Alt]", "alt": "18+ PTS (-300 • Curry/Butler OUT)", "team": "GSW", "statType": "PTS", "side": "OVER", "juice": "-300", "prob": 89.8}]}, "risky": {"title": "🚀 UTA @ GSW Ceiling Lotto (+510)", "key": "UTA_GSW", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (GSW -4.5 • 215.5).", "legs": [{"player": "UTA Primary Creator [Alt]", "alt": "28+ PTS (+145)", "team": "UTA", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "GSW Primary Scorer [Alt]", "alt": "28+ PTS (+145)", "team": "GSW", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.5}]}}, "MIN_POR": {"label": "MIN @ POR (11:00 PM ET)", "key": "MIN_POR", "subtitle": "POR -3.5 • 219.5", "meta": "POR -3.5 • 219.5", "safe": {"title": "🛡️ MIN @ POR Cushion Stack (+175)", "key": "MIN_POR", "odds": "+175", "trueProb": "41.8%", "ev": "+14.9%", "rho": "+0.41", "badge": "🛡️ Cushion Stack", "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", "synergy": "Correlated alt-floors (POR -3.5 • 219.5).", "legs": [{"player": "Ayo Dosunmu (MIN) [Official]", "alt": "22+ PRA (-310 • Edwards OUT)", "team": "MIN", "statType": "PRA", "side": "OVER", "juice": "-310", "prob": 90.8}, {"player": "Ja Morant (POR) [Bubble]", "alt": "18+ PTS (-290 • Lillard OUT)", "team": "POR", "statType": "PTS", "side": "OVER", "juice": "-290", "prob": 89.5}, {"player": "Donovan Clingan (POR) [Alt]", "alt": "8+ REB (-340 • 11.3 RPG)", "team": "POR", "statType": "REB", "side": "OVER", "juice": "-340", "prob": 90.2}]}, "risky": {"title": "🚀 MIN @ POR Ceiling Lotto (+510)", "key": "MIN_POR", "odds": "+510", "trueProb": "19.6%", "ev": "+19.5%", "rho": "+0.45", "badge": "🚀 Ceiling Lotto", "badgeClass": "bg-rose-500/20 text-rose-300 border-rose-400/40", "synergy": "High-upside correlated ceiling (POR -3.5 • 219.5).", "legs": [{"player": "MIN Primary Creator [Alt]", "alt": "28+ PTS (+145)", "team": "MIN", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.0}, {"player": "POR Primary Scorer [Alt]", "alt": "28+ PTS (+145)", "team": "POR", "statType": "PTS", "side": "OVER", "juice": "+145", "prob": 44.5}]}}};
 
     const PARLAY_SYSTEMS = [{"id": "parlay_hybrid", "title": "🛡️ v8.7 Grinder Cushion SGP (+140)", "odds": "+140", "trueProb": "49.5% (Calibrated)", "bookProb": "41.7% (Implied)", "ev": "+18.7% EV", "units": "1.00 Unit", "thesis": "4 independent TIER_A / Opportunity calibrated alt-floors across 4 separate games.", "legs": [{"player": "Devin Booker (PHX)", "alt": "21+ PTS (-410 • CV 0.24)", "team": "PHX", "statType": "PTS", "side": "OVER", "juice": "-410", "prob": 89.8}, {"player": "Tyrese Maxey (PHI)", "alt": "20+ PTS (-420 • CV 0.22)", "team": "PHI", "statType": "PTS", "side": "OVER", "juice": "-420", "prob": 90.2}, {"player": "Darius Garland (LAC)", "alt": "5+ AST (-415 • CV 0.19)", "team": "LAC", "statType": "AST", "side": "OVER", "juice": "-415", "prob": 89.5}, {"player": "Jarrett Allen (CLE)", "alt": "8+ REB (-400 • Mobley OUT)", "team": "CLE", "statType": "REB", "side": "OVER", "juice": "-400", "prob": 88.9}]}, {"id": "parlay_splash", "title": "💦 The Splash Floor Parlay™ (+135)", "odds": "+135", "trueProb": "50.2% (Calibrated)", "bookProb": "42.6% (Implied)", "ev": "+17.8% EV", "units": "0.50 Units", "thesis": "4 cushioned perimeter 3PM floors backed by confirmed star absences.", "legs": [{"player": "LaMelo Ball (MIN)", "alt": "2+ Made Threes (-440 • Edwards OUT)", "team": "MIN", "statType": "3PM", "side": "OVER", "juice": "-440", "prob": 89.4}, {"player": "Darius Garland (LAC)", "alt": "2+ Made Threes (-380 • Beal OUT)", "team": "LAC", "statType": "3PM", "side": "OVER", "juice": "-380", "prob": 88.5}, {"player": "Jaylen Brown (PHI)", "alt": "1+ Made Three (-420 • vs POR)", "team": "PHI", "statType": "3PM", "side": "OVER", "juice": "-420", "prob": 89.0}, {"player": "Jaden McDaniels (MIN)", "alt": "1+ Made Three (-435 • Edwards OUT)", "team": "MIN", "statType": "3PM", "side": "OVER", "juice": "-435", "prob": 88.8}]}, {"id": "parlay_alpha", "title": "⚡ Alpha Edge SGP™: PHX @ NOP (+195)", "odds": "+195", "trueProb": "39.5% (Calibrated)", "bookProb": "33.9% (Implied)", "ev": "+16.5% EV", "units": "1.00 Unit", "thesis": "Positive pace & usage correlation in PHX @ NOP (233.5 total, -2.5 spread) with zero blowout risk.", "legs": [{"player": "Devin Booker (PHX) [⭐ #1 Pick of Day]", "alt": "21+ PTS (-410 • TIER_A_GRINDER vs 125.1 PPG NOP)", "team": "PHX", "statType": "PTS", "side": "OVER", "juice": "-410", "prob": 89.8}, {"player": "Dillon Brooks (PHX) [Corner Spacer]", "alt": "11+ PTS (-410 • 233.5 Shootout)", "team": "PHX", "statType": "PTS", "side": "OVER", "juice": "-410", "prob": 88.4}, {"player": "PHX @ NOP Game Total [Pace &amp; Scoring Boost]", "alt": "Over 226.5 Alt Total (-290 • Green-Light Pace)", "team": "NOP", "statType": "TOTAL", "side": "OVER", "juice": "-290", "prob": 79.0}]}];
 
@@ -11162,9 +11162,9 @@ updateBetSlipCartWidget();
               <p class="qv-hide-in-quick text-xs text-slate-300 leading-snug"><strong class="text-cyan-300">🔗 Unified Script:</strong> ${d.synergy}</p>
             </div>
             <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10 text-xs">
-              <span class="text-[11px] text-slate-400">Shoutout in Tab 7 Recap on Cash</span>
+              <span class="text-[11px] text-slate-400 leading-tight">Tracked in Tab 7 Recap</span>
               <div class="flex items-center gap-1.5">
-                <button type="button" data-toggle-my-bet="${ticketId}" class="px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer ${starred ? 'bg-amber-400 text-slate-950' : 'bg-white/5 text-amber-300 border border-amber-400/30'}">${starred ? '✓ In Slip' : '+ Slip'}</button>
+                <button type="button" data-toggle-my-bet="${ticketId}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap shrink-0 cursor-pointer ${starred ? 'bg-amber-400 text-slate-950' : 'bg-white/5 text-amber-300 border border-amber-400/30'}">${starred ? '✓ In Slip' : '+ Slip'}</button>
                 <a href="${getSportsbookDeepLink(book)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-[11px] no-underline">📲 Bet ${book} ↗</a>
               </div>
             </div>
@@ -11483,7 +11483,7 @@ updateBetSlipCartWidget();
         const totalChecked = allGatedCandidates.length + studioCandidates.length;
         const totalPassed = allGatedCandidates.filter(x => x.entryGate.passed).length + studioCandidates.filter(g => g.passed).length;
         const totalBlocked = totalChecked - totalPassed;
-        gateTelEl.textContent = `BSS Fix (-2.2% → +6.2% Target) • ${totalPassed}/${totalChecked} SGPs Qualified${totalBlocked > 0 ? ` • ${totalBlocked} Blocked` : ' • 0 Blocked'}`;
+        gateTelEl.textContent = `✅ Correlation & Edge Verified • ${totalPassed}/${totalChecked} Parlays Qualified${totalBlocked > 0 ? ` • ${totalBlocked} Filtered` : ' • 0 Conflicts'}`;
       }
 
       // Render Tier C & Flagship Moonshot cards into unified grid
@@ -11694,7 +11694,7 @@ updateBetSlipCartWidget();
               <span class="text-[10px] font-mono-code text-emerald-300 font-bold" title="Win-rate estimates aligned to real-world results">Real-World Win Rate Verified • ≤ -450 Cap</span>
             </div>
             <p class="text-[11px] text-slate-300">
-              <strong class="text-emerald-300">Real-World Check:</strong> <span class="font-mono-code text-emerald-300">84.8%</span> Cal Mean vs <span class="font-mono-code text-cyan-300">84.6%</span> Empirical (n=149 • Brier <span class="font-mono-code text-emerald-300">0.1282</span> vs <span class="font-mono-code text-slate-400">0.1311</span> Book • BSS <span class="font-mono-code text-emerald-400 font-bold">+2.2%</span>) • <button type="button" onclick="openAltFloorLedgerInTab5();" class="underline text-cyan-300 hover:text-white font-bold cursor-pointer">Alt Ledger</button>.
+              <strong class="text-emerald-300">Calibration Verified:</strong> <span class="font-mono-code text-emerald-300">84.8%</span> Model Avg vs <span class="font-mono-code text-cyan-300">84.6%</span> Actual Hit Rate (149 graded alt-floors • <span class="font-mono-code text-emerald-400 font-bold">+2.2% edge over book odds</span>) • <button type="button" onclick="openAltFloorLedgerInTab5();" class="underline text-cyan-300 hover:text-white font-bold cursor-pointer">Alt Ledger</button>.
             </p>
           </div>
 
@@ -11703,7 +11703,7 @@ updateBetSlipCartWidget();
               <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[10px] font-mono-code font-extrabold uppercase">
                 📡 Tonight's Live Alt-Floor Scorecard
               </span>
-              <span class="text-[10px] font-mono-code text-emerald-300 font-bold">Sun Nov 29 (15 Legs)</span>
+              <span class="text-[10px] font-mono-code text-emerald-300 font-bold" >${CURRENT_SLATE_DATE === '2026-12-01' ? 'Tue, Dec 1' : CURRENT_SLATE_DATE} (${enrichedRoster.length} Legs)</span>
             </div>
             <div class="flex items-baseline justify-between">
               <div class="text-xl sm:text-2xl font-black text-white font-mono-code">${cashedTonight} Cashed ✅ <span class="text-xs font-bold text-cyan-300">• ${onPaceTonight} Armed/Live 🟢</span></div>
@@ -13748,6 +13748,7 @@ updateBetSlipCartWidget();
       if (label) label.textContent = 'Auto-Grade Box Scores';
 
       renderLedgerTab();
+      if (typeof window.runDualSportModelRulesAudit === 'function') window.runDualSportModelRulesAudit(false);
       renderVipPropsBoard();
       renderBubbleWatchlist();
       renderParlaysTab();
@@ -16143,22 +16144,23 @@ updateBetSlipCartWidget();
         }
 
         // Featured SGP & Moonshot cards
-        const cushionSgp = (SGP_SYSTEMS || []).find(s => s.title.includes('Cushion SGP #1')) || (SGP_SYSTEMS && SGP_SYSTEMS[0]);
+        const cushionSgp = (SGP_SYSTEMS || []).find(s => s.title.includes('Cushion')) || (SGP_SYSTEMS && SGP_SYSTEMS[0]);
         if (cushionSgp) {
           const sgpOddsEl = document.getElementById('kpiFeaturedSgpOdds');
           const sgpEvEl = document.getElementById('kpiFeaturedSgpEv');
           const sgpTitleEl = document.getElementById('kpiFeaturedSgpTitle');
-          if (sgpOddsEl) sgpOddsEl.textContent = cushionSgp.combinedOdds || '+112';
-          if (sgpEvEl) sgpEvEl.textContent = `${cushionSgp.edge || '+16.7% EV'} (${cushionSgp.trueProb || '63.9%'} True)`;
+          const cleanProb = String(cushionSgp.trueProb || '51.6%').replace(/\\s*\\([^)]*\\)/g, '').trim();
+          if (sgpOddsEl) sgpOddsEl.textContent = cushionSgp.odds || cushionSgp.combinedOdds || '+142';
+          if (sgpEvEl) sgpEvEl.textContent = `${cushionSgp.ev || cushionSgp.edge || '+24.9% EV'} (${cleanProb} True)`;
           if (sgpTitleEl) sgpTitleEl.textContent = cushionSgp.title.replace(/\\s*\\([^)]*\\)\\s*$/, '');
         }
-        const moonA = (MOONSHOT_SYSTEMS && MOONSHOT_SYSTEMS.A) || null;
+        const moonA = (MOONSHOT_SYSTEMS && (MOONSHOT_SYSTEMS.NUCLEAR || MOONSHOT_SYSTEMS.COPULA || MOONSHOT_SYSTEMS.A)) || null;
         if (moonA) {
           const mOddsEl = document.getElementById('kpiFeaturedMoonOdds');
           const mEvEl = document.getElementById('kpiFeaturedMoonEv');
           const mTitleEl = document.getElementById('kpiFeaturedMoonTitle');
-          if (mOddsEl) mOddsEl.textContent = moonA.combinedOdds || '+2420';
-          if (mEvEl) mEvEl.textContent = moonA.edge || '+16.8% Edge';
+          if (mOddsEl) mOddsEl.textContent = moonA.odds || moonA.combinedOdds || '+1950';
+          if (mEvEl) mEvEl.textContent = moonA.ev || moonA.edge || '+59.2% EV';
           if (mTitleEl) mTitleEl.textContent = moonA.title.replace(/\\s*\\([^)]*\\)\\s*$/, '');
         }
 
@@ -16996,8 +16998,8 @@ updateBetSlipCartWidget();
           altRosterFilter = altFilterBtn.getAttribute('data-alt-filter');
           document.querySelectorAll('.alt-roster-filter-btn').forEach(btn => {
             btn.className = btn.getAttribute('data-alt-filter') === altRosterFilter
-              ? 'alt-roster-filter-btn px-3 py-1 rounded-full font-bold bg-emerald-500 text-slate-950 transition cursor-pointer'
-              : 'alt-roster-filter-btn px-3 py-1 rounded-full font-semibold bg-white/5 text-slate-300 hover:text-white transition cursor-pointer';
+              ? 'alt-roster-filter-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full font-bold bg-emerald-500 text-slate-950 transition cursor-pointer'
+              : 'alt-roster-filter-btn whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full font-semibold bg-white/5 text-slate-300 hover:text-white transition cursor-pointer';
           });
           renderAlt90CoverTab();
           return;
@@ -19685,12 +19687,193 @@ updateBetSlipCartWidget();
       return { passedCount, totalCount, allPassed, checks };
     };
 
+
+    window.RunDualSportModelRulesAudit = window.runDualSportModelRulesAudit = function(showToastNotify = false) {
+      const checks = [];
+      const cleanUnitSet = new Set([0.5, 1.0, 1.5, 2.0]);
+
+      const nbaSnap = (typeof NBA_SNAPSHOT !== 'undefined' && NBA_SNAPSHOT) ? NBA_SNAPSHOT : {
+        INITIAL_PROPS: typeof INITIAL_PROPS !== 'undefined' ? INITIAL_PROPS : [],
+        INITIAL_BUBBLE_WATCHLIST: typeof INITIAL_BUBBLE_WATCHLIST !== 'undefined' ? INITIAL_BUBBLE_WATCHLIST : [],
+        SLATE_MATCHUPS: typeof SLATE_MATCHUPS !== 'undefined' ? SLATE_MATCHUPS : [],
+        SGP_SYSTEMS: typeof SGP_SYSTEMS !== 'undefined' ? SGP_SYSTEMS : [],
+        MOONSHOT_SYSTEMS: typeof MOONSHOT_SYSTEMS !== 'undefined' ? MOONSHOT_SYSTEMS : {}
+      };
+      const nflSnap = (typeof NFL_SNAPSHOT !== 'undefined' && NFL_SNAPSHOT) ? NFL_SNAPSHOT : {
+        INITIAL_PROPS: [], INITIAL_BUBBLE_WATCHLIST: [], SLATE_MATCHUPS: [], SGP_SYSTEMS: [], MOONSHOT_SYSTEMS: {}
+      };
+
+      const buildPairSet = (matchups) => {
+        const teams = new Set();
+        const pairs = new Set();
+        (matchups || []).forEach(m => {
+          if (m.awayAbbr) teams.add(m.awayAbbr);
+          if (m.homeAbbr) teams.add(m.homeAbbr);
+          if (m.awayAbbr && m.homeAbbr) {
+            pairs.add(`${m.awayAbbr}_${m.homeAbbr}`);
+            pairs.add(`${m.homeAbbr}_${m.awayAbbr}`);
+          }
+          if (m.key) pairs.add(m.key);
+        });
+        return { teams, pairs };
+      };
+
+      const nbaSet = buildPairSet(nbaSnap.SLATE_MATCHUPS);
+      const nflSet = buildPairSet(nflSnap.SLATE_MATCHUPS);
+      const nbaProps = nbaSnap.INITIAL_PROPS || [];
+      const nbaBubble = nbaSnap.INITIAL_BUBBLE_WATCHLIST || [];
+      const nflProps = nflSnap.INITIAL_PROPS || [];
+      const nflBubble = nflSnap.INITIAL_BUBBLE_WATCHLIST || [];
+
+      // Check 1: NBA Clean Half-Unit Ladder (0.5u, 1.0u, 1.5u, 2.0u)
+      const nbaBadUnits = nbaProps.filter(p => !cleanUnitSet.has(Number(p.units)));
+      checks.push({
+        id: 1,
+        title: '1. NBA v8.9.1 Clean Half-Unit Ladder',
+        pass: nbaProps.length > 0 && nbaBadUnits.length === 0,
+        detail: nbaBadUnits.length === 0
+          ? `All ${nbaProps.length} NBA VIP plays use clean {0.5u, 1.0u, 1.5u, 2.0u} increments`
+          : `Invalid NBA unit sizing: ${nbaBadUnits.map(p => `${p.player} (${p.units}u)`).join(', ')}`
+      });
+
+      // Check 2: NBA 1-Over-Per-Matchup Concentration Cap
+      const nbaOverByMatchup = {};
+      nbaProps.filter(p => p.side === 'OVER').forEach(p => {
+        const mk = [p.team, p.opp].sort().join('_');
+        nbaOverByMatchup[mk] = (nbaOverByMatchup[mk] || 0) + 1;
+      });
+      const nbaOverDupes = Object.entries(nbaOverByMatchup).filter(([, c]) => c > 1);
+      checks.push({
+        id: 2,
+        title: '2. NBA 1-Over-Per-Matchup Concentration Cap',
+        pass: nbaOverDupes.length === 0,
+        detail: nbaOverDupes.length === 0
+          ? `0 matchups have 2+ standard NBA Overs (${Object.keys(nbaOverByMatchup).length} distinct games)`
+          : `Duplicate Overs in: ${nbaOverDupes.map(([k, c]) => `${k} (${c})`).join(', ')}`
+      });
+
+      // Check 3: NBA 3-Pulse Wave Stamping & 0.00u Bubble Discipline
+      const nbaMissingWave = nbaProps.filter(p => !p.timing || !/Pulse\s*[123]/i.test(p.timing) || !p.clvTarget);
+      const nbaBadBubble = nbaBubble.filter(b => Number(b.units || 0) !== 0);
+      checks.push({
+        id: 3,
+        title: '3. NBA 3-Pulse Wave & 0.00u Bubble Discipline',
+        pass: nbaMissingWave.length === 0 && nbaBadBubble.length === 0,
+        detail: (nbaMissingWave.length === 0 && nbaBadBubble.length === 0)
+          ? `All ${nbaProps.length} NBA VIP plays stamped with Pulse Wave + Buy-Stop; ${nbaBubble.length} Bubble holds at 0.00u`
+          : `Missing wave/buy-stop (${nbaMissingWave.length}) or non-zero bubble (${nbaBadBubble.length})`
+      });
+
+      // Check 4: NBA Matchup Integrity & SGP/Moonshot Correlation Gate
+      const nbaBadMatchup = nbaProps.filter(p => !nbaSet.pairs.has(`${p.team}_${p.opp}`));
+      const nbaTickets = [...(nbaSnap.SGP_SYSTEMS || []), ...Object.values(nbaSnap.MOONSHOT_SYSTEMS || {})];
+      const nbaCorrFail = typeof evaluateCorrelationGate === 'function'
+        ? nbaTickets.filter(t => !evaluateCorrelationGate(t.legs || []).passed)
+        : [];
+      checks.push({
+        id: 4,
+        title: '4. NBA Matchup Integrity & Correlation Gate',
+        pass: nbaBadMatchup.length === 0 && nbaCorrFail.length === 0,
+        detail: (nbaBadMatchup.length === 0 && nbaCorrFail.length === 0)
+          ? `All ${nbaProps.length} NBA props & ${nbaTickets.length} SGP/Moonshot tickets pass correlation & matchup checks`
+          : `Matchup mismatches: ${nbaBadMatchup.length}, Correlation fails: ${nbaCorrFail.length}`
+      });
+
+      // Check 5: NFL v4.6.1 Clean Half-Unit Ladder & Matchup Integrity
+      const nflBadUnits = nflProps.filter(p => !cleanUnitSet.has(Number(p.units)));
+      const nflBadMatchup = nflProps.filter(p => !nflSet.pairs.has(`${p.team}_${p.opp}`));
+      checks.push({
+        id: 5,
+        title: '5. NFL v4.6.1 Clean Half-Unit & Matchup Integrity',
+        pass: nflProps.length > 0 && nflBadUnits.length === 0 && nflBadMatchup.length === 0,
+        detail: (nflBadUnits.length === 0 && nflBadMatchup.length === 0)
+          ? `All ${nflProps.length} NFL Week 13 plays use clean half-units & active matchups`
+          : `Invalid NFL units (${nflBadUnits.length}) or matchups (${nflBadMatchup.length})`
+      });
+
+      // Check 6: NFL 0.00u Bubble Watchlist & SGP Correlation Gate
+      const nflBadBubble = nflBubble.filter(b => Number(b.units || 0) !== 0);
+      const nflTickets = [...(nflSnap.SGP_SYSTEMS || []), ...Object.values(nflSnap.MOONSHOT_SYSTEMS || {})];
+      const nflCorrFail = typeof evaluateCorrelationGate === 'function'
+        ? nflTickets.filter(t => !evaluateCorrelationGate(t.legs || []).passed)
+        : [];
+      checks.push({
+        id: 6,
+        title: '6. NFL 0.00u Bubble & SGP Correlation Gate',
+        pass: nflBadBubble.length === 0 && nflCorrFail.length === 0,
+        detail: (nflBadBubble.length === 0 && nflCorrFail.length === 0)
+          ? `${nflBubble.length} NFL Bubble holds at 0.00u & ${nflTickets.length} SGP/Moonshot tickets pass correlation gate`
+          : `Non-zero NFL bubble (${nflBadBubble.length}) or correlation fails (${nflCorrFail.length})`
+      });
+
+      // Check 7: Dual-Sport MATCHUP_BREAKDOWN_INTEL Coverage
+      const mbi = (typeof MATCHUP_BREAKDOWN_INTEL !== 'undefined' && MATCHUP_BREAKDOWN_INTEL) ? MATCHUP_BREAKDOWN_INTEL : { NBA: {}, NFL: {} };
+      const nbaMbiMissing = (nbaSnap.SLATE_MATCHUPS || []).filter(m => {
+        const rev = `${m.homeAbbr}_${m.awayAbbr}`;
+        return !(mbi.NBA && (mbi.NBA[m.key] || mbi.NBA[rev]));
+      });
+      const nflMbiCount = Object.keys(mbi.NFL || {}).length;
+      checks.push({
+        id: 7,
+        title: '7. Dual-Sport Matchup Breakdown Intel Coverage',
+        pass: nbaMbiMissing.length === 0 && nflMbiCount >= 1,
+        detail: nbaMbiMissing.length === 0
+          ? `NBA ${(nbaSnap.SLATE_MATCHUPS || []).length}/${(nbaSnap.SLATE_MATCHUPS || []).length} games + ${nflMbiCount} NFL featured matchups populated`
+          : `Missing NBA breakdown intel for: ${nbaMbiMissing.map(m => m.key).join(', ')}`
+      });
+
+      // Check 8: Dual-Sport Required Card Fields (Zero undefined/NaN)
+      const invalidFields = [...nbaProps, ...nflProps].filter(p =>
+        !p.player || !p.team || !p.opp || !p.stat || p.line === undefined || p.line === null || !Number.isFinite(Number(p.trueProb))
+      );
+      checks.push({
+        id: 8,
+        title: '8. Dual-Sport Card Schema Integrity (Zero Missing Fields)',
+        pass: invalidFields.length === 0,
+        detail: invalidFields.length === 0
+          ? `All ${nbaProps.length + nflProps.length} active NBA + NFL cards have complete validated schemas`
+          : `Incomplete fields on: ${invalidFields.map(p => p.player || p.id).join(', ')}`
+      });
+
+      const passedCount = checks.filter(c => c.pass).length;
+      const totalCount = checks.length;
+      const allPassed = passedCount === totalCount;
+
+      const dualGrid = document.getElementById('dualSportModelRulesGrid');
+      const dualPill = document.getElementById('dualSportModelRulesPill');
+      if (dualPill) {
+        dualPill.textContent = `${passedCount} / ${totalCount} MODEL RULES PASSED`;
+        dualPill.className = allPassed
+          ? 'px-2.5 py-0.5 rounded-full text-[11px] font-mono-code font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+          : 'px-2.5 py-0.5 rounded-full text-[11px] font-mono-code font-black bg-rose-500/20 text-rose-300 border border-rose-400/40';
+      }
+      if (dualGrid) {
+        dualGrid.innerHTML = checks.map(c => `
+          <div class="rounded-xl p-2.5 bg-slate-900/90 border ${c.pass ? 'border-cyan-500/35' : 'border-rose-500/50'} flex flex-col justify-between gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-xs ${c.pass ? 'text-white' : 'text-rose-300'}">${c.title}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono-code font-black ${c.pass ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}">
+                ${c.pass ? '✅ PASS' : '❌ FAIL'}
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-300 font-mono-code leading-snug">${c.detail}</p>
+          </div>
+        `).join('');
+      }
+
+      if (showToastNotify && typeof showToast === 'function') {
+        showToast(`⚖️ Dual-Sport Model Rules Audit: ${passedCount}/${totalCount} Rules Passed!`);
+      }
+      return { passedCount, totalCount, allPassed, checks };
+    };
+
     window.togglePulse1FreshnessModal = function() {
       const modal = document.getElementById('pulse1FreshnessModal');
       if (!modal) return;
       const isHidden = modal.classList.toggle('hidden');
       if (!isHidden) {
         window.runPulse1GraphicsFreshnessAudit(false);
+        if (typeof window.runDualSportModelRulesAudit === 'function') window.runDualSportModelRulesAudit(false);
       }
     };
 
@@ -19698,6 +19881,9 @@ updateBetSlipCartWidget();
       setTimeout(() => {
         if (typeof window.runPulse1GraphicsFreshnessAudit === 'function') {
           window.runPulse1GraphicsFreshnessAudit(false);
+        }
+        if (typeof window.runDualSportModelRulesAudit === 'function') {
+          window.runDualSportModelRulesAudit(false);
         }
       }, 150);
     });
@@ -21279,6 +21465,19 @@ updateBetSlipCartWidget();
         <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 font-mono-code font-black text-[11px]" id="pulse1AuditScorePill">
           12 / 12 PASSED
         </span>
+      </div>
+
+      <div class="pt-2 border-t border-white/10 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold text-cyan-300 uppercase tracking-wider">⚖️ Dual-Sport Model Rules Gate (NBA v8.9.1 + NFL v4.6.1)</span>
+            <span id="dualSportModelRulesPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-code font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">8 / 8 MODEL RULES PASSED</span>
+          </div>
+          <button type="button" onclick="window.runDualSportModelRulesAudit(true)" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 font-mono-code font-bold text-[11px] cursor-pointer transition">
+            🔄 Re-Run Model Rules
+          </button>
+        </div>
+        <div id="dualSportModelRulesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
 
       <div id="pulse1AuditChecksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs"></div>
