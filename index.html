@@ -3228,25 +3228,30 @@ body { font-variant-numeric: tabular-nums; }
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono-code font-black text-[11px] uppercase tracking-wider">
-                🎯 End-Zone Sniper™ Anytime TD Hub
+                🎯 End-Zone Sniper™ TD Hub (v4.8)
               </span>
               <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-mono-code font-bold text-[10px]">
-                🏆 Top-10 Most Likely Board: 10-for-10 Week 11 Benchmark
+                ⚖️ Vig-Free 2-Way Sharp Pricing
               </span>
-              <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40 font-mono-code font-bold text-[10px]">
-                🛡️ Red-Zone Share × Coverage Funnel
+              <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 font-mono-code font-bold text-[10px]">
+                🎯 Inside-5 Share × Man/Zone RZ Shell
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/40 font-mono-code font-bold text-[10px]">
+                ⚡ Scripted Drive 1 + Clustered 2+ TD
               </span>
             </div>
             <p class="text-xs sm:text-sm text-slate-300 max-w-4xl">
-              Your dedicated NFL Anytime Touchdown terminal: <strong class="text-amber-300">🏆 Top 10 Most Likely to Score</strong> (ranked by calibrated raw TD probability for high-floor ATD parlays), <strong class="text-emerald-300">💎 Core +EV Value (0.5u–1.0u)</strong>, <strong class="text-cyan-300">🚀 Longshot Snipers (+185 to +625 • 0.5u)</strong>, and <strong class="text-rose-300">🪤 Famous Jersey Traps</strong>.
+              Gridiron Edge+ v4.8 Touchdown Terminal: <strong class="text-amber-300">🏆 Top 10 Most Likely</strong>, <strong class="text-emerald-300">💎 Core +EV</strong>, <strong class="text-purple-300">⚡ First TD (Scripted Drive 1)</strong>, <strong class="text-orange-300">🔥 2+ TD Ceilings (26.5+ Team Totals)</strong>, <strong class="text-cyan-300">🚀 Longshots</strong>, and <strong class="text-rose-300">🪤 Traps</strong> — anchored strictly to vig-free 2-way sharp lines.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 w-full lg:w-auto">
             <button type="button" id="atdTabBtnTop10" onclick="window.setNflAtdFilter('TOP_10')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-400 text-slate-950 cursor-pointer transition shadow">🏆 Top 10 Most Likely</button>
-            <button type="button" id="atdTabBtnCore" onclick="window.setNflAtdFilter('CORE_VALUE')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-emerald-300 border border-emerald-500/40 cursor-pointer transition">💎 Core +EV (4)</button>
-            <button type="button" id="atdTabBtnLongshot" onclick="window.setNflAtdFilter('LONGSHOT')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-amber-300 border border-amber-500/40 cursor-pointer transition">🚀 Longshots (3)</button>
-            <button type="button" id="atdTabBtnTrap" onclick="window.setNflAtdFilter('TRAP_FADE')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-rose-300 border border-rose-500/40 cursor-pointer transition">🪤 Famous Traps (2)</button>
-            <button type="button" id="atdTabBtnAll" onclick="window.setNflAtdFilter('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-slate-200 border border-white/15 cursor-pointer transition">All Value &amp; Traps (9)</button>
+            <button type="button" id="atdTabBtnCore" onclick="window.setNflAtdFilter('CORE_VALUE')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-emerald-300 border border-emerald-500/40 cursor-pointer transition">💎 Core +EV (8)</button>
+            <button type="button" id="atdTabBtnFirstTd" onclick="window.setNflAtdFilter('FIRST_TD')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-purple-300 border border-purple-500/40 cursor-pointer transition">⚡ First TD (6)</button>
+            <button type="button" id="atdTabBtnMultiTd" onclick="window.setNflAtdFilter('MULTI_TD')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-orange-300 border border-orange-500/40 cursor-pointer transition">🔥 2+ TD Ceilings (6)</button>
+            <button type="button" id="atdTabBtnLongshot" onclick="window.setNflAtdFilter('LONGSHOT')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-amber-300 border border-amber-500/40 cursor-pointer transition">🚀 Longshots (6)</button>
+            <button type="button" id="atdTabBtnTrap" onclick="window.setNflAtdFilter('TRAP_FADE')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-rose-300 border border-rose-500/40 cursor-pointer transition">🪤 Traps (2)</button>
+            <button type="button" id="atdTabBtnAll" onclick="window.setNflAtdFilter('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-slate-200 border border-white/15 cursor-pointer transition">All ATD (16)</button>
             <select id="nflAtdTabMatchupFilter" onchange="window.renderNflEndZoneSniper()" class="w-full sm:w-auto max-w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-cyan-500/40 text-xs font-mono-code font-bold text-white cursor-pointer">
               <option value="ALL">All Week 13 (14 Games)</option>
               <option value="KC_LAR">KC @ LAR (Thu 8:15 PM ET • TNF)</option>
@@ -3267,27 +3272,32 @@ body { font-variant-numeric: tabular-nums; }
           </div>
         </div>
 
-        <!-- 4-Pillar Summary Strip (Clean 0.5u–1.0u Half-Unit Sizing) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs font-mono-code">
-          <div class="rounded-xl bg-amber-950/35 border border-amber-400/45 p-3">
-            <div class="text-[10px] text-amber-300 font-bold uppercase">🏆 Top 10 Most Likely</div>
-            <div class="text-white font-black text-xs mt-1">10-for-10 Week 11 Benchmark</div>
-            <div class="text-[10px] text-slate-300 mt-0.5">17.4%–62.4% MNF Calibrated TD Prob</div>
+        <!-- Gridiron Edge+ v4.7: 5-Upgrade Touchdown Alpha Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs font-mono-code">
+          <div class="rounded-xl bg-emerald-950/40 border border-emerald-400/40 p-2.5">
+            <div class="text-[10px] text-emerald-300 font-bold uppercase">1. Inside-5 &amp; Vulture Tax</div>
+            <div class="text-white font-black text-[11px] mt-0.5">Goal-Line Hammers Split</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">Inside-5 Rush + EZ Target vs QB Sneak Tax</div>
           </div>
-          <div class="rounded-xl bg-emerald-950/35 border border-emerald-500/40 p-3">
-            <div class="text-[10px] text-emerald-300 font-bold uppercase">💎 Core +EV Value (0.5u–1.0u)</div>
-            <div class="text-white font-black text-xs mt-1">Irving • Hubbard • McMillan</div>
-            <div class="text-[10px] text-emerald-300 mt-0.5">+11.9% Avg MNF Hold-Adjusted EV</div>
+          <div class="rounded-xl bg-cyan-950/40 border border-cyan-400/40 p-2.5">
+            <div class="text-[10px] text-cyan-300 font-bold uppercase">2. RZ Coverage Shells</div>
+            <div class="text-white font-black text-[11px] mt-0.5">Inside-10 Man vs. Zone</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">Man → Iso WR/QB • Zone → TE/Slot</div>
           </div>
-          <div class="rounded-xl bg-cyan-950/35 border border-cyan-500/40 p-3">
-            <div class="text-[10px] text-cyan-300 font-bold uppercase">🚀 Longshot Snipers (0.5u)</div>
-            <div class="text-white font-black text-xs mt-1">Waller (+360) • Mayfield (+380)</div>
-            <div class="text-[10px] text-cyan-300 mt-0.5">+360 to +450 MNF Red-Zone Value</div>
+          <div class="rounded-xl bg-orange-950/40 border border-orange-400/40 p-2.5">
+            <div class="text-[10px] text-orange-300 font-bold uppercase">3. Clustered 2+ TD</div>
+            <div class="text-white font-black text-[11px] mt-0.5">Team Total &gt; 26.5 Tails</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">Fat-Tail Multi-TD vs Naive Book Odds</div>
           </div>
-          <div class="rounded-xl bg-rose-950/35 border border-rose-500/40 p-3">
-            <div class="text-[10px] text-rose-300 font-bold uppercase">🪤 Famous Jersey Traps (0.00u)</div>
-            <div class="text-white font-black text-xs mt-1">Egbuka (+195) • Gainwell (+310)</div>
-            <div class="text-[10px] text-rose-300 mt-0.5">25–45¢ Public Name Tax Flagged</div>
+          <div class="rounded-xl bg-purple-950/40 border border-purple-400/40 p-2.5">
+            <div class="text-[10px] text-purple-300 font-bold uppercase">4. Scripted Drive 1</div>
+            <div class="text-white font-black text-[11px] mt-0.5">First TD Sub-Tab Live</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">Plays 1–15 PROE &amp; Coin-Toss Edge</div>
+          </div>
+          <div class="rounded-xl bg-amber-950/40 border border-amber-400/40 p-2.5">
+            <div class="text-[10px] text-amber-300 font-bold uppercase">5. 2-Way Sharp Anchor</div>
+            <div class="text-white font-black text-[11px] mt-0.5">Vig-Free Yes/No Anchor</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">Drops 12–18% Retail 1-Way Hold</div>
           </div>
         </div>
 
@@ -19863,12 +19873,12 @@ updateBetSlipCartWidget();
           : `Matchup mismatches: ${nbaBadMatchup.length}, Correlation fails: ${nbaCorrFail.length}`
       });
 
-      // Check 5: NFL v4.6.1 Clean Half-Unit Ladder & Matchup Integrity
+      // Check 5: NFL v4.7 Clean Half-Unit Ladder & Matchup Integrity
       const nflBadUnits = nflProps.filter(p => !cleanUnitSet.has(Number(p.units)));
       const nflBadMatchup = nflProps.filter(p => !nflSet.pairs.has(`${p.team}_${p.opp}`));
       checks.push({
         id: 5,
-        title: '5. NFL v4.6.1 Clean Half-Unit & Matchup Integrity',
+        title: '5. NFL v4.7 Clean Half-Unit & Matchup Integrity',
         pass: nflProps.length > 0 && nflBadUnits.length === 0 && nflBadMatchup.length === 0,
         detail: (nflBadUnits.length === 0 && nflBadMatchup.length === 0)
           ? `All ${nflProps.length} NFL Week 13 plays use clean half-units & active matchups`
@@ -19998,7 +20008,7 @@ updateBetSlipCartWidget();
         setTxt('navCountParlays', String(sgpsList.length + moonsCount));
         setTxt('navCountAlts', String(altsList.length));
         setTxt('navCountMatchups', String(matchupsList.length));
-        const ezTotal = (typeof NFL_TOP10_MOST_LIKELY_TD !== 'undefined' ? NFL_TOP10_MOST_LIKELY_TD.length : 0) + (typeof NFL_ENDZONE_SNIPER_POOL !== 'undefined' ? NFL_ENDZONE_SNIPER_POOL.length : 0);
+        const ezTotal = (typeof NFL_TOP10_MOST_LIKELY_TD !== 'undefined' ? NFL_TOP10_MOST_LIKELY_TD.length : 0) + (typeof NFL_ENDZONE_SNIPER_POOL !== 'undefined' ? NFL_ENDZONE_SNIPER_POOL.length : 0) + (Array.isArray(window.NFL_FIRST_TD_POOL) ? window.NFL_FIRST_TD_POOL.length : 0) + (Array.isArray(window.NFL_MULTI_TD_POOL) ? window.NFL_MULTI_TD_POOL.length : 0);
         if (ezTotal > 0) setTxt('navCountEndzone', String(ezTotal));
         setTxt('dfsSlateDateBadge', `🔥 ${typeof CURRENT_SLATE_DATE !== 'undefined' ? CURRENT_SLATE_DATE : 'Live'} • ${matchupsList.length}-Game Slate`);
 
@@ -20510,7 +20520,7 @@ updateBetSlipCartWidget();
 
       const NFL_UNDERTAXED_COPULA_SGPS = [{"id": "uc_w13_tnf", "title": "🌙 TNF KC @ LAR Ground & Slot Copula (+310)", "matchup": "KC @ LAR (Thu 8:15 PM ET)", "odds": "+310", "trueProb": "29.2%", "ev": "+19.7% EV", "rho": "+0.45", "thesis": "Pairs Blake Corum O64.5 Rush Yds with Rashee Rice 50+ Rec Yds & Patrick Mahomes 200+ Pass Yds.", "legs": [{"player": "Blake Corum (LAR)", "alt": "Over 64.5 Rush Yds (-114)", "team": "LAR", "statType": "RUSH_YDS", "side": "OVER", "juice": "-114", "prob": 60.4}, {"player": "Rashee Rice (KC)", "alt": "50+ Rec Yds (-290)", "team": "KC", "statType": "REC_YDS", "side": "OVER", "juice": "-290", "prob": 89.2}, {"player": "Patrick Mahomes (KC)", "alt": "200+ Pass Yds (-340)", "team": "KC", "statType": "PASS_YDS", "side": "OVER", "juice": "-340", "prob": 91.0}]}, {"id": "uc_w13_mnf", "title": "⚡ MNF DAL @ SEA 51.5 Shootout Copula (+335)", "matchup": "DAL @ SEA (Mon 8:15 PM ET)", "odds": "+335", "trueProb": "27.8%", "ev": "+20.9% EV", "rho": "+0.48", "thesis": "Pairs Jaxon Smith-Njigba O82.5 Rec Yds with CeeDee Lamb 60+ Rec Yds & Sam Darnold 215+ Pass Yds.", "legs": [{"player": "Jaxon Smith-Njigba (SEA)", "alt": "Over 82.5 Rec Yds (-112)", "team": "SEA", "statType": "REC_YDS", "side": "OVER", "juice": "-112", "prob": 59.5}, {"player": "CeeDee Lamb (DAL)", "alt": "60+ Rec Yds (-320)", "team": "DAL", "statType": "REC_YDS", "side": "OVER", "juice": "-320", "prob": 90.8}, {"player": "Sam Darnold (SEA)", "alt": "215+ Pass Yds (-310)", "team": "SEA", "statType": "PASS_YDS", "side": "OVER", "juice": "-310", "prob": 90.2}]}];
 
-      const NFL_ENDZONE_SNIPER_POOL = [{"id": "ez_w13_c1", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "KC_LAR", "matchup": "KC @ LAR (Thu 8:15 PM ET • TNF)", "player": "Blake Corum", "team": "LAR", "pos": "RB", "opp": "KC", "liveOdds": 105, "bestBook": "FanDuel", "trueProb": 52.8, "ev": "+8.2% EV", "units": "1.0u", "note": "TNF lead back carrying 74% inside-the-10 rush share at SoFi Stadium."}, {"id": "ez_w13_c2", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "DET_ATL", "matchup": "DET @ ATL (Sun 1:00 PM ET • 51.5)", "player": "Jahmyr Gibbs", "team": "DET", "pos": "RB", "opp": "ATL", "liveOdds": -145, "bestBook": "FanDuel", "trueProb": 63.8, "ev": "+7.8% EV", "units": "1.0u", "note": "Co-highest Week 13 total (51.5) in Mercedes-Benz Dome; DET -4.5."}, {"id": "ez_w13_c3", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "DAL_SEA", "matchup": "DAL @ SEA (Mon 8:15 PM ET • MNF)", "player": "Jaxon Smith-Njigba", "team": "SEA", "pos": "WR", "opp": "DAL", "liveOdds": 115, "bestBook": "DraftKings", "trueProb": 50.6, "ev": "+8.8% EV", "units": "1.0u", "note": "Sam Darnold confirmed starter in 51.5 MNF shootout; SEA -6.5."}, {"id": "ez_w13_c4", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "LAC_TB", "matchup": "LAC @ TB (Sun 1:00 PM ET)", "player": "Bucky Irving", "team": "TB", "pos": "RB", "opp": "LAC", "liveOdds": -110, "bestBook": "DraftKings", "trueProb": 55.4, "ev": "+6.8% EV", "units": "1.0u", "note": "Coming off 144 yds & 2 TDs on MNF; TB -6.5 home favorite."}, {"id": "ez_w13_c5", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "CIN_CLE", "matchup": "CIN @ CLE (Sun 1:00 PM ET)", "player": "Ja'Marr Chase", "team": "CIN", "pos": "WR", "opp": "CLE", "liveOdds": 105, "bestBook": "BetMGM", "trueProb": 51.9, "ev": "+7.4% EV", "units": "1.0u", "note": "CIN -8.5 road favorite with elite red-zone target funnel."}, {"id": "ez_w13_c6", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "SF_NYG", "matchup": "SF @ NYG (Sun 1:00 PM ET)", "player": "Christian McCaffrey", "team": "SF", "pos": "RB", "opp": "NYG", "liveOdds": -140, "bestBook": "DraftKings", "trueProb": 61.5, "ev": "+6.9% EV", "units": "1.0u", "note": "SF -5.5 favorite facing NYG bottom-8 red-zone run defense."}, {"id": "ez_w13_c7", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "GB_NO", "matchup": "GB @ NO (Sun 1:00 PM ET)", "player": "Josh Jacobs", "team": "GB", "pos": "RB", "opp": "NO", "liveOdds": 110, "bestBook": "Caesars", "trueProb": 49.8, "ev": "+6.4% EV", "units": "0.5u", "note": "GB -6.5 dome favorite with 26.5 implied team total vs NO."}, {"id": "ez_w13_c8", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "CAR_MIN", "matchup": "CAR @ MIN (Sun 4:25 PM ET)", "player": "Justin Jefferson", "team": "MIN", "pos": "WR", "opp": "CAR", "liveOdds": 115, "bestBook": "FanDuel", "trueProb": 49.4, "ev": "+6.2% EV", "units": "0.5u", "note": "Kirk Cousins + MIN (8-3) home dome spot vs CAR #32 RZ defense."}, {"id": "ez_w13_l1", "category": "LONGSHOT", "categoryBadge": "🚀 LONGSHOT SNIPER", "badgeStyle": "bg-cyan-500/20 text-cyan-300 border-cyan-400/50", "matchupKey": "JAX_CHI", "matchup": "JAX @ CHI (Sun 1:00 PM ET • 49.5)", "player": "Colston Loveland", "team": "CHI", "pos": "TE", "opp": "JAX", "liveOdds": 230, "bestBook": "FanDuel", "trueProb": 34.8, "ev": "+14.8% EV", "units": "0.5u", "note": "CHI (9-2) 49.5 total vs JAX bottom-6 TE red-zone coverage."}, {"id": "ez_w13_l2", "category": "LONGSHOT", "categoryBadge": "🚀 LONGSHOT SNIPER", "badgeStyle": "bg-cyan-500/20 text-cyan-300 border-cyan-400/50", "matchupKey": "WAS_TEN", "matchup": "WAS @ TEN (Sun 1:00 PM ET • 48.5)", "player": "Terry McLaurin", "team": "WAS", "pos": "WR", "opp": "TEN", "liveOdds": 185, "bestBook": "DraftKings", "trueProb": 39.2, "ev": "+11.7% EV", "units": "0.5u", "note": "WAS -5.5 road favorite in 48.5 total clash vs TEN secondary."}, {"id": "ez_w13_l3", "category": "LONGSHOT", "categoryBadge": "🚀 LONGSHOT SNIPER", "badgeStyle": "bg-cyan-500/20 text-cyan-300 border-cyan-400/50", "matchupKey": "HOU_PIT", "matchup": "HOU @ PIT (Sun 8:20 PM ET • SNF)", "player": "Tank Dell", "team": "HOU", "pos": "WR", "opp": "PIT", "liveOdds": 240, "bestBook": "BetMGM", "trueProb": 33.4, "ev": "+13.6% EV", "units": "0.5u", "note": "SNF slot mismatch against PIT Cover-3 outside corners."}, {"id": "ez_w13_l4", "category": "LONGSHOT", "categoryBadge": "🚀 LONGSHOT SNIPER", "badgeStyle": "bg-cyan-500/20 text-cyan-300 border-cyan-400/50", "matchupKey": "MIA_DEN", "matchup": "MIA @ DEN (Sun 4:05 PM ET)", "player": "Bo Nix", "team": "DEN", "pos": "QB", "opp": "MIA", "liveOdds": 265, "bestBook": "FanDuel", "trueProb": 31.2, "ev": "+13.9% EV", "units": "0.5u", "note": "DEN -15.5 home favorite; designed QB bootleg goal-line package."}, {"id": "ez_w13_l5", "category": "LONGSHOT", "categoryBadge": "🚀 LONGSHOT SNIPER", "badgeStyle": "bg-cyan-500/20 text-cyan-300 border-cyan-400/50", "matchupKey": "BUF_NE", "matchup": "BUF @ NE (Sun 4:25 PM ET)", "player": "Dalton Kincaid", "team": "BUF", "pos": "TE", "opp": "NE", "liveOdds": 225, "bestBook": "DraftKings", "trueProb": 34.6, "ev": "+12.5% EV", "units": "0.5u", "note": "BUF -10.5 favorite; NE plays heavy man leaving TE seam open."}, {"id": "ez_w13_l6", "category": "LONGSHOT", "categoryBadge": "🚀 LONGSHOT SNIPER", "badgeStyle": "bg-cyan-500/20 text-cyan-300 border-cyan-400/50", "matchupKey": "PHI_ARI", "matchup": "PHI @ ARI (Sun 4:05 PM ET)", "player": "DeVonta Smith", "team": "PHI", "pos": "WR", "opp": "ARI", "liveOdds": 215, "bestBook": "Caesars", "trueProb": 35.5, "ev": "+11.8% EV", "units": "0.5u", "note": "PHI -3.5 road favorite; Joe Milton III deep-shot upside in dome."}, {"id": "ez_w13_t1", "category": "TRAP_FADE", "categoryBadge": "🪤 FAMOUS JERSEY TRAP", "badgeStyle": "bg-rose-500/20 text-rose-300 border-rose-400/50", "matchupKey": "KC_LAR", "matchup": "KC @ LAR (Thu 8:15 PM ET • TNF)", "player": "Travis Kelce", "team": "KC", "pos": "TE", "opp": "LAR", "liveOdds": 125, "bestBook": "Consensus", "trueProb": 34.0, "ev": "-23.5% EV", "units": "0.0u (Fade)", "note": "Public TNF tax at +125 in 43.5 low-total game; LAR ranks top-5 vs TE TDs."}, {"id": "ez_w13_t2", "category": "TRAP_FADE", "categoryBadge": "🪤 FAMOUS JERSEY TRAP", "badgeStyle": "bg-rose-500/20 text-rose-300 border-rose-400/50", "matchupKey": "MIA_DEN", "matchup": "MIA @ DEN (Sun 4:05 PM ET)", "player": "De'Von Achane", "team": "MIA", "pos": "RB", "opp": "DEN", "liveOdds": 140, "bestBook": "Consensus", "trueProb": 31.5, "ev": "-24.4% EV", "units": "0.0u (Fade)", "note": "MIA is a +15.5 underdog with 10.5 implied team total at Mile High (36.5 O/U)."}];
+      const NFL_ENDZONE_SNIPER_POOL = [{"id": "ez_w13_c1", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "KC_LAR", "matchup": "KC @ LAR (Thu 8:15 PM ET • TNF)", "player": "Blake Corum", "team": "LAR", "pos": "RB", "opp": "KC", "liveOdds": 105, "bestBook": "FanDuel", "trueProb": 52.8, "ev": "+8.2% EV", "units": "1.0u", "note": "TNF lead back carrying 74% inside-the-10 rush share at SoFi Stadium."}, {"id": "ez_w13_c2", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "DET_ATL", "matchup": "DET @ ATL (Sun 1:00 PM ET • 51.5)", "player": "Jahmyr Gibbs", "team": "DET", "pos": "RB", "opp": "ATL", "liveOdds": -145, "bestBook": "FanDuel", "trueProb": 63.8, "ev": "+7.8% EV", "units": "1.0u", "note": "Co-highest Week 13 total (51.5) in Mercedes-Benz Dome; DET -4.5."}, {"id": "ez_w13_c3", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "DAL_SEA", "matchup": "DAL @ SEA (Mon 8:15 PM ET • MNF)", "player": "Jaxon Smith-Njigba", "team": "SEA", "pos": "WR", "opp": "DAL", "liveOdds": 115, "bestBook": "DraftKings", "trueProb": 50.6, "ev": "+8.8% EV", "units": "1.0u", "note": "Sam Darnold confirmed starter in 51.5 MNF shootout; SEA -6.5."}, {"id": "ez_w13_c4", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "LAC_TB", "matchup": "LAC @ TB (Sun 1:00 PM ET)", "player": "Bucky Irving", "team": "TB", "pos": "RB", "opp": "LAC", "liveOdds": -110, "bestBook": "DraftKings", "trueProb": 55.4, "ev": "+5.8% EV", "units": "1.0u", "note": "Coming off 144 yds & 2 TDs on MNF; TB -6.5 home favorite."}, {"id": "ez_w13_c5", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "CIN_CLE", "matchup": "CIN @ CLE (Sun 1:00 PM ET)", "player": "Ja'Marr Chase", "team": "CIN", "pos": "WR", "opp": "CLE", "liveOdds": 105, "bestBook": "BetMGM", "trueProb": 51.9, "ev": "+6.4% EV", "units": "1.0u", "note": "CIN -8.5 road favorite with elite red-zone target funnel."}, {"id": "ez_w13_c6", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "SF_NYG", "matchup": "SF @ NYG (Sun 1:00 PM ET)", "player": "Christian McCaffrey", "team": "SF", "pos": "RB", "opp": "NYG", "liveOdds": -140, "bestBook": "DraftKings", "trueProb": 61.5, "ev": "+5.4% EV", "units": "1.0u", "note": "SF -5.5 favorite facing NYG bottom-8 red-zone run defense."}, {"id": "ez_w13_c7", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "GB_NO", "matchup": "GB @ NO (Sun 1:00 PM ET)", "player": "Josh Jacobs", "team": "GB", "pos": "RB", "opp": "NO", "liveOdds": 110, "bestBook": "Caesars", "trueProb": 49.8, "ev": "+4.6% EV", "units": "0.5u", "note": "GB -6.5 dome favorite with 26.5 implied team total vs NO."}, {"id": "ez_w13_c8", "category": "CORE_VALUE", "categoryBadge": "💎 CORE +EV VALUE", "badgeStyle": "bg-emerald-500/20 text-emerald-300 border-emerald-400/50", "matchupKey": "CAR_MIN", "matchup": "CAR @ MIN (Sun 4:25 PM ET)", "player": "Justin Jefferson", "team": "MIN", "pos": "WR", "opp": "CAR", "liveOdds": 115, "bestBook": "FanDuel", "trueProb": 49.4, "ev": "+6.2% EV", "units": "0.5u", "note": "Kirk Cousins + MIN (8-3) home dome spot vs CAR #32 RZ defense."}, {"id": "ez_w13_l1", "category": "LONGSHOT", "categoryBadge": "🚀 LONGSHOT SNIPER", "badgeStyle": "bg-cyan-500/20 text-cyan-300 border-cyan-400/50", "matchupKey": "JAX_CHI", "matchup": "JAX @ CHI (Sun 1:00 PM ET • 49.5)", "player": "Colston Loveland", "team": "CHI", "pos": "TE", "opp": "JAX", "liveOdds": 230, "bestBook": "FanDuel", "trueProb": 34.8, "ev": "+14.8% EV", "units": "0.5u", "note": "CHI (9-2) 49.5 total vs JAX bottom-6 TE red-zone coverage."}, {"id": "ez_w13_l2", "category": "LONGSHOT", "categoryBadge": "🚀 LONGSHOT SNIPER", "badgeStyle": "bg-cyan-500/20 text-cyan-300 border-cyan-400/50", "matchupKey": "WAS_TEN", "matchup": "WAS @ TEN (Sun 1:00 PM ET • 48.5)", "player": "Terry McLaurin", "team": "WAS", "pos": "WR", "opp": "TEN", "liveOdds": 185, "bestBook": "DraftKings", "trueProb": 39.2, "ev": "+11.7% EV", "units": "0.5u", "note": "WAS -5.5 road favorite in 48.5 total clash vs TEN secondary."}, {"id": "ez_w13_l3", "category": "LONGSHOT", "categoryBadge": "🚀 LONGSHOT SNIPER", "badgeStyle": "bg-cyan-500/20 text-cyan-300 border-cyan-400/50", "matchupKey": "HOU_PIT", "matchup": "HOU @ PIT (Sun 8:20 PM ET • SNF)", "player": "Tank Dell", "team": "HOU", "pos": "WR", "opp": "PIT", "liveOdds": 240, "bestBook": "BetMGM", "trueProb": 33.4, "ev": "+13.6% EV", "units": "0.5u", "note": "SNF slot mismatch against PIT Cover-3 outside corners."}, {"id": "ez_w13_l4", "category": "LONGSHOT", "categoryBadge": "🚀 LONGSHOT SNIPER", "badgeStyle": "bg-cyan-500/20 text-cyan-300 border-cyan-400/50", "matchupKey": "MIA_DEN", "matchup": "MIA @ DEN (Sun 4:05 PM ET)", "player": "Bo Nix", "team": "DEN", "pos": "QB", "opp": "MIA", "liveOdds": 265, "bestBook": "FanDuel", "trueProb": 31.2, "ev": "+13.9% EV", "units": "0.5u", "note": "DEN -15.5 home favorite; designed QB bootleg goal-line package."}, {"id": "ez_w13_l5", "category": "LONGSHOT", "categoryBadge": "🚀 LONGSHOT SNIPER", "badgeStyle": "bg-cyan-500/20 text-cyan-300 border-cyan-400/50", "matchupKey": "BUF_NE", "matchup": "BUF @ NE (Sun 4:25 PM ET)", "player": "Dalton Kincaid", "team": "BUF", "pos": "TE", "opp": "NE", "liveOdds": 225, "bestBook": "DraftKings", "trueProb": 34.6, "ev": "+12.5% EV", "units": "0.5u", "note": "BUF -10.5 favorite; NE plays heavy man leaving TE seam open."}, {"id": "ez_w13_l6", "category": "LONGSHOT", "categoryBadge": "🚀 LONGSHOT SNIPER", "badgeStyle": "bg-cyan-500/20 text-cyan-300 border-cyan-400/50", "matchupKey": "PHI_ARI", "matchup": "PHI @ ARI (Sun 4:05 PM ET)", "player": "DeVonta Smith", "team": "PHI", "pos": "WR", "opp": "ARI", "liveOdds": 215, "bestBook": "Caesars", "trueProb": 35.5, "ev": "+11.8% EV", "units": "0.5u", "note": "PHI -3.5 road favorite; Joe Milton III deep-shot upside in dome."}, {"id": "ez_w13_t1", "category": "TRAP_FADE", "categoryBadge": "🪤 FAMOUS JERSEY TRAP", "badgeStyle": "bg-rose-500/20 text-rose-300 border-rose-400/50", "matchupKey": "KC_LAR", "matchup": "KC @ LAR (Thu 8:15 PM ET • TNF)", "player": "Travis Kelce", "team": "KC", "pos": "TE", "opp": "LAR", "liveOdds": 125, "bestBook": "Consensus", "trueProb": 34.0, "ev": "-23.5% EV", "units": "0.0u (Fade)", "note": "Public TNF tax at +125 in 43.5 low-total game; LAR ranks top-5 vs TE TDs."}, {"id": "ez_w13_t2", "category": "TRAP_FADE", "categoryBadge": "🪤 FAMOUS JERSEY TRAP", "badgeStyle": "bg-rose-500/20 text-rose-300 border-rose-400/50", "matchupKey": "MIA_DEN", "matchup": "MIA @ DEN (Sun 4:05 PM ET)", "player": "De'Von Achane", "team": "MIA", "pos": "RB", "opp": "DEN", "liveOdds": 140, "bestBook": "Consensus", "trueProb": 31.5, "ev": "-24.4% EV", "units": "0.0u (Fade)", "note": "MIA is a +15.5 underdog with 10.5 implied team total at Mile High (36.5 O/U)."}];
 
       state.nflAtdCategoryFilter = 'TOP_10';
       state.nflEndZoneBodyCollapsed = false;
@@ -20545,12 +20555,12 @@ updateBetSlipCartWidget();
       };
 
 
-      const NFL_TOP10_MOST_LIKELY_TD = [{"rank": 1, "player": "Jahmyr Gibbs", "team": "DET", "pos": "RB", "opp": "ATL", "matchup": "DET @ ATL (Sun 1:00 PM ET • 51.5)", "tdProb": 63.8, "odds": "-145", "book": "FanDuel", "ev": "+7.8% EV", "role": "Highest dome total (51.5) • 48% RZ touch share as -4.5 favorite", "unit": "1.0u"}, {"rank": 2, "player": "Christian McCaffrey", "team": "SF", "pos": "RB", "opp": "NYG", "matchup": "SF @ NYG (Sun 1:00 PM ET)", "tdProb": 61.5, "odds": "-140", "book": "DraftKings", "ev": "+6.9% EV", "role": "Workhorse goal-line + receiving RZ role vs NYG bottom-8 run D", "unit": "1.0u"}, {"rank": 3, "player": "Bijan Robinson", "team": "ATL", "pos": "RB", "opp": "DET", "matchup": "ATL vs DET (Sun 1:00 PM ET • 51.5)", "tdProb": 58.6, "odds": "-120", "book": "BetMGM", "ev": "+7.4% EV", "role": "51.5 dome shootout • dual-threat RZ focal point", "unit": "1.0u"}, {"rank": 4, "player": "Josh Allen", "team": "BUF", "pos": "QB", "opp": "NE", "matchup": "BUF @ NE (Sun 4:25 PM ET)", "tdProb": 56.2, "odds": "-115", "book": "FanDuel", "ev": "+6.5% EV", "role": "BUF -10.5 favorite • #1 NFL QB inside-the-5 rush share", "unit": "1.0u"}, {"rank": 5, "player": "Bucky Irving", "team": "TB", "pos": "RB", "opp": "LAC", "matchup": "TB vs LAC (Sun 1:00 PM ET)", "tdProb": 55.4, "odds": "-110", "book": "DraftKings", "ev": "+6.8% EV", "role": "5-game TD streak (144 yds, 2 TDs MNF) • TB -6.5 home favorite", "unit": "1.0u"}, {"rank": 6, "player": "Blake Corum", "team": "LAR", "pos": "RB", "opp": "KC", "matchup": "KC @ LAR (Thu 8:15 PM ET • TNF)", "tdProb": 52.8, "odds": "+105", "book": "FanDuel", "ev": "+8.2% EV", "role": "TNF lead back • 74% RZ carry share at SoFi Stadium", "unit": "1.0u"}, {"rank": 7, "player": "Ja'Marr Chase", "team": "CIN", "pos": "WR", "opp": "CLE", "matchup": "CIN @ CLE (Sun 1:00 PM ET)", "tdProb": 51.9, "odds": "+105", "book": "BetMGM", "ev": "+7.4% EV", "role": "CIN -8.5 road favorite • #1 AFC RZ target share", "unit": "1.0u"}, {"rank": 8, "player": "Jaxon Smith-Njigba", "team": "SEA", "pos": "WR", "opp": "DAL", "matchup": "DAL @ SEA (Mon 8:15 PM ET • 51.5)", "tdProb": 50.6, "odds": "+115", "book": "DraftKings", "ev": "+8.8% EV", "role": "MNF 51.5 co-highest total • SEA -6.5 WR1 slot mismatch", "unit": "1.0u"}, {"rank": 9, "player": "Josh Jacobs", "team": "GB", "pos": "RB", "opp": "NO", "matchup": "GB @ NO (Sun 1:00 PM ET)", "tdProb": 49.8, "odds": "+110", "book": "Caesars", "ev": "+6.4% EV", "role": "GB -6.5 dome favorite vs NO #23 scoring defense (25.1 PPG)", "unit": "0.5u"}, {"rank": 10, "player": "CeeDee Lamb", "team": "DAL", "pos": "WR", "opp": "SEA", "matchup": "DAL @ SEA (Mon 8:15 PM ET • 51.5)", "tdProb": 48.2, "odds": "+125", "book": "FanDuel", "ev": "+8.5% EV", "role": "Negative script pass volume in 51.5 MNF shootout", "unit": "0.5u"}];
+      const NFL_TOP10_MOST_LIKELY_TD = [{"rank": 1, "player": "Jahmyr Gibbs", "team": "DET", "pos": "RB", "opp": "ATL", "matchup": "DET @ ATL (Sun 1:00 PM ET • 51.5)", "tdProb": 63.8, "odds": "-145", "book": "FanDuel", "ev": "+7.8% EV", "role": "Highest dome total (51.5) • 48% RZ touch share as -4.5 favorite", "unit": "1.0u", "matchupKey": "DET_ATL"}, {"rank": 2, "player": "Christian McCaffrey", "team": "SF", "pos": "RB", "opp": "NYG", "matchup": "SF @ NYG (Sun 1:00 PM ET)", "tdProb": 61.5, "odds": "-140", "book": "DraftKings", "ev": "+5.4% EV", "role": "Workhorse goal-line + receiving RZ role vs NYG bottom-8 run D", "unit": "1.0u", "matchupKey": "SF_NYG"}, {"rank": 3, "player": "Bijan Robinson", "team": "ATL", "pos": "RB", "opp": "DET", "matchup": "ATL vs DET (Sun 1:00 PM ET • 51.5)", "tdProb": 58.6, "odds": "-120", "book": "BetMGM", "ev": "+7.4% EV", "role": "51.5 dome shootout • dual-threat RZ focal point", "unit": "1.0u", "matchupKey": "DET_ATL"}, {"rank": 4, "player": "Josh Allen", "team": "BUF", "pos": "QB", "opp": "NE", "matchup": "BUF @ NE (Sun 4:25 PM ET)", "tdProb": 56.2, "odds": "-115", "book": "FanDuel", "ev": "+5.1% EV", "role": "BUF -10.5 favorite • #1 NFL QB inside-the-5 rush share", "unit": "1.0u", "matchupKey": "BUF_NE"}, {"rank": 5, "player": "Bucky Irving", "team": "TB", "pos": "RB", "opp": "LAC", "matchup": "TB vs LAC (Sun 1:00 PM ET)", "tdProb": 55.4, "odds": "-110", "book": "DraftKings", "ev": "+5.8% EV", "role": "5-game TD streak (144 yds, 2 TDs MNF) • TB -6.5 home favorite", "unit": "1.0u", "matchupKey": "LAC_TB"}, {"rank": 6, "player": "Blake Corum", "team": "LAR", "pos": "RB", "opp": "KC", "matchup": "KC @ LAR (Thu 8:15 PM ET • TNF)", "tdProb": 52.8, "odds": "+105", "book": "FanDuel", "ev": "+8.2% EV", "role": "TNF lead back • 74% RZ carry share at SoFi Stadium", "unit": "1.0u", "matchupKey": "KC_LAR"}, {"rank": 7, "player": "Ja'Marr Chase", "team": "CIN", "pos": "WR", "opp": "CLE", "matchup": "CIN @ CLE (Sun 1:00 PM ET)", "tdProb": 51.9, "odds": "+105", "book": "BetMGM", "ev": "+6.4% EV", "role": "CIN -8.5 road favorite • #1 AFC RZ target share", "unit": "1.0u", "matchupKey": "CIN_CLE"}, {"rank": 8, "player": "Jaxon Smith-Njigba", "team": "SEA", "pos": "WR", "opp": "DAL", "matchup": "DAL @ SEA (Mon 8:15 PM ET • 51.5)", "tdProb": 50.6, "odds": "+115", "book": "DraftKings", "ev": "+8.8% EV", "role": "MNF 51.5 co-highest total • SEA -6.5 WR1 slot mismatch", "unit": "1.0u", "matchupKey": "DAL_SEA"}, {"rank": 9, "player": "Josh Jacobs", "team": "GB", "pos": "RB", "opp": "NO", "matchup": "GB @ NO (Sun 1:00 PM ET)", "tdProb": 49.8, "odds": "+110", "book": "Caesars", "ev": "+4.6% EV", "role": "GB -6.5 dome favorite vs NO #23 scoring defense (25.1 PPG)", "unit": "0.5u", "matchupKey": "GB_NO"}, {"rank": 10, "player": "CeeDee Lamb", "team": "DAL", "pos": "WR", "opp": "SEA", "matchup": "DAL @ SEA (Mon 8:15 PM ET • 51.5)", "tdProb": 48.2, "odds": "+125", "book": "FanDuel", "ev": "+8.5% EV", "role": "Negative script pass volume in 51.5 MNF shootout", "unit": "0.5u", "matchupKey": "DAL_SEA"}];
       window.NFL_ENDZONE_SNIPER_POOL = NFL_ENDZONE_SNIPER_POOL;
       window.NFL_TOP10_MOST_LIKELY_TD = NFL_TOP10_MOST_LIKELY_TD;
       (function syncNavEndzoneCount() {
         const el = document.getElementById('navCountEndzone');
-        if (el) el.textContent = String(NFL_TOP10_MOST_LIKELY_TD.length + NFL_ENDZONE_SNIPER_POOL.length);
+        if (el) el.textContent = String(NFL_TOP10_MOST_LIKELY_TD.length + NFL_ENDZONE_SNIPER_POOL.length + (Array.isArray(window.NFL_FIRST_TD_POOL) ? window.NFL_FIRST_TD_POOL.length : 6) + (Array.isArray(window.NFL_MULTI_TD_POOL) ? window.NFL_MULTI_TD_POOL.length : 6));
       })();
 
 
@@ -20607,32 +20617,63 @@ updateBetSlipCartWidget();
         const box = document.getElementById('nflAtdWeeklyLedgerStats');
         if (!box) return;
         const sel = document.getElementById('nflAtdWeekLedgerSelect');
-        const wk = sel ? sel.value : 'WEEK_13';
+        const wk = (sel && sel.value) ? sel.value : 'WEEK_13';
         const resMap = getSavedTdResults();
 
-        // Compute live graded counts from saved card results if user graded any cards
-        let t10W = 0, t10L = 0, cW = 0, cL = 0, lW = 0, lL = 0;
+        function calcGradedUnit(oddsVal, stakeStr, status) {
+          if (status !== 'SCORED' && status !== 'NO_TD') return 0;
+          const stake = parseFloat(String(stakeStr || '0.5').replace(/[^0-9.]/g, '')) || 0.5;
+          if (status === 'NO_TD') return -stake;
+          const o = Number(String(oddsVal).replace('+', '')) || -110;
+          const profit = o > 0 ? stake * (o / 100) : stake * (100 / (-o));
+          return +profit.toFixed(2);
+        }
+
+        let t10W = 0, t10L = 0, cW = 0, cL = 0, lW = 0, lL = 0, liveUnits = 0, totalGraded = 0;
         NFL_TOP10_MOST_LIKELY_TD.forEach(x => {
           const st = resMap['top10_' + x.rank];
-          if (st === 'SCORED') t10W++;
-          else if (st === 'NO_TD') t10L++;
+          if (st === 'SCORED' || st === 'NO_TD') {
+            if (st === 'SCORED') t10W++; else t10L++;
+            liveUnits += calcGradedUnit(x.odds, x.unit, st);
+            totalGraded++;
+          }
         });
         NFL_ENDZONE_SNIPER_POOL.forEach(x => {
           const st = resMap[x.id];
-          if (x.category === 'CORE_VALUE') { if (st === 'SCORED') cW++; else if (st === 'NO_TD') cL++; }
-          if (x.category === 'LONGSHOT') { if (st === 'SCORED') lW++; else if (st === 'NO_TD') lL++; }
+          if (st === 'SCORED' || st === 'NO_TD') {
+            if (x.category === 'CORE_VALUE') { if (st === 'SCORED') cW++; else cL++; }
+            if (x.category === 'LONGSHOT') { if (st === 'SCORED') lW++; else lL++; }
+            if (x.category !== 'TRAP_FADE') {
+              liveUnits += calcGradedUnit(x.liveOdds, x.units, st);
+              totalGraded++;
+            }
+          }
         });
+        if (typeof NFL_FIRST_TD_POOL !== 'undefined') {
+          NFL_FIRST_TD_POOL.forEach(x => {
+            const st = resMap[x.id];
+            if (st === 'SCORED' || st === 'NO_TD') { liveUnits += calcGradedUnit(x.odds, x.units, st); totalGraded++; }
+          });
+        }
+        if (typeof NFL_MULTI_TD_POOL !== 'undefined') {
+          NFL_MULTI_TD_POOL.forEach(x => {
+            const st = resMap[x.id];
+            if (st === 'SCORED' || st === 'NO_TD') { liveUnits += calcGradedUnit(x.odds, x.units, st); totalGraded++; }
+          });
+        }
 
-        const base = NFL_TD_WEEKLY_ARCHIVE[wk] || NFL_TD_WEEKLY_ARCHIVE.WEEK_11;
+        const base = NFL_TD_WEEKLY_ARCHIVE[wk] || NFL_TD_WEEKLY_ARCHIVE.WEEK_13;
         const top10Txt = (wk === 'WEEK_13' && (t10W + t10L) > 0) ? (t10W + '-' + t10L + ' (' + Math.round((t10W / (t10W + t10L)) * 100) + '%)') : base.top10Record;
         const coreTxt = (wk === 'WEEK_13' && (cW + cL) > 0) ? (cW + '-' + cL + ' Graded') : base.coreRecord;
         const longTxt = (wk === 'WEEK_13' && (lW + lL) > 0) ? (lW + '-' + lL + ' Graded') : base.longshotRecord;
+        const netTxt = (wk === 'WEEK_13' && totalGraded > 0) ? ((liveUnits >= 0 ? '+' : '') + liveUnits.toFixed(2) + 'u (' + totalGraded + ' graded)') : base.netUnits;
+        const netCls = (wk === 'WEEK_13' && totalGraded > 0 && liveUnits < 0) ? 'text-rose-300' : 'text-emerald-300';
 
         box.innerHTML =
           '<div class="rounded-xl bg-amber-950/35 border border-amber-400/35 p-2.5"><div class="text-[10px] text-amber-300 uppercase font-bold">🏆 Top-10 Most Likely</div><div class="text-white font-black text-sm mt-0.5">' + top10Txt + '</div></div>' +
           '<div class="rounded-xl bg-emerald-950/35 border border-emerald-500/35 p-2.5"><div class="text-[10px] text-emerald-300 uppercase font-bold">💎 Core +EV Value</div><div class="text-white font-black text-sm mt-0.5">' + coreTxt + '</div></div>' +
           '<div class="rounded-xl bg-cyan-950/35 border border-cyan-500/35 p-2.5"><div class="text-[10px] text-cyan-300 uppercase font-bold">🚀 Longshot Snipers</div><div class="text-white font-black text-sm mt-0.5">' + longTxt + '</div></div>' +
-          '<div class="rounded-xl bg-slate-900 border border-white/15 p-2.5"><div class="text-[10px] text-slate-300 uppercase font-bold">📈 Net TD Profit (' + base.label + ')</div><div class="text-emerald-300 font-black text-sm mt-0.5">' + base.netUnits + '</div></div>';
+          '<div class="rounded-xl bg-slate-900 border border-white/15 p-2.5"><div class="text-[10px] text-slate-300 uppercase font-bold">📈 Net TD Profit (' + base.label + ')</div><div class="' + netCls + ' font-black text-sm mt-0.5">' + netTxt + '</div></div>';
       };
 
       function buildTdResultBar(itemId, defaultStatus) {
@@ -20651,10 +20692,324 @@ updateBetSlipCartWidget();
         '</div>';
       }
 
-      function renderTop10MostLikelyCards(container) {
+      
+      // =====================================================================
+      // GRIDIRON EDGE+ v4.7 TOUCHDOWN ALPHA ENGINE (5 STRUCTURAL UPGRADES)
+      // =====================================================================
+      const GRIDIRON_V47_ENGINE = {
+        version: 'v4.8',
+        computeExactEv(probPct, odds) {
+          const p = Math.max(0, Math.min(1, Number(probPct || 0) / 100));
+          const o = Number(String(odds).replace('+', ''));
+          if (!o || Number.isNaN(o)) return 0;
+          const dec = o > 0 ? (1 + o / 100) : (1 + 100 / (-o));
+          return +((p * dec - 1) * 100).toFixed(1);
+        },
+        americanToProb(odds) {
+          const o = Number(odds);
+          if (!o || Number.isNaN(o)) return 0.5;
+          return o < 0 ? (-o) / (-o + 100) : 100 / (o + 100);
+        },
+        _logit(p) {
+          const pc = Math.max(1e-6, Math.min(1 - 1e-6, p));
+          return Math.log(pc / (1 - pc));
+        },
+        _invLogit(x) {
+          return 1 / (1 + Math.exp(-x));
+        },
+        // Upgrade 5: Exact 2-Way Shin (1991/1993) + Power Method Devig Solvers (50/50 Blend)
+        shinDevigTwoWay(yesOdds, noOdds) {
+          const q1 = this.americanToProb(yesOdds);
+          const q2 = this.americanToProb(noOdds);
+          const s = q1 + q2;
+          const hold = Math.max(0, s - 1);
+          if (s <= 1.000001) {
+            const p1 = q1 / s;
+            return { pFairYes: +p1.toFixed(6), pFairNo: +(1 - p1).toFixed(6), shinZ: 0, holdPct: 0 };
+          }
+          const shinSum = (z) => {
+            const pi = (q) => {
+              const disc = Math.max(0, z * z + 4 * (1 - z) * (q * q) / s);
+              return (Math.sqrt(disc) - z) / (2 * (1 - z));
+            };
+            return pi(q1) + pi(q2);
+          };
+          let lo = 0.0, hi = 0.45;
+          for (let i = 0; i < 60; i++) {
+            const mid = 0.5 * (lo + hi);
+            if (shinSum(mid) > 1.0) lo = mid; else hi = mid;
+          }
+          const zStar = 0.5 * (lo + hi);
+          const pShin = (q) => {
+            const disc = Math.max(0, zStar * zStar + 4 * (1 - zStar) * (q * q) / s);
+            return (Math.sqrt(disc) - zStar) / (2 * (1 - zStar));
+          };
+          const p1 = pShin(q1), p2 = pShin(q2), norm = p1 + p2;
+          return {
+            pFairYes: +(p1 / norm).toFixed(6),
+            pFairNo: +(p2 / norm).toFixed(6),
+            shinZ: +zStar.toFixed(6),
+            holdPct: +(hold * 100).toFixed(3)
+          };
+        },
+        powerDevigTwoWay(yesOdds, noOdds) {
+          const q1 = this.americanToProb(yesOdds);
+          const q2 = this.americanToProb(noOdds);
+          const s = q1 + q2;
+          if (s <= 1.000001) {
+            const p1 = q1 / s;
+            return { pFairYes: +p1.toFixed(6), pFairNo: +(1 - p1).toFixed(6), powerK: 1.0 };
+          }
+          let lo = 1.0, hi = 5.0;
+          for (let i = 0; i < 60; i++) {
+            const mid = 0.5 * (lo + hi);
+            if (Math.pow(q1, mid) + Math.pow(q2, mid) > 1.0) lo = mid; else hi = mid;
+          }
+          const kStar = 0.5 * (lo + hi);
+          const p1 = Math.pow(q1, kStar), p2 = Math.pow(q2, kStar), norm = p1 + p2;
+          return {
+            pFairYes: +(p1 / norm).toFixed(6),
+            pFairNo: +(p2 / norm).toFixed(6),
+            powerK: +kStar.toFixed(6)
+          };
+        },
+        computeTwoWayFairProb(yesOdds, noOdds, oneWayRetailOdds) {
+          const pYes = this.americanToProb(yesOdds);
+          const pNo = this.americanToProb(noOdds);
+          const twoWayOverround = (pYes + pNo - 1) * 100;
+          const shin = this.shinDevigTwoWay(yesOdds, noOdds);
+          const power = this.powerDevigTwoWay(yesOdds, noOdds);
+          const fairTwoWay = 0.5 * shin.pFairYes + 0.5 * power.pFairYes;
+          const propFair = pYes / (pYes + pNo);
+          const oneWayImplied = this.americanToProb(oneWayRetailOdds || yesOdds);
+          const hiddenHoldAvoided = Math.max(0, (oneWayImplied - fairTwoWay) * 100);
+          return {
+            fairProb: +fairTwoWay.toFixed(4),
+            fairPct: +(fairTwoWay * 100).toFixed(1),
+            shinFairPct: +(shin.pFairYes * 100).toFixed(1),
+            powerFairPct: +(power.pFairYes * 100).toFixed(1),
+            propFairPct: +(propFair * 100).toFixed(1),
+            shinZ: shin.shinZ,
+            powerK: power.powerK,
+            twoWayHoldPct: +twoWayOverround.toFixed(1),
+            hiddenHoldAvoidedPct: +hiddenHoldAvoided.toFixed(1),
+            wMarket: 0.55,
+            devigMethod: 'POWER_SHIN_50_50'
+          };
+        },
+        // Upgrade 1: Continuous, Non-Double-Counted Inside-5 Rush & Inside-10 EZ Target Model
+        computeGoalLineScore(pos, inside5RushShare, inside10EzTargetShare, qbInside5RushShare, genericRzShare = 0.45, shareIsRbConditional = false) {
+          const isRb = pos === 'RB';
+          const isQb = pos === 'QB';
+          const v = Math.max(0, Math.min(0.85, Number(qbInside5RushShare || 0)));
+          const rbPool = Math.max(0.15, 1 - v);
+          const excessQb = Math.max(0, v - 0.04);
+          let effectiveI5 = 0, rbCondI5 = 0, vultureDisp = 0, netGoalLineIndex = 0;
+
+          if (isRb) {
+            if (shareIsRbConditional) {
+              rbCondI5 = Math.max(0, Math.min(1, inside5RushShare));
+              effectiveI5 = rbCondI5 * (1 - v);
+            } else {
+              effectiveI5 = Math.max(0, Math.min(inside5RushShare, 1 - v));
+              rbCondI5 = Math.min(1, effectiveI5 / rbPool);
+            }
+            vultureDisp = +(rbCondI5 * excessQb).toFixed(4);
+            const effGenericRz = genericRzShare * (1 - 0.35 * excessQb);
+            netGoalLineIndex = 0.62 * effectiveI5 + 0.20 * inside10EzTargetShare + 0.18 * effGenericRz;
+          } else if (isQb) {
+            effectiveI5 = Math.max(0, Math.min(1, inside5RushShare));
+            netGoalLineIndex = 0.70 * effectiveI5 + 0.30 * genericRzShare;
+          } else {
+            netGoalLineIndex = 0.68 * inside10EzTargetShare + 0.32 * genericRzShare;
+          }
+
+          const vultureDispPct = +(vultureDisp * 100).toFixed(1);
+          const label = isRb
+            ? (vultureDispPct >= 1.5
+                ? `🎯 Inside-5: ${Math.round(effectiveI5 * 100)}% • QB Pool -${vultureDispPct}%`
+                : `🎯 Inside-5: ${Math.round(effectiveI5 * 100)}% • Clear Goal Line`)
+            : (isQb
+                ? `🎯 Inside-5 QB Keepers: ${Math.round(effectiveI5 * 100)}%`
+                : `🎯 Inside-10 EZ Share: ${Math.round(inside10EzTargetShare * 100)}%`);
+
+          return {
+            rawShare: isRb || isQb ? effectiveI5 : inside10EzTargetShare,
+            effectiveInside5Share: +effectiveI5.toFixed(4),
+            rbConditionalInside5Share: +rbCondI5.toFixed(4),
+            vultureDisplacement: vultureDisp,
+            vultureTaxPct: vultureDispPct,
+            netGoalLineIndex: +Math.max(0, netGoalLineIndex).toFixed(4),
+            label
+          };
+        },
+        // Upgrade 2: Opposing Red-Zone Coverage Shell in Log-Odds Space
+        computeRzShellSignal(pos, archetype, oppRzManRate, baseProb = 0.50) {
+          const isManHeavy = oppRzManRate >= 0.42;
+          const isZoneHeavy = oppRzManRate <= 0.36;
+          let deltaLogit = 0;
+          if (isManHeavy && archetype === 'ISO_WR') deltaLogit = 0.17;
+          else if (isManHeavy && archetype === 'MOBILE_QB') deltaLogit = 0.145;
+          else if (isZoneHeavy && archetype === 'TE_SEAM') deltaLogit = 0.18;
+          else if (isZoneHeavy && archetype === 'SLOT_WR') deltaLogit = 0.15;
+
+          const pBase = Math.max(0.01, Math.min(0.99, Number(baseProb || 0.50)));
+          const pAdj = this._invLogit(this._logit(pBase) + deltaLogit);
+          const effectiveDeltaProb = +(pAdj - pBase).toFixed(4);
+          const boostPct = +(effectiveDeltaProb * 100).toFixed(1);
+
+          let label = `🛡️ Balanced RZ Shell (${Math.round(oppRzManRate * 100)}% Man)`;
+          if (deltaLogit > 0 && isManHeavy) {
+            label = `🛡️ Heavy Man RZ (${Math.round(oppRzManRate * 100)}%) → +${boostPct}% ${archetype === 'ISO_WR' ? 'Iso WR' : 'QB'} Boost`;
+          } else if (deltaLogit > 0 && isZoneHeavy) {
+            label = `🛡️ Heavy Zone RZ (${Math.round((1 - oppRzManRate) * 100)}%) → +${boostPct}% ${archetype === 'TE_SEAM' ? 'TE Seam' : 'Slot'} Boost`;
+          } else if (pos === 'RB') {
+            label = isManHeavy
+              ? `🛡️ Man RZ (${Math.round(oppRzManRate * 100)}%) → Box Light / Backside Gap`
+              : `🛡️ Zone RZ (${Math.round((1 - oppRzManRate) * 100)}%) → Checkdown & Dive Lane`;
+          }
+          return { deltaLogit, baseProb: +pBase.toFixed(4), adjustedProb: +pAdj.toFixed(4), effectiveDeltaProb, boostPct, label };
+        },
+        // Upgrade 3: Clustered 2+ TD Overdispersed Negative-Binomial Tail (Synced to Python: k=2.20 / 4.20)
+        computeClustered2PlusTd(pAtdPct, teamImpliedTotal) {
+          const p1 = Math.min(0.85, Math.max(0.05, pAtdPct / 100));
+          const lam = -Math.log(1 - p1);
+          const poisson2Plus = 1 - Math.exp(-lam) * (1 + lam);
+          const k = teamImpliedTotal > 26.5 ? 2.20 : 4.20;
+          const p0 = 1 - p1;
+          const pExactly1 = p0 * k * (1 - Math.pow(p0, 1 / k));
+          const nb2Plus = Math.max(poisson2Plus, p1 - pExactly1);
+          return {
+            clusteredProb: +nb2Plus.toFixed(4),
+            naivePoissonProb: +poisson2Plus.toFixed(4),
+            clusteredPct: +(nb2Plus * 100).toFixed(1),
+            naivePoissonPct: +(poisson2Plus * 100).toFixed(1),
+            clusterEdgePct: +((nb2Plus - poisson2Plus) * 100).toFixed(1),
+            k,
+            highTotalTriggered: teamImpliedTotal > 26.5
+          };
+        },
+        // Upgrade 4: Two-Team Alternating Geometric Chain Drive-1 First TD (Normalized to 100%)
+        computeDrive1FirstTdProb(teamDrive1TdRate, oppDrive1TdRate, receiveFirstProb, playerPlays1To15Share, drive1ProeFit = 1.0) {
+          const pA = Math.max(0.02, Math.min(0.80, Number(teamDrive1TdRate)));
+          const pB = Math.max(0.02, Math.min(0.80, Number(oppDrive1TdRate)));
+          const rA = Math.max(0, Math.min(1, Number(receiveFirstProb)));
+          const denom = pA + pB - (pA * pB);
+          const teamFirstTd = (pA * (1 - (1 - rA) * pB)) / denom;
+          const oppFirstTd = (pB * (1 - rA * pA)) / denom;
+          const effShare = Math.max(0.01, Math.min(1.0, Number(playerPlays1To15Share) * Number(drive1ProeFit || 1.0)));
+          const playerFirstTd = teamFirstTd * effShare;
+          return {
+            teamFirstTdProb: +teamFirstTd.toFixed(6),
+            oppFirstTdProb: +oppFirstTd.toFixed(6),
+            totalGameFirstTdSum: +(teamFirstTd + oppFirstTd).toFixed(6),
+            playerFirstTdProb: +playerFirstTd.toFixed(4),
+            playerFirstTdPct: +(playerFirstTd * 100).toFixed(1),
+            teamFirstTdPct: +(teamFirstTd * 100).toFixed(1)
+          };
+        }
+      };
+      window.GRIDIRON_V47_ENGINE = GRIDIRON_V47_ENGINE;
+
+      // V4.7 Player-Level Enrichments (Inside-5, Inside-10 EZ, QB Vulture, RZ Shell, 2-Way Sharp Anchor)
+      const NFL_V47_PLAYER_META = {
+        "Jahmyr Gibbs":        { i5: 0.58, ez10: 0.14, vult: 0.04, arch: "RB_HAMMER",  oppMan: 0.34, impTot: 28.0, sharpYes: -138, sharpNo: 112 },
+        "Christian McCaffrey": { i5: 0.72, ez10: 0.18, vult: 0.05, arch: "RB_HAMMER",  oppMan: 0.44, impTot: 27.5, sharpYes: -134, sharpNo: 108 },
+        "Bijan Robinson":      { i5: 0.54, ez10: 0.16, vult: 0.06, arch: "RB_HAMMER",  oppMan: 0.43, impTot: 23.5, sharpYes: -116, sharpNo: -106 },
+        "Josh Allen":          { i5: 0.46, ez10: 0.00, vult: 0.00, arch: "MOBILE_QB",  oppMan: 0.46, impTot: 27.8, sharpYes: -112, sharpNo: -110 },
+        "Bucky Irving":        { i5: 0.64, ez10: 0.12, vult: 0.08, arch: "RB_HAMMER",  oppMan: 0.33, impTot: 27.0, sharpYes: -106, sharpNo: -116 },
+        "Blake Corum":         { i5: 0.74, ez10: 0.08, vult: 0.03, arch: "RB_HAMMER",  oppMan: 0.38, impTot: 27.2, sharpYes: 104,  sharpNo: -128 },
+        "Ja'Marr Chase":       { i5: 0.00, ez10: 0.38, vult: 0.00, arch: "ISO_WR",     oppMan: 0.49, impTot: 27.5, sharpYes: 106,  sharpNo: -130 },
+        "Jaxon Smith-Njigba":  { i5: 0.00, ez10: 0.34, vult: 0.00, arch: "SLOT_WR",    oppMan: 0.31, impTot: 29.0, sharpYes: 114,  sharpNo: -138 },
+        "Josh Jacobs":         { i5: 0.69, ez10: 0.07, vult: 0.06, arch: "RB_HAMMER",  oppMan: 0.35, impTot: 26.8, sharpYes: 108,  sharpNo: -132 },
+        "CeeDee Lamb":         { i5: 0.00, ez10: 0.35, vult: 0.00, arch: "ISO_WR",     oppMan: 0.45, impTot: 22.5, sharpYes: 122,  sharpNo: -148 },
+        "Justin Jefferson":    { i5: 0.00, ez10: 0.36, vult: 0.00, arch: "ISO_WR",     oppMan: 0.47, impTot: 26.2, sharpYes: 116,  sharpNo: -140 },
+        "Colston Loveland":    { i5: 0.00, ez10: 0.27, vult: 0.00, arch: "TE_SEAM",    oppMan: 0.29, impTot: 25.5, sharpYes: 215,  sharpNo: -275 },
+        "Terry McLaurin":      { i5: 0.00, ez10: 0.33, vult: 0.00, arch: "ISO_WR",     oppMan: 0.48, impTot: 24.5, sharpYes: 180,  sharpNo: -225 },
+        "Tank Dell":           { i5: 0.00, ez10: 0.26, vult: 0.00, arch: "SLOT_WR",    oppMan: 0.30, impTot: 22.8, sharpYes: 230,  sharpNo: -295 },
+        "Bo Nix":              { i5: 0.39, ez10: 0.00, vult: 0.00, arch: "MOBILE_QB",  oppMan: 0.46, impTot: 23.5, sharpYes: 250,  sharpNo: -325 },
+        "Dalton Kincaid":      { i5: 0.00, ez10: 0.28, vult: 0.00, arch: "TE_SEAM",    oppMan: 0.31, impTot: 27.8, sharpYes: 215,  sharpNo: -275 },
+        "DeVonta Smith":       { i5: 0.00, ez10: 0.29, vult: 0.00, arch: "SLOT_WR",    oppMan: 0.32, impTot: 26.5, sharpYes: 205,  sharpNo: -260 },
+        "Travis Kelce":        { i5: 0.00, ez10: 0.16, vult: 0.00, arch: "TE_SEAM",    oppMan: 0.46, impTot: 23.5, sharpYes: 155,  sharpNo: -195 },
+        "De'Von Achane":       { i5: 0.24, ez10: 0.11, vult: 0.28, arch: "RB_SPEED",   oppMan: 0.47, impTot: 19.5, sharpYes: 175,  sharpNo: -220 }
+      };
+
+      // Upgrade 4: Scripted Drive 1 First TD Scorer Pool (Opening 15 Plays PROE + Coin-Toss Receive/Defer)
+      const NFL_FIRST_TD_POOL = [
+        { id: "ftd_w13_1", matchupKey: "DET_ATL", matchup: "DET @ ATL (Sun 1:00 PM ET • 51.5)", player: "Jahmyr Gibbs", team: "DET", pos: "RB", opp: "ATL", odds: "+475", book: "FanDuel", teamDrive1Td: 0.44, oppDrive1Td: 0.30, recvFirst: 0.58, pShare: 0.34, proeFit: 1.04, units: "0.5u", drive1Proe: "+2.4% Balanced", coinTossNote: "DET receives 58% • 2-Team Geo Chain (100% Norm)", scriptedShare: "34% Plays 1–15 TD Share • Clear Goal Line" },
+        { id: "ftd_w13_2", matchupKey: "KC_LAR", matchup: "KC @ LAR (Thu 8:15 PM ET • TNF)", player: "Blake Corum", team: "LAR", pos: "RB", opp: "KC", odds: "+550", book: "DraftKings", teamDrive1Td: 0.38, oppDrive1Td: 0.31, recvFirst: 0.67, pShare: 0.31, proeFit: 1.03, units: "0.5u", drive1Proe: "-3.1% Run-Heavy Open", coinTossNote: "KC defers 84% → LAR 67% Drive-1 Possession", scriptedShare: "74% Inside-5 Rush Share on McVay scripted opener" },
+        { id: "ftd_w13_3", matchupKey: "CIN_CLE", matchup: "CIN @ CLE (Sun 1:00 PM ET)", player: "Ja'Marr Chase", team: "CIN", pos: "WR", opp: "CLE", odds: "+700", book: "BetMGM", teamDrive1Td: 0.39, oppDrive1Td: 0.24, recvFirst: 0.64, pShare: 0.23, proeFit: 1.05, units: "0.5u", drive1Proe: "+8.9% Pass-First Open", coinTossNote: "CLE defers 79% → CIN 64% Drive-1 Possession", scriptedShare: "38% Drive-1 Target Share vs CLE 49% Man RZ Shell" },
+        { id: "ftd_w13_4", matchupKey: "DAL_SEA", matchup: "DAL @ SEA (Mon 8:15 PM ET • 51.5)", player: "Jaxon Smith-Njigba", team: "SEA", pos: "WR", opp: "DAL", odds: "+750", book: "DraftKings", teamDrive1Td: 0.41, oppDrive1Td: 0.30, recvFirst: 0.55, pShare: 0.23, proeFit: 1.04, units: "0.5u", drive1Proe: "+7.6% Scripted Slot", coinTossNote: "SEA #2 NFL Opening-Drive TD Rate (41%)", scriptedShare: "36% Plays 1–15 Target Leader vs DAL 69% Zone RZ" },
+        { id: "ftd_w13_5", matchupKey: "LAC_TB", matchup: "LAC @ TB (Sun 1:00 PM ET)", player: "Bucky Irving", team: "TB", pos: "RB", opp: "LAC", odds: "+550", book: "FanDuel", teamDrive1Td: 0.37, oppDrive1Td: 0.28, recvFirst: 0.66, pShare: 0.29, proeFit: 1.02, units: "0.5u", drive1Proe: "-1.8% Goal-Line Heavy", coinTossNote: "LAC defers 82% → TB 66% Drive-1 Possession", scriptedShare: "64% Inside-5 Share • 5-game TD streak" },
+        { id: "ftd_w13_6", matchupKey: "JAX_CHI", matchup: "JAX @ CHI (Sun 1:00 PM ET • 49.5)", player: "Colston Loveland", team: "CHI", pos: "TE", opp: "JAX", odds: "+1100", book: "FanDuel", teamDrive1Td: 0.36, oppDrive1Td: 0.29, recvFirst: 0.56, pShare: 0.17, proeFit: 1.05, units: "0.5u", drive1Proe: "+6.2% TE Seam Script", coinTossNote: "JAX allows #31 Opening-Drive TD Rate", scriptedShare: "29% Scripted Drive-1 Targets vs JAX 71% Zone RZ" }
+      ];
+      window.NFL_FIRST_TD_POOL = NFL_FIRST_TD_POOL;
+
+      // Upgrade 3: Clustered 2+ TD Ceilings Pool (Team Implied Total > 26.5)
+      const NFL_MULTI_TD_POOL = [
+        { id: "mtd_w13_1", matchupKey: "DET_ATL", matchup: "DET @ ATL (Sun 1:00 PM ET • 51.5)", player: "Jahmyr Gibbs", team: "DET", pos: "RB", opp: "ATL", teamImpliedTotal: 28.0, atdProb: 63.8, odds: "+320", book: "FanDuel", units: "0.5u", note: "DET 28.0 implied team total in dome • 58% Inside-5 rush share with 0% QB vulture tax." },
+        { id: "mtd_w13_2", matchupKey: "SF_NYG", matchup: "SF @ NYG (Sun 1:00 PM ET)", player: "Christian McCaffrey", team: "SF", pos: "RB", opp: "NYG", teamImpliedTotal: 27.5, atdProb: 61.5, odds: "+340", book: "DraftKings", units: "0.5u", note: "SF 27.5 implied total vs NYG bottom-8 run D • 72% Inside-5 + 18% EZ target double-dip." },
+        { id: "mtd_w13_3", matchupKey: "LAC_TB", matchup: "LAC @ TB (Sun 1:00 PM ET)", player: "Bucky Irving", team: "TB", pos: "RB", opp: "LAC", teamImpliedTotal: 27.0, atdProb: 55.4, odds: "+440", book: "DraftKings", units: "0.5u", note: "TB 27.0 implied total (-6.5 home fav) • Already posted 2 TDs on MNF; 64% Inside-5 share." },
+        { id: "mtd_w13_4", matchupKey: "KC_LAR", matchup: "KC @ LAR (Thu 8:15 PM ET • TNF)", player: "Blake Corum", team: "LAR", pos: "RB", opp: "KC", teamImpliedTotal: 27.2, atdProb: 52.8, odds: "+520", book: "FanDuel", units: "0.5u", note: "LAR 27.2 implied total at SoFi • 74% Inside-5 carry monopoly creates massive multi-TD clustering." },
+        { id: "mtd_w13_5", matchupKey: "GB_NO", matchup: "GB @ NO (Sun 1:00 PM ET)", player: "Josh Jacobs", team: "GB", pos: "RB", opp: "NO", teamImpliedTotal: 26.8, atdProb: 49.8, odds: "+550", book: "Caesars", units: "0.5u", note: "GB 26.8 implied total (-6.5 dome fav) vs NO #23 scoring D • 69% Inside-5 workhorse share." },
+        { id: "mtd_w13_6", matchupKey: "BUF_NE", matchup: "BUF @ NE (Sun 4:25 PM ET)", player: "Josh Allen", team: "BUF", pos: "QB", opp: "NE", teamImpliedTotal: 27.8, atdProb: 56.2, odds: "+480", book: "FanDuel", units: "0.5u", note: "BUF 27.8 implied total (-10.5 fav) • #1 NFL QB Inside-5 keeper share vs NE 46% Man RZ." }
+      ];
+      window.NFL_MULTI_TD_POOL = NFL_MULTI_TD_POOL;
+
+      function buildV47BadgesHtml(playerName, pos, liveOdds) {
+        const meta = NFL_V47_PLAYER_META[playerName];
+        if (!meta) return '';
+        const tw = GRIDIRON_V47_ENGINE.computeTwoWayFairProb(meta.sharpYes, meta.sharpNo, liveOdds);
+        const gl = GRIDIRON_V47_ENGINE.computeGoalLineScore(pos, meta.i5, meta.ez10, meta.vult);
+        const rz = GRIDIRON_V47_ENGINE.computeRzShellSignal(pos, meta.arch, meta.oppMan, tw.fairProb);
+        return (
+          '<div class="flex flex-wrap items-center gap-1 pt-1.5 border-t border-white/5 text-[9.5px] font-mono-code">' +
+            '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-bold">' + gl.label + '</span>' +
+            '<span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 font-bold">' + rz.label + '</span>' +
+            '<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-400/30 font-bold">⚖️ Power/Shin Fair: ' + tw.fairPct + '% (w=0.55)</span>' +
+          '</div>'
+        );
+      }
+
+      function buildTdProbMiniBar(truePct, oddsVal, isTrap) {
+        const impPct = +(GRIDIRON_V47_ENGINE.americanToProb(Number(String(oddsVal).replace('+', ''))) * 100).toFixed(1);
+        const evNum = GRIDIRON_V47_ENGINE.computeExactEv(truePct, oddsVal);
+        const evStr = (evNum >= 0 ? '+' : '') + evNum.toFixed(1) + '% EV';
+        const trueW = Math.min(100, Math.max(6, Number(truePct || 0))).toFixed(1);
+        const bookL = Math.min(97, Math.max(3, impPct)).toFixed(1);
+        return (
+          '<div class="rounded-xl bg-slate-900/90 border border-white/10 px-2.5 py-2 space-y-1">' +
+            '<div class="flex items-center justify-between gap-1 text-[10px] font-mono-code">' +
+              '<span class="' + (isTrap ? 'text-rose-300' : 'text-emerald-300') + ' font-extrabold">Model ' + Number(truePct).toFixed(1) + '%</span>' +
+              '<span class="text-slate-400">vs Book <strong class="text-slate-200">' + impPct.toFixed(1) + '%</strong></span>' +
+              '<span class="px-1.5 py-0.2 rounded font-extrabold ' + (evNum >= 0 ? 'bg-cyan-500/20 text-cyan-300' : 'bg-rose-500/20 text-rose-300') + '">' + evStr + '</span>' +
+            '</div>' +
+            '<div class="og-dual-bar-track">' +
+              '<div class="og-dual-bar-true" style="width:' + trueW + '%;' + (isTrap ? 'background:linear-gradient(90deg,#e11d48,#fb7185);box-shadow:none;' : '') + '"></div>' +
+              '<div class="og-dual-bar-book" style="left:' + bookL + '%;" title="Book Implied ' + impPct.toFixed(1) + '%"></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function buildTdBookLink(bookName) {
+        const key = String(bookName || 'fanduel').toLowerCase().replace(/\s+/g, '');
+        const href = (typeof getSportsbookDeepLink === 'function') ? getSportsbookDeepLink(key) : 'https://sportsbook.fanduel.com/';
+        return '<a href="' + href + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[10px] transition no-underline shrink-0">Bet ' + (bookName || 'Book') + ' ↗</a>';
+      }
+
+      function renderTop10MostLikelyCards(container, mKey) {
         if (!container) return;
-        container.innerHTML = NFL_TOP10_MOST_LIKELY_TD.map(item =>
-          '<div class="rounded-2xl border border-amber-400/45 bg-slate-950/90 p-3.5 flex flex-col justify-between gap-2.5 shadow-lg">' +
+        const activeKey = mKey || 'ALL';
+        const list = NFL_TOP10_MOST_LIKELY_TD.filter(item => activeKey === 'ALL' || item.matchupKey === activeKey);
+        if (!list.length) {
+          container.innerHTML = '<div class="col-span-full rounded-xl bg-slate-950/80 border border-white/10 p-4 text-xs text-slate-300">No Top-10 Most Likely TD scorers are in this specific matchup — switch to <strong>All Week 13 (14 Games)</strong> or check <strong>Core +EV / Longshots</strong>.</div>';
+          return;
+        }
+        container.innerHTML = list.map(item => {
+          const evNum = GRIDIRON_V47_ENGINE.computeExactEv(item.tdProb, item.odds);
+          const evStr = (evNum >= 0 ? '+' : '') + evNum.toFixed(1) + '% EV';
+          return '<div class="rounded-2xl border border-amber-400/45 bg-slate-950/90 p-3.5 flex flex-col justify-between gap-2.5 shadow-lg">' +
             '<div class="flex items-center justify-between gap-2">' +
               '<span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-mono-code font-black text-[11px]">#' + item.rank + ' MOST LIKELY</span>' +
               '<span class="text-[10px] font-mono-code text-slate-400 font-bold">' + item.matchup + '</span>' +
@@ -20666,17 +21021,19 @@ updateBetSlipCartWidget();
               '</div>' +
               '<div class="text-right shrink-0">' +
                 '<div class="text-lg font-black font-mono-code text-emerald-300 leading-none">' + item.tdProb.toFixed(1) + '%</div>' +
-                '<div class="text-[10px] font-mono-code text-slate-400 mt-0.5">Raw TD Prob</div>' +
+                '<div class="text-[10px] font-mono-code text-slate-400 mt-0.5">TD Prob</div>' +
               '</div>' +
             '</div>' +
-            '<div class="text-xs text-slate-300 leading-snug border-t border-white/10 pt-2">' + item.role + '</div>' +
-            '<div class="flex items-center justify-between text-[11px] font-mono-code pt-1">' +
-              '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold">' + item.ev + '</span>' +
-              '<span class="text-slate-300 font-bold">Suggested: ' + item.unit + '</span>' +
+            buildTdProbMiniBar(item.tdProb, item.odds, false) +
+            '<div class="text-xs text-slate-300 leading-snug">' + item.role + '</div>' +
+            buildV47BadgesHtml(item.player, item.pos, Number(String(item.odds).replace('+',''))) +
+            '<div class="flex items-center justify-between gap-2 text-[11px] font-mono-code pt-1">' +
+              '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold">' + evStr + ' • ' + item.unit + '</span>' +
+              buildTdBookLink(item.book) +
             '</div>' +
             buildTdResultBar('top10_' + item.rank, 'PENDING') +
-          '</div>'
-        ).join('');
+          '</div>';
+        }).join('');
       }
 
       window.toggleNflEndZoneSniperDrawer = function () {
@@ -20702,6 +21059,8 @@ updateBetSlipCartWidget();
         const btnMap = {
           TOP_10: 'atdTabBtnTop10',
           CORE_VALUE: 'atdTabBtnCore',
+          FIRST_TD: 'atdTabBtnFirstTd',
+          MULTI_TD: 'atdTabBtnMultiTd',
           LONGSHOT: 'atdTabBtnLongshot',
           TRAP_FADE: 'atdTabBtnTrap',
           ALL: 'atdTabBtnAll'
@@ -20716,20 +21075,103 @@ updateBetSlipCartWidget();
           }
         });
 
+        const mSelPre = document.getElementById('nflAtdTabMatchupFilter');
+        const mKeyPre = (mSelPre && mSelPre.value) ? mSelPre.value : 'ALL';
+
         if (cat === 'TOP_10') {
-          renderTop10MostLikelyCards(grid);
+          renderTop10MostLikelyCards(grid, mKeyPre);
           return;
         }
 
-        const mSel = document.getElementById('nflAtdTabMatchupFilter');
-        const mKey = mSel ? mSel.value : 'ALL';
+        if (cat === 'FIRST_TD') {
+          const ftdList = NFL_FIRST_TD_POOL.filter(x => mKeyPre === 'ALL' || x.matchupKey === mKeyPre);
+          if (!ftdList.length) {
+            grid.innerHTML = '<div class="col-span-full rounded-xl bg-slate-950/80 border border-white/10 p-4 text-xs text-slate-300">No Scripted Drive 1 First TD picks match this game filter — reset to <strong>All Week 13 (14 Games)</strong>.</div>';
+            return;
+          }
+          grid.innerHTML = ftdList.map(item => {
+            const g1 = GRIDIRON_V47_ENGINE.computeDrive1FirstTdProb(item.teamDrive1Td, item.oppDrive1Td, item.recvFirst, item.pShare, item.proeFit);
+            const evPct = GRIDIRON_V47_ENGINE.computeExactEv(g1.playerFirstTdPct, item.odds);
+            const evStr = (evPct >= 0 ? '+' : '') + evPct.toFixed(1) + '% EV';
+            return '<div class="rounded-2xl border border-purple-400/50 bg-slate-950/90 p-3.5 flex flex-col justify-between gap-2.5 shadow-lg">' +
+              '<div class="flex items-center justify-between gap-1.5 flex-wrap">' +
+                '<span class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-200 border border-purple-400/45 font-mono-code font-extrabold text-[10px]">⚡ OPENING DRIVE • FIRST TD</span>' +
+                '<span class="text-[10px] font-mono-code text-slate-400 font-bold">' + item.matchup + '</span>' +
+              '</div>' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div>' +
+                  '<div class="text-sm font-black text-white">' + item.player + ' <span class="text-xs text-slate-400 font-bold">(' + item.team + ' ' + item.pos + ' vs ' + item.opp + ')</span></div>' +
+                  '<div class="text-xs font-extrabold text-purple-300 mt-0.5">First TD Scorer (' + item.odds + ' • ' + item.book + ')</div>' +
+                '</div>' +
+                '<div class="text-right shrink-0">' +
+                  '<div class="text-lg font-black font-mono-code text-emerald-300 leading-none">' + g1.playerFirstTdPct.toFixed(1) + '%</div>' +
+                  '<div class="text-[10px] font-mono-code text-slate-400 mt-0.5">1st TD Prob</div>' +
+                '</div>' +
+              '</div>' +
+              buildTdProbMiniBar(g1.playerFirstTdPct, item.odds, false) +
+              '<div class="flex flex-wrap gap-1 text-[9.5px] font-mono-code">' +
+                '<span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 font-bold">📈 Team 1st TD: ' + g1.teamFirstTdPct.toFixed(1) + '%</span>' +
+                '<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-400/30 font-bold">🪙 ' + item.coinTossNote.replace(' • 2-Team Geo Chain (100% Norm)', '') + '</span>' +
+              '</div>' +
+              '<div class="text-xs text-slate-300 leading-snug">' + item.scriptedShare + '</div>' +
+              '<div class="flex items-center justify-between gap-2 text-[11px] font-mono-code pt-1">' +
+                '<span class="px-2 py-0.5 rounded font-bold bg-purple-500/20 text-purple-200">' + evStr + ' • ' + item.units + '</span>' +
+                buildTdBookLink(item.book) +
+              '</div>' +
+              buildTdResultBar(item.id, 'PENDING') +
+            '</div>';
+          }).join('');
+          return;
+        }
+
+        if (cat === 'MULTI_TD') {
+          const mtdList = NFL_MULTI_TD_POOL.filter(x => mKeyPre === 'ALL' || x.matchupKey === mKeyPre);
+          if (!mtdList.length) {
+            grid.innerHTML = '<div class="col-span-full rounded-xl bg-slate-950/80 border border-white/10 p-4 text-xs text-slate-300">No Clustered 2+ TD Ceiling plays match this game filter — reset to <strong>All Week 13 (14 Games)</strong>.</div>';
+            return;
+          }
+          grid.innerHTML = mtdList.map(item => {
+            const c2 = GRIDIRON_V47_ENGINE.computeClustered2PlusTd(item.atdProb, item.teamImpliedTotal);
+            const evPct = GRIDIRON_V47_ENGINE.computeExactEv(c2.clusteredPct, item.odds);
+            const evStr = (evPct >= 0 ? '+' : '') + evPct.toFixed(1) + '% EV';
+            return '<div class="rounded-2xl border border-orange-400/50 bg-slate-950/90 p-3.5 flex flex-col justify-between gap-2.5 shadow-lg">' +
+              '<div class="flex items-center justify-between gap-1.5 flex-wrap">' +
+                '<span class="px-2 py-0.5 rounded-md bg-orange-500/20 text-orange-200 border border-orange-400/45 font-mono-code font-extrabold text-[10px]">🔥 2+ TD CEILING • TEAM TOTAL ' + item.teamImpliedTotal.toFixed(1) + '</span>' +
+                '<span class="text-[10px] font-mono-code text-slate-400 font-bold">' + item.matchup + '</span>' +
+              '</div>' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div>' +
+                  '<div class="text-sm font-black text-white">' + item.player + ' <span class="text-xs text-slate-400 font-bold">(' + item.team + ' ' + item.pos + ' vs ' + item.opp + ')</span></div>' +
+                  '<div class="text-xs font-extrabold text-orange-300 mt-0.5">2+ Touchdowns (' + item.odds + ' • ' + item.book + ')</div>' +
+                '</div>' +
+                '<div class="text-right shrink-0">' +
+                  '<div class="text-lg font-black font-mono-code text-emerald-300 leading-none">' + c2.clusteredPct.toFixed(1) + '%</div>' +
+                  '<div class="text-[10px] font-mono-code text-slate-400 mt-0.5">vs ' + c2.naivePoissonPct.toFixed(1) + '% Naive</div>' +
+                '</div>' +
+              '</div>' +
+              buildTdProbMiniBar(c2.clusteredPct, item.odds, false) +
+              '<div class="flex flex-wrap gap-1 text-[9.5px] font-mono-code">' +
+                '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-bold">📈 Multi-TD Boost: +' + c2.clusterEdgePct.toFixed(1) + '%</span>' +
+                '<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-400/30 font-bold">🏟️ Team Total &gt; 26.5</span>' +
+              '</div>' +
+              '<div class="text-xs text-slate-300 leading-snug">' + item.note + '</div>' +
+              '<div class="flex items-center justify-between gap-2 text-[11px] font-mono-code pt-1">' +
+                '<span class="px-2 py-0.5 rounded font-bold ' + (evPct >= 0 ? 'bg-orange-500/20 text-orange-200' : 'bg-rose-500/20 text-rose-300') + '">' + evStr + ' • ' + item.units + '</span>' +
+                buildTdBookLink(item.book) +
+              '</div>' +
+              buildTdResultBar(item.id, 'PENDING') +
+            '</div>';
+          }).join('');
+          return;
+        }
+
         const filtered = NFL_ENDZONE_SNIPER_POOL.filter(item =>
           (cat === 'ALL' || item.category === cat) &&
-          (mKey === 'ALL' || item.matchupKey === mKey)
+          (mKeyPre === 'ALL' || item.matchupKey === mKeyPre)
         );
 
         if (!filtered.length) {
-          grid.innerHTML = '<div class="col-span-full rounded-xl bg-slate-950/80 border border-white/10 p-4 text-xs text-slate-300">No End-Zone Sniper™ plays match this game filter — reset to <strong>All NFL Games</strong>.</div>';
+          grid.innerHTML = '<div class="col-span-full rounded-xl bg-slate-950/80 border border-white/10 p-4 text-xs text-slate-300">No End-Zone Sniper™ plays match this game filter — reset to <strong>All Week 13 (14 Games)</strong>.</div>';
           return;
         }
 
@@ -20737,6 +21179,8 @@ updateBetSlipCartWidget();
           const isTrap = item.category === 'TRAP_FADE';
           const isLong = item.category === 'LONGSHOT';
           const oddsStr = item.liveOdds > 0 ? ('+' + item.liveOdds) : String(item.liveOdds);
+          const evNum = GRIDIRON_V47_ENGINE.computeExactEv(item.trueProb, item.liveOdds);
+          const evStr = (evNum >= 0 ? '+' : '') + evNum.toFixed(1) + '% EV';
           const borderCls = isTrap ? 'border-rose-500/50 bg-rose-950/20' : (isLong ? 'border-amber-400/45 bg-slate-950/90' : 'border-emerald-400/45 bg-slate-950/90');
           const evCls = isTrap ? 'bg-rose-500/20 text-rose-300' : (isLong ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300');
           return '<div class="rounded-2xl border ' + borderCls + ' p-3.5 flex flex-col justify-between gap-2.5 shadow-lg">' +
@@ -20751,13 +21195,15 @@ updateBetSlipCartWidget();
               '</div>' +
               '<div class="text-right shrink-0">' +
                 '<div class="text-lg font-black font-mono-code ' + (isTrap ? 'text-rose-300' : 'text-emerald-300') + ' leading-none">' + item.trueProb.toFixed(1) + '%</div>' +
-                '<div class="text-[10px] font-mono-code text-slate-400 mt-0.5">Model TD Prob</div>' +
+                '<div class="text-[10px] font-mono-code text-slate-400 mt-0.5">TD Prob</div>' +
               '</div>' +
             '</div>' +
-            '<div class="text-xs text-slate-300 leading-snug border-t border-white/10 pt-2">' + item.note + '</div>' +
-            '<div class="flex items-center justify-between text-[11px] font-mono-code pt-1">' +
-              '<span class="px-2 py-0.5 rounded font-bold ' + evCls + '">' + item.ev + '</span>' +
-              '<span class="text-slate-300 font-bold">Stake: ' + item.units + '</span>' +
+            buildTdProbMiniBar(item.trueProb, item.liveOdds, isTrap) +
+            '<div class="text-xs text-slate-300 leading-snug">' + item.note + '</div>' +
+            buildV47BadgesHtml(item.player, item.pos, item.liveOdds) +
+            '<div class="flex items-center justify-between gap-2 text-[11px] font-mono-code pt-1">' +
+              '<span class="px-2 py-0.5 rounded font-bold ' + evCls + '">' + evStr + ' • ' + item.units + '</span>' +
+              (isTrap ? '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">PASS / FADE</span>' : buildTdBookLink(item.bestBook)) +
             '</div>' +
             buildTdResultBar(item.id, 'PENDING') +
           '</div>';
@@ -21561,7 +22007,7 @@ updateBetSlipCartWidget();
       <div class="pt-2 border-t border-white/10 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold text-cyan-300 uppercase tracking-wider">⚖️ Dual-Sport Model Rules Gate (NBA v8.9.1 + NFL v4.6.1)</span>
+            <span class="text-xs font-extrabold text-cyan-300 uppercase tracking-wider">⚖️ Dual-Sport Model Rules Gate (NBA v8.9.1 + NFL v4.7)</span>
             <span id="dualSportModelRulesPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-code font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">8 / 8 MODEL RULES PASSED</span>
           </div>
           <button type="button" onclick="window.runDualSportModelRulesAudit(true)" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 font-mono-code font-bold text-[11px] cursor-pointer transition">
