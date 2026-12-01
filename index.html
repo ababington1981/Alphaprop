@@ -1581,7 +1581,7 @@ body { font-variant-numeric: tabular-nums; }
       <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar">
         <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold whitespace-nowrap">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="liveSlateBannerText">MON, NOV 30 • 7-Game NBA Slate • ⚡ Pulse 3: 4:45 PM Pre-Tip Lock</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-400 text-slate-950 font-mono-code font-black text-[9px] uppercase tracking-wider mr-1.5">Obsidian v2.1</span><span id="liveSlateBannerText">MON, NOV 30 • 7-Game NBA Slate • ⚡ Pulse 3: 4:45 PM Pre-Tip Lock</span>
           <button type="button" id="pulse1FreshnessAuditBtn" onclick="window.togglePulse1FreshnessModal()" class="ml-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/50 text-[10px] cursor-pointer transition" title="Live Data Integrity Check (Tap for details)">
             <i class="fa-solid fa-circle-check text-emerald-400"></i>
             <span id="pulse1FreshnessBadgeText" class="sr-only">Checking Integrity...</span>
@@ -4124,6 +4124,37 @@ body { font-variant-numeric: tabular-nums; }
       <div id="ssotDailyAccordions" class="space-y-3"></div>
     </section>
     <section id="tabPanel-recap" class="hidden space-y-4">
+
+      <!-- PHASE A (TOP OF RECORD & RECAP): Bankroll Equity Curve + CLV Beat-Rate Donut -->
+      <div id="recapBankrollEquityClvGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8 glass-card rounded-2xl p-4 border border-emerald-500/35 bg-slate-950/90 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-mono-code uppercase tracking-wider text-emerald-400 font-bold">📈 Verified Cumulative Growth (v2.1)</div>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">Bankroll Equity Curve (Net Units)</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="js-equity-net-badge px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono-code font-extrabold text-xs">+0.00u</span>
+              <span class="js-equity-peak-badge px-2 py-1 rounded-full bg-slate-900 border border-white/10 text-slate-300 font-mono-code text-[10px] font-bold">Peak: +0.00u</span>
+            </div>
+          </div>
+          <div class="js-equity-curve-host w-full overflow-hidden rounded-xl bg-slate-950/80 border border-white/5 p-2"></div>
+        </div>
+        <div class="lg:col-span-4 glass-card rounded-2xl p-4 border border-cyan-500/35 bg-slate-950/90 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[10px] font-mono-code uppercase tracking-wider text-cyan-400 font-bold">🎯 Closing Line Value</div>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">CLV Beat &amp; Hold Rate</h3>
+            </div>
+            <button type="button" onclick="window.openWinReceiptModal('RECEIPT')" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[10px] cursor-pointer transition shadow-sm">
+              🧾 Win Receipt
+            </button>
+          </div>
+          <div class="js-clv-donut-host flex items-center justify-center py-1"></div>
+          <div class="js-clv-footer-host grid grid-cols-2 gap-2 text-center font-mono-code text-[10px]"></div>
+        </div>
+      </div>
+
       <div class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-500/35 bg-gradient-to-br from-slate-950 via-[#0d1d18] to-slate-950 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
           <div>
@@ -10111,6 +10142,8 @@ updateBetSlipCartWidget();
           : (starred || !!state.quickPickDensity);
 
         if (isBubbleMin) {
+          const bSparkHtml = (typeof renderInlineL10Sparkline === 'function') ? renderInlineL10Sparkline(b) : '';
+          const bEdge = rt.adjustedTrueProb - implied;
           return `
             <div class="glass-card rounded-2xl p-3.5 border ${starred ? 'border-amber-400/50 bg-slate-950/90' : 'border-purple-500/40'} flex flex-col gap-2.5 transition">
               <div class="space-y-1">
@@ -10122,24 +10155,39 @@ updateBetSlipCartWidget();
                 </div>
                 <div class="text-base sm:text-lg font-extrabold text-white leading-snug player-name-unobstructed">${b.player}</div>
                 <div class="text-[11px] font-mono-code text-slate-400">
-                  <span class="text-slate-300 font-semibold">${b.team} • ${b.pos}</span> • ${b.matchup} • 🛡️ Safe Floor: <strong class="text-emerald-300">${b.altFloorSpec.split('(')[0].trim()}</strong>
+                  <span class="text-slate-300 font-semibold">${b.team} • ${b.pos}</span> • ${b.matchup} • 🛡️ Floor: <strong class="text-emerald-300">${b.altFloorSpec.split('(')[0].trim()}</strong>
                 </div>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-white/10">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2.5 py-1 rounded-lg font-mono-code font-extrabold text-xs bg-purple-500/20 text-purple-200 border border-purple-500/40">
-                    ${b.side} ${b.line} ${b.stat} (${formatOdds(adjOdds)})
-                  </span>
-                  <span class="text-xs font-bold text-emerald-400">🎯 ${rt.adjustedTrueProb.toFixed(0)}%</span>
-                  ${renderUpgradeBadgesHtml(b.id, b, true)}
+
+              <!-- v2.1 Line Pill + Glowing L10 Sparkline -->
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-lg font-mono-code font-extrabold text-xs bg-purple-500/20 text-purple-200 border border-purple-500/40">
+                  ${b.side} ${b.line} ${b.stat} (${formatOdds(adjOdds)})
+                </span>
+                ${bSparkHtml}
+              </div>
+
+              <!-- v2.1 True Prob vs. Book Implied Mini-Bar -->
+              <div class="og-prob-compare-row">
+                <div class="flex-1 min-w-0 space-y-1.5">
+                  <div class="flex items-center justify-between gap-1 text-[10px] font-mono-code">
+                    <span class="text-emerald-300 font-extrabold">True ${rt.adjustedTrueProb.toFixed(1)}%</span>
+                    <span class="text-slate-400">vs Book <strong class="text-slate-200">${implied.toFixed(1)}%</strong></span>
+                    <span class="px-1.5 py-0.2 rounded font-extrabold ${bEdge >= 0 ? 'bg-cyan-500/20 text-cyan-300' : 'bg-rose-500/20 text-rose-300'}">${bEdge >= 0 ? '+' : ''}${bEdge.toFixed(1)}% EV</span>
+                  </div>
+                  <div class="og-dual-bar-track">
+                    <div class="og-dual-bar-true" style="width:${Math.min(100, Math.max(8, rt.adjustedTrueProb)).toFixed(1)}%;"></div>
+                    <div class="og-dual-bar-book" style="left:${Math.min(97, Math.max(3, implied)).toFixed(1)}%;"></div>
+                  </div>
                 </div>
+                <button type="button" data-share-card-id="${b.id}" class="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-extrabold text-[11px] transition cursor-pointer shrink-0" title="1-Tap CLV & Edge Receipt">🧾</button>
+              </div>
+
+              <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-white/10">
+                <div class="flex items-center gap-1 flex-wrap">${renderUpgradeBadgesHtml(b.id, b, true)}</div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-toggle-my-bet="${b.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${starred ? 'bg-amber-400 text-slate-950 shadow-sm' : 'bg-white/5 hover:bg-white/10 text-amber-300 border border-amber-400/30'}">
-                    ${starred ? '✓ In Slip' : '+ Slip'}
-                  </button>
-                  <button type="button" data-toggle-min-card="${b.id}" class="toggle-min-card-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 border border-cyan-500/30 font-mono-code font-bold text-[11px] transition cursor-pointer">
-                    + Expand
-                  </button>
+                  <button type="button" data-toggle-my-bet="${b.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${starred ? 'bg-amber-400 text-slate-950 shadow-sm' : 'bg-white/5 hover:bg-white/10 text-amber-300 border border-amber-400/30'}">${starred ? '★ In Slip' : '+ Slip'}</button>
+                  <button type="button" data-toggle-min-prop="${b.id}" data-is-bubble="1" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-[11px] font-bold transition cursor-pointer">+ Bell Curve</button>
                 </div>
               </div>
             </div>
@@ -12468,6 +12516,8 @@ updateBetSlipCartWidget();
       const peakEl = document.getElementById('equityCurvePeakBadge');
       if (netEl) netEl.textContent = `${netUnits >= 0 ? '+' : ''}${netUnits.toFixed(2)}u`;
       if (peakEl) peakEl.textContent = `Peak: ${peakUnits >= 0 ? '+' : ''}${peakUnits.toFixed(2)}u`;
+      document.querySelectorAll('.js-equity-net-badge').forEach(el => el.textContent = `${netUnits >= 0 ? '+' : ''}${netUnits.toFixed(2)}u`);
+      document.querySelectorAll('.js-equity-peak-badge').forEach(el => el.textContent = `Peak: ${peakUnits >= 0 ? '+' : ''}${peakUnits.toFixed(2)}u`);
 
       if (curveHost) {
         const W = 580, H = 152, pL = 36, pR = 16, pT = 16, pB = 24;
@@ -12480,7 +12530,7 @@ updateBetSlipCartWidget();
         const lineD = series.map((s, i) => `${i === 0 ? 'M' : 'L'}${toX(i).toFixed(1)},${toY(s.val).toFixed(1)}`).join(' ');
         const areaD = `${lineD} L${toX(series.length - 1).toFixed(1)},${zeroY.toFixed(1)} L${toX(0).toFixed(1)},${zeroY.toFixed(1)} Z`;
 
-        curveHost.innerHTML = `
+        const eqSvgMarkup = `
           <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">
             <defs>
               <linearGradient id="eqGrad" x1="0" y1="0" x2="0" y2="1">
@@ -12504,6 +12554,8 @@ updateBetSlipCartWidget();
             }).join('')}
           </svg>
         `;
+        curveHost.innerHTML = eqSvgMarkup;
+        document.querySelectorAll('.js-equity-curve-host').forEach(el => el.innerHTML = eqSvgMarkup);
       }
 
       if (donutHost) {
@@ -12515,7 +12567,7 @@ updateBetSlipCartWidget();
         const pct = Math.round((clvHits / Math.max(1, activeRows.length)) * 100);
         const R = 44, C = 2 * Math.PI * R;
         const dash = ((pct / 100) * C).toFixed(1);
-        donutHost.innerHTML = `
+        const donutSvgMarkup = `
           <svg width="116" height="116" viewBox="0 0 116 116">
             <circle cx="58" cy="58" r="${R}" fill="none" stroke="rgba(30,41,59,0.9)" stroke-width="11"/>
             <circle cx="58" cy="58" r="${R}" fill="none" stroke="#34D399" stroke-width="11" stroke-linecap="round"
@@ -12524,10 +12576,12 @@ updateBetSlipCartWidget();
             <text x="58" y="71" fill="#34D399" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">CLV BEAT</text>
           </svg>
         `;
+        donutHost.innerHTML = donutSvgMarkup;
+        document.querySelectorAll('.js-clv-donut-host').forEach(el => el.innerHTML = donutSvgMarkup);
         const foot = document.getElementById('clvDonutFooterMeta');
         if (foot) {
           const wins = activeRows.filter(r => r.result === 'WON').length;
-          foot.innerHTML = `
+          const footMarkup = `
             <div class="rounded-lg bg-slate-900/90 border border-white/10 p-1.5">
               <div class="text-slate-400">CLV Verified</div>
               <div class="text-emerald-300 font-extrabold">${clvHits}/${activeRows.length}</div>
@@ -12537,6 +12591,8 @@ updateBetSlipCartWidget();
               <div class="text-cyan-300 font-extrabold">${wins}/${activeRows.length}</div>
             </div>
           `;
+          foot.innerHTML = footMarkup;
+          document.querySelectorAll('.js-clv-footer-host').forEach(el => el.innerHTML = footMarkup);
         }
       }
     };
