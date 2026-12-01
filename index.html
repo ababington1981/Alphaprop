@@ -5119,7 +5119,7 @@ body { font-variant-numeric: tabular-nums; }
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-1 snap-x snap-mandatory">
         <button type="button" data-mobile-tab="board" class="mobile-nav-btn bottom-nav-btn bottom-tab-active px-2.5 py-1.5 rounded-xl font-extrabold text-[11px] flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0">
           <i class="fa-solid fa-basketball text-xs"></i>
-          <span>🏀 VIP Picks</span>
+          <span>VIP Picks</span>
         </button>
         <button type="button" data-mobile-tab="parlays" class="mobile-nav-btn bottom-nav-btn px-2.5 py-1.5 rounded-xl font-extrabold text-[11px] flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0">
           <i class="fa-solid fa-layer-group text-xs"></i>
@@ -5127,11 +5127,11 @@ body { font-variant-numeric: tabular-nums; }
         </button>
         <button type="button" data-mobile-tab="ladders" class="mobile-nav-btn bottom-nav-btn px-2.5 py-1.5 rounded-xl font-extrabold text-[11px] flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0">
           <i class="fa-solid fa-shield-halved text-xs"></i>
-          <span>🛡️ Alts</span>
+          <span>Alts</span>
         </button>
         <button type="button" data-mobile-tab="dfs" class="mobile-nav-btn bottom-nav-btn px-2.5 py-1.5 rounded-xl font-extrabold text-[11px] flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0">
           <i class="fa-solid fa-gem text-xs"></i>
-          <span>💎 DFS (2–8)</span>
+          <span>DFS (2–8)</span>
         </button>
         <button type="button" data-mobile-tab="endzone" class="mobile-nav-btn bottom-nav-btn px-2.5 py-1.5 rounded-xl font-extrabold text-[11px] flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0">
           <i class="fa-solid fa-bullseye text-xs text-amber-400"></i>
@@ -5139,15 +5139,15 @@ body { font-variant-numeric: tabular-nums; }
         </button>
         <button type="button" data-mobile-tab="pace" class="mobile-nav-btn bottom-nav-btn px-2.5 py-1.5 rounded-xl font-extrabold text-[11px] flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0">
           <i class="fa-solid fa-gauge-high text-xs"></i>
-          <span>📡 Live Pace</span>
+          <span>Live Pace</span>
         </button>
         <button type="button" data-mobile-tab="slate" class="mobile-nav-btn bottom-nav-btn px-2.5 py-1.5 rounded-xl font-extrabold text-[11px] flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0">
           <i class="fa-solid fa-chess-board text-xs"></i>
-          <span>🏟️ Slate Breakdown</span>
+          <span>Slate Breakdown</span>
         </button>
         <button type="button" data-mobile-tab="ledger" class="mobile-nav-btn bottom-nav-btn px-2.5 py-1.5 rounded-xl font-extrabold text-[11px] flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0">
           <i class="fa-solid fa-trophy text-xs"></i>
-          <span>🏆 Record &amp; Recap</span>
+          <span>Record &amp; Recap</span>
         </button>
         <button type="button" id="bottomProToolsBtn" onclick="window.openProToolsDrawer('auditor')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 font-extrabold text-[11px] flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0">
           <i class="fa-solid fa-toolbox text-xs"></i>
@@ -6362,7 +6362,7 @@ body { font-variant-numeric: tabular-nums; }
           refKey: p.id,
           category: 'VIP PROP',
           player: `${p.player} (${p.team})`,
-          pick: `${p.side} ${p.line} ${p.stat}`,
+          pick: `${p.side} ${p.line} ${window.formatStatLabel(p.stat)}`,
           odds: rt.curOdds,
           book,
           trueProb: effProb,
@@ -6384,7 +6384,7 @@ body { font-variant-numeric: tabular-nums; }
           refKey: sp.id,
           category: 'SPOT CHECK',
           player: `${sp.player} (${sp.team})`,
-          pick: `${sp.side} ${sp.line} ${sp.stat}`,
+          pick: `${sp.side} ${sp.line} ${window.formatStatLabel(sp.stat)}`,
           odds: rt.curOdds,
           book,
           trueProb: rt.adjustedTrueProb,
@@ -7873,21 +7873,21 @@ body { font-variant-numeric: tabular-nums; }
           modeTitle: isEqualLock ? `🔒 Zero-Loss Equal-Lock Middle (Pre O${stdLine} [${preUnits.toFixed(2)}u] + Live U${midTop} [${liveUnits.toFixed(2)}u])` : `⚡ Asymmetric +EV Middle (Pre O${stdLine} [${preUnits.toFixed(2)}u] + Live U${midTop} [${liveUnits.toFixed(2)}u])`,
           scenarios: [
             {
-              label: `💎 MIDDLE JACKPOT (${midLow}–${midHigh} ${item.stat || ""})`,
+              label: `💎 MIDDLE JACKPOT (${midLow}–${midHigh} ${window.formatStatLabel(item.stat || "")})`,
               detail: 'Win BOTH Pre-Game & Live Bets!',
               netDollars: bothWinDollars,
               netUnits: +(bothWinDollars / unitD).toFixed(2),
               style: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
             },
             {
-              label: `🟢 High Side (≥${highCut} ${item.stat || ""})`,
+              label: `🟢 High Side (≥${highCut} ${window.formatStatLabel(item.stat || "")})`,
               detail: 'Pre-Game Over Wins / Live Under Loses',
               netDollars: preWinLiveLose,
               netUnits: +(preWinLiveLose / unitD).toFixed(2),
               style: 'bg-cyan-500/15 border-cyan-400/40 text-cyan-200'
             },
             {
-              label: `🛡️ Low Side (≤${lowCut} ${item.stat || ""})`,
+              label: `🛡️ Low Side (≤${lowCut} ${window.formatStatLabel(item.stat || "")})`,
               detail: isEqualLock ? '🔒 100% Risk-Free Zero-Loss Floor!' : 'Live Under Wins / Cuts Pre-Game Risk',
               netDollars: preLoseLiveWin,
               netUnits: +(preLoseLiveWin / unitD).toFixed(2),
@@ -7914,14 +7914,14 @@ body { font-variant-numeric: tabular-nums; }
               style: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
             },
             {
-              label: `💎 Sweet-Spot Window (${Math.ceil(stdLine)} ${item.stat || ""})`,
+              label: `💎 Sweet-Spot Window (${Math.ceil(stdLine)} ${window.formatStatLabel(item.stat || "")})`,
               detail: 'Middle / Dual Cover Window',
               netDollars: bothWinDollars,
               netUnits: +(bothWinDollars / unitD).toFixed(2),
               style: 'bg-purple-500/20 border-purple-400/50 text-purple-200'
             },
             {
-              label: `🟢 Full 4Q Over (≥${Math.ceil(hedgeLine)} ${item.stat || ""})`,
+              label: `🟢 Full 4Q Over (≥${Math.ceil(hedgeLine)} ${window.formatStatLabel(item.stat || "")})`,
               detail: 'Pre-Game Over Cashes Net of Hedge',
               netDollars: preWinsDollars,
               netUnits: +(preWinsDollars / unitD).toFixed(2),
@@ -7940,21 +7940,21 @@ body { font-variant-numeric: tabular-nums; }
           modeTitle: isEqualLock ? `🚀 Full-Press Double-Down (Pre ${item.side || ""} ${stdLine} [${preUnits.toFixed(2)}u] + Live ${buyLowLine} [${liveUnits.toFixed(2)}u])` : `🔥 Buy-Low Double-Down (Pre ${item.side || ""} ${stdLine} [${preUnits.toFixed(2)}u] + Live ${buyLowLine} [${liveUnits.toFixed(2)}u])`,
         scenarios: [
           {
-            label: `🔥 DOUBLE-CASH SMASH (>${stdLine} ${item.stat || ""})`,
+            label: `🔥 DOUBLE-CASH SMASH (>${stdLine} ${window.formatStatLabel(item.stat || "")})`,
             detail: 'Win BOTH Pre-Game & Buy-Low Live Entry!',
             netDollars: dualCashDollars,
             netUnits: +(dualCashDollars / unitD).toFixed(2),
             style: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
           },
           {
-            label: `🛡️ Cushion Window (${Math.ceil(buyLowLine)}–${Math.floor(stdLine)} ${item.stat || ""})`,
+            label: `🛡️ Cushion Window (${Math.ceil(buyLowLine)}–${Math.floor(stdLine)} ${window.formatStatLabel(item.stat || "")})`,
             detail: 'Live Buy-Low Wins & Covers Pre-Game Risk',
             netDollars: buyLowOnlyDollars,
             netUnits: +(buyLowOnlyDollars / unitD).toFixed(2),
             style: 'bg-cyan-500/15 border-cyan-400/40 text-cyan-200'
           },
           {
-            label: `⚠️ Cold 4Q (<${buyLowLine} ${item.stat || ""})`,
+            label: `⚠️ Cold 4Q (<${buyLowLine} ${window.formatStatLabel(item.stat || "")})`,
             detail: 'Total Combined Risk Exposure',
             netDollars: -+(preStake + liveStake).toFixed(2),
             netUnits: -+(preUnits + liveUnits).toFixed(2),
@@ -8355,7 +8355,7 @@ body { font-variant-numeric: tabular-nums; }
           slateDate: CURRENT_SLATE_DATE,
           category: 'VIP_PROP',
           title: `${p.player} (${p.team})`,
-          subtitle: `${p.side} ${p.line} ${p.stat} (${formatOdds(rt.curOdds)})`,
+          subtitle: `${p.side} ${p.line} ${window.formatStatLabel(p.stat)} (${formatOdds(rt.curOdds)})`,
           matchup: p.matchup,
           units: rt.status === 'PASS' ? 0 : (p.units || 1.25) * rt.stakeMultiplier,
           addedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -8371,7 +8371,7 @@ body { font-variant-numeric: tabular-nums; }
           slateDate: CURRENT_SLATE_DATE,
           category: 'BUBBLE_PROP',
           title: `${b.player} (${b.team}) [🫧 On-Deck]`,
-          subtitle: `${b.side} ${b.line} ${b.stat} (${formatOdds(rt.curOdds)}) • Floor: ${b.altFloorSpec.split('(')[0].trim()}`,
+          subtitle: `${b.side} ${b.line} ${window.formatStatLabel(b.stat)} (${formatOdds(rt.curOdds)}) • Floor: ${b.altFloorSpec.split('(')[0].trim()}`,
           matchup: b.matchup,
           units: b.recommendedUnits || 1.0,
           addedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -8387,7 +8387,7 @@ body { font-variant-numeric: tabular-nums; }
           slateDate: CURRENT_SLATE_DATE,
           category: 'SPOT_PROP',
           title: `${sp.player} (${sp.team}) [🔍 Spot-Check]`,
-          subtitle: `${sp.side} ${sp.line} ${sp.stat} (${formatOdds(rt.curOdds)})`,
+          subtitle: `${sp.side} ${sp.line} ${window.formatStatLabel(sp.stat)} (${formatOdds(rt.curOdds)})`,
           matchup: sp.matchup,
           units: sp.units || 0.85,
           addedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -8580,7 +8580,7 @@ body { font-variant-numeric: tabular-nums; }
                     <div>
                       <div class="text-sm font-extrabold text-white">${sp.player} <span class="text-xs text-slate-400">(${sp.team} • ${sp.pos})</span></div>
                       <div class="text-xs font-bold ${rt.status === 'PASS' ? 'line-through text-rose-300' : 'text-emerald-300'} mt-0.5">
-                        ${sp.side} ${sp.line} ${sp.stat} (${formatOdds(adjOdds)})
+                        ${sp.side} ${sp.line} ${window.formatStatLabel(sp.stat)} (${formatOdds(adjOdds)})
                       </div>
                     </div>
                     <div class="text-right font-mono-code">
@@ -8641,7 +8641,7 @@ body { font-variant-numeric: tabular-nums; }
             id: p.id,
             category: 'VIP PROP',
             title: `${p.player} (${p.team})`,
-            lineSpec: `${p.side} ${p.line} ${p.stat} (${formatOdds(rt.curOdds)})`,
+            lineSpec: `${p.side} ${p.line} ${window.formatStatLabel(p.stat)} (${formatOdds(rt.curOdds)})`,
             matchup: p.matchup,
             coverProb: rt.adjustedTrueProb,
             units: rt.status === 'PASS' ? 0 : +( (p.units || 1.25) * rt.stakeMultiplier ).toFixed(2),
@@ -8658,7 +8658,7 @@ body { font-variant-numeric: tabular-nums; }
             id: b.id,
             category: 'ON-DECK',
             title: `${b.player} (${b.team})`,
-            lineSpec: `${b.side} ${b.line} ${b.stat} (${formatOdds(rt.curOdds)})`,
+            lineSpec: `${b.side} ${b.line} ${window.formatStatLabel(b.stat)} (${formatOdds(rt.curOdds)})`,
             matchup: b.matchup,
             coverProb: rt.adjustedTrueProb,
             units: b.recommendedUnits || 1.0,
@@ -8675,7 +8675,7 @@ body { font-variant-numeric: tabular-nums; }
             id: sp.id,
             category: 'SPOT CHECK',
             title: `${sp.player} (${sp.team})`,
-            lineSpec: `${sp.side} ${sp.line} ${sp.stat} (${formatOdds(rt.curOdds)})`,
+            lineSpec: `${sp.side} ${sp.line} ${window.formatStatLabel(sp.stat)} (${formatOdds(rt.curOdds)})`,
             matchup: sp.matchup,
             coverProb: rt.adjustedTrueProb,
             units: sp.units || 0.85,
@@ -9144,7 +9144,7 @@ updateBetSlipCartWidget();
             ...(state.bubbleWatchlist || []).filter(b => isBetStarred(b.id)).map(b => ({
               ...b,
               baseOdds: Number(b.baseOdds !== undefined ? b.baseOdds : b.odds),
-              clvTarget: `${b.line + 0.5} ${b.stat} (-115)`,
+              clvTarget: `${b.line + 0.5} ${window.formatStatLabel(b.stat)} (-115)`,
               timing: '🫧 On-Deck Starred',
               units: b.recommendedUnits || 1.0,
               ladder: `${b.player} ${b.altCeilingSpec || 'Alt Ceiling'}`,
@@ -9156,7 +9156,7 @@ updateBetSlipCartWidget();
             })),
             ...(state.spotPlays || []).filter(sp => isBetStarred(sp.id)).map(sp => ({
               ...sp,
-              clvTarget: `${sp.maxPlayableLine} ${sp.stat} (-115)`,
+              clvTarget: `${sp.maxPlayableLine} ${window.formatStatLabel(sp.stat)} (-115)`,
               timing: '🔍 Live Spot-Check Starred',
               ladder: `${sp.player} Alt Escalator (+185)`,
               preTipNote: sp.note || '',
@@ -9421,12 +9421,12 @@ updateBetSlipCartWidget();
                   ${(() => {
                     const minRt = evaluatePreTipStatus(p, book);
                     if (minRt.status === 'PASS') {
-                      return `<span class="px-2.5 py-1 rounded-lg font-mono-code font-extrabold text-xs bg-rose-500/30 text-rose-200 border border-rose-500/60">🛑 PASS AT ${p.line} ${p.stat} (Open: ${minRt.openLine})</span>`;
+                      return `<span class="px-2.5 py-1 rounded-lg font-mono-code font-extrabold text-xs bg-rose-500/30 text-rose-200 border border-rose-500/60">🛑 PASS AT ${p.line} ${window.formatStatLabel(p.stat)} (Open: ${minRt.openLine})</span>`;
                     }
                     if (minRt.status === 'DECREASED') {
-                      return `<span class="px-2.5 py-1 rounded-lg font-mono-code font-extrabold text-xs bg-amber-500/25 text-amber-200 border border-amber-400/60">🟡 TRIM 50%: ${p.side} ${p.line} ${p.stat}</span>`;
+                      return `<span class="px-2.5 py-1 rounded-lg font-mono-code font-extrabold text-xs bg-amber-500/25 text-amber-200 border border-amber-400/60">🟡 TRIM 50%: ${p.side} ${p.line} ${window.formatStatLabel(p.stat)}</span>`;
                     }
-                    return `<span class="px-2.5 py-1 rounded-lg font-mono-code font-extrabold text-xs ${p.side === 'OVER' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}">🟢 ${p.side} ${p.line} ${p.stat} (${formatOdds(adjOdds)})</span>`;
+                    return `<span class="px-2.5 py-1 rounded-lg font-mono-code font-extrabold text-xs ${p.side === 'OVER' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}">🟢 ${p.side} ${p.line} ${window.formatStatLabel(p.stat)} (${formatOdds(adjOdds)})</span>`;
                   })()}
                   ${renderUpgradeBadgesHtml(p.id, p, true)}
                 </div>
@@ -9538,7 +9538,7 @@ updateBetSlipCartWidget();
                 </div>
                 <div>
                   <div class="text-xs uppercase text-amber-300 font-bold">VIP Subscriber Pick #${displayNum}</div>
-                  <div class="text-sm font-extrabold text-white mt-0.5">${p.matchup} • ${p.pos} (${p.stat})</div>
+                  <div class="text-sm font-extrabold text-white mt-0.5">${p.matchup} • ${p.pos} (${window.formatStatLabel(p.stat)})</div>
                   <p class="text-xs text-slate-300 mt-1">🎯 Hit Rate: <strong class="text-emerald-400">${p.trueProb.toFixed(1)}%</strong> • 💎 Value Boost: <strong class="text-cyan-400">+${edge.toFixed(1)}%</strong></p>
                 </div>
                 <button type="button" data-unlock-modal="1" class="unlock-trigger-btn px-4 py-2 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-extrabold text-xs shadow-lg">
@@ -9591,7 +9591,7 @@ updateBetSlipCartWidget();
                   <span data-card-side-pill="${p.id}" class="px-1.5 py-0.5 rounded-md font-black text-[10px] uppercase tracking-wider ${rt.status === 'PASS' ? 'bg-rose-500 text-white' : (p.side === 'OVER' ? 'bg-emerald-400 text-slate-950' : 'bg-rose-500 text-white')}">
                     ${rt.status === 'PASS' ? 'PASS' : (p.side === 'OVER' ? 'O' : 'U')}
                   </span>
-                  <span data-card-line-readout="${p.id}" class="text-sm sm:text-base font-extrabold ${rt.status === 'PASS' ? 'line-through text-rose-300' : 'text-white'}">${p.line} ${p.stat}</span>
+                  <span data-card-line-readout="${p.id}" class="text-sm sm:text-base font-extrabold ${rt.status === 'PASS' ? 'line-through text-rose-300' : 'text-white'}">${p.line} ${window.formatStatLabel(p.stat)}</span>
                   <span class="text-xs font-extrabold ${p.side === 'UNDER' ? 'text-rose-300' : 'text-emerald-300'}">${formatOdds(mb.bestBook.odds)}</span>
                 </div>
               </div>
@@ -9602,11 +9602,11 @@ updateBetSlipCartWidget();
                   <span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold">L10 Form</span>
                   <span data-card-l10-hit-badge="${p.id}" class="text-xs font-extrabold font-mono-code ${hitCount >= 7 ? 'text-emerald-400' : (hitCount >= 5 ? 'text-cyan-300' : 'text-amber-300')}">${hitCount}/${l10.length} <span class="text-[10px] font-normal text-slate-400">(${l10Avg} avg)</span></span>
                 </div>
-                <div class="og-spark-bars" title="Last 10 Games vs ${p.line} ${p.stat}">
+                <div class="og-spark-bars" title="Last 10 Games vs ${p.line} ${window.formatStatLabel(p.stat)}">
                   ${l10.slice(-10).map(v => {
                     const isHit = p.side === 'OVER' ? v > p.line : v < p.line;
                     const hPct = Math.max(18, Math.min(100, Math.round((v / Math.max(1, l10Max)) * 100)));
-                    return `<div class="og-spark-bar ${isHit ? 'hit' : 'miss'}" style="height:${hPct}%;" data-l10-bar="${p.id}" data-val="${v}" title="${v} ${p.stat}"></div>`;
+                    return `<div class="og-spark-bar ${isHit ? 'hit' : 'miss'}" style="height:${hPct}%;" data-l10-bar="${p.id}" data-val="${v}" title="${v} ${window.formatStatLabel(p.stat)}"></div>`;
                   }).join('')}
                 </div>
                 <span data-card-status-pill="${p.id}" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border shrink-0 ${rt.badgeClass}">
@@ -9748,7 +9748,7 @@ updateBetSlipCartWidget();
                   </div>
                 </div>
                 <div class="flex items-center justify-between gap-2 text-[10px] font-mono-code">
-                  <span class="text-slate-300">🎯 Live Win: <strong class="text-emerald-400">${live.liveProb.toFixed(1)}%</strong> • Proj: <strong class="text-cyan-300">${live.projFinal} ${p.stat}</strong></span>
+                  <span class="text-slate-300">🎯 Live Win: <strong class="text-emerald-400">${live.liveProb.toFixed(1)}%</strong> • Proj: <strong class="text-cyan-300">${live.projFinal} ${window.formatStatLabel(p.stat)}</strong></span>
                   <div class="relative h-1.5 flex-1 bg-slate-900 rounded-full overflow-hidden max-w-[110px]">
                     <div style="width:${live.status === 'PRE_GAME' ? Math.round(rt.adjustedTrueProb) : Math.max(8, live.currentPct)}%;" class="h-full rounded-full bg-gradient-to-r ${live.barColor}"></div>
                   </div>
@@ -9772,8 +9772,8 @@ updateBetSlipCartWidget();
                 ${window.renderTrueScoreBellCurveSvg ? window.renderTrueScoreBellCurveSvg(p, rt, false) : ''}
                 <div class="flex flex-wrap items-center gap-1">${renderUpgradeBadgesHtml(p.id, p, false)}</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[10px] font-mono-code">
-                  <div class="px-2 py-1 rounded bg-slate-900 border border-cyan-500/30 text-cyan-200 truncate">${getPropV9Meta(p.id).shotZonePill}</div>
-                  <div class="px-2 py-1 rounded bg-slate-900 border border-emerald-500/30 text-emerald-200 truncate">${getPropV9Meta(p.id).defSchemePill}</div>
+                  <div class="px-2 py-1 rounded bg-slate-900 border border-cyan-500/30 text-cyan-200 truncate">${window.cleanStatText(getPropV9Meta(p.id).shotZonePill)}</div>
+                  <div class="px-2 py-1 rounded bg-slate-900 border border-emerald-500/30 text-emerald-200 truncate">${window.cleanStatText(getPropV9Meta(p.id).defSchemePill)}</div>
                 </div>
                 <div class="rounded-lg bg-slate-900/80 border border-white/10 p-2 space-y-1.5 text-[10px] font-mono-code">
                   <div class="flex items-center justify-between">
@@ -10162,7 +10162,7 @@ updateBetSlipCartWidget();
               <!-- v2.1 Line Pill + Glowing L10 Sparkline -->
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="px-2.5 py-1 rounded-lg font-mono-code font-extrabold text-xs bg-purple-500/20 text-purple-200 border border-purple-500/40">
-                  ${b.side} ${b.line} ${b.stat} (${formatOdds(adjOdds)})
+                  ${b.side} ${b.line} ${window.formatStatLabel(b.stat)} (${formatOdds(adjOdds)})
                 </span>
                 ${bSparkHtml}
               </div>
@@ -10244,7 +10244,7 @@ updateBetSlipCartWidget();
                     <div>
                       <div class="flex items-center gap-2 flex-wrap">
                         <span class="text-base sm:text-lg font-extrabold ${rt.status === 'PASS' ? 'line-through text-rose-300' : 'text-white'} leading-tight">
-                          ${b.line} ${b.stat}
+                          ${b.line} ${window.formatStatLabel(b.stat)}
                         </span>
                         ${rt.openLine !== b.line ? `
                           <span class="text-[11px] font-mono-code px-2 py-0.5 rounded-md bg-slate-950/80 text-slate-300 border border-white/10">
@@ -10253,7 +10253,7 @@ updateBetSlipCartWidget();
                         ` : ''}
                       </div>
                       <div class="text-[11px] text-slate-300 font-medium mt-0.5">
-                        🎯 <strong class="text-amber-300">Buy-Stop Limit:</strong> Up to <strong class="text-white">${rt.maxLine} ${b.stat}</strong> (${formatOdds(rt.maxOdds)}) • 🛡️ Floor: <strong class="text-emerald-300">${b.altFloorSpec}</strong>
+                        🎯 <strong class="text-amber-300">Buy-Stop Limit:</strong> Up to <strong class="text-white">${rt.maxLine} ${window.formatStatLabel(b.stat)}</strong> (${formatOdds(rt.maxOdds)}) • 🛡️ Floor: <strong class="text-emerald-300">${b.altFloorSpec}</strong>
                       </div>
                     </div>
                   </div>
@@ -10392,7 +10392,7 @@ updateBetSlipCartWidget();
                       </div>
                       <div class="flex items-center justify-between text-[11px] text-slate-200 font-semibold">
                         <span>🔥 ${splitTitle}</span>
-                        <span class="text-amber-300 font-mono-code text-[10px]">Book Line: ${b.line} ${b.stat}</span>
+                        <span class="text-amber-300 font-mono-code text-[10px]">Book Line: ${b.line} ${window.formatStatLabel(b.stat)}</span>
                       </div>
                       <div class="h-16 flex items-end justify-between gap-1.5 pt-2">
                         ${activeSeries.map((val) => {
@@ -10497,7 +10497,7 @@ updateBetSlipCartWidget();
 
     function renderAuditorTab() {
       const select = document.getElementById('auditPlayerSelect');
-      select.innerHTML = state.props.map(p => `<option value="${p.id}" ${p.id === state.selectedAuditId ? 'selected' : ''}>${p.player} (${p.team}) — ${p.side} ${p.line} ${p.stat}</option>`).join('');
+      select.innerHTML = state.props.map(p => `<option value="${p.id}" ${p.id === state.selectedAuditId ? 'selected' : ''}>${p.player} (${p.team}) — ${p.side} ${p.line} ${window.formatStatLabel(p.stat)}</option>`).join('');
 
       const p = state.props.find(x => x.id === state.selectedAuditId) || state.props[0];
       const adjOdds = getBookAdjustedOdds(p.baseOdds, state.selectedBook);
@@ -10680,9 +10680,9 @@ updateBetSlipCartWidget();
       const edge = modProb - implied;
       const ratio = (100 / modProb).toFixed(2);
 
-      document.getElementById('auditHeaderTitle').textContent = `${p.player} (${p.team}) — ${p.side} ${p.line} ${p.stat}${revMode !== 'NONE' ? ' 🔥 [REVENGE GAME]' : ''}`;
+      document.getElementById('auditHeaderTitle').textContent = `${p.player} (${p.team}) — ${p.side} ${p.line} ${window.formatStatLabel(p.stat)}${revMode !== 'NONE' ? ' 🔥 [REVENGE GAME]' : ''}`;
       document.getElementById('auditTimingBadge').textContent = syndicateTimingBadge || revengeTimingTag || (state.auditModifiers.lineupDelta ? '[LINEUP DELTA -0.5u]' : p.timing);
-      document.getElementById('auditDecisionLabel').textContent = `TAKE (${p.side}) ${p.line} ${p.stat}`;
+      document.getElementById('auditDecisionLabel').textContent = `TAKE (${p.side}) ${p.line} ${window.formatStatLabel(p.stat)}`;
       document.getElementById('auditConvictionLabel').textContent = `${edge >= 6 ? '🟢 STRONG PLAY' : '🟡 MODERATE PLAY'} • ${modUnits.toFixed(2)} Units ($${(modUnits * state.unitDollar).toFixed(2)})`;
       document.getElementById('auditEvBadge').textContent = `${edge >= 0 ? '+' : ''}${edge.toFixed(1)}% EV`;
       document.getElementById('auditFractionLabel').textContent = `~1 in ${ratio} True Chance`;
@@ -11535,7 +11535,7 @@ updateBetSlipCartWidget();
             <div class="rounded-xl bg-slate-950/90 border border-white/10 px-3 py-2 space-y-1.5 font-mono-code text-[11px]">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-slate-300">
-                  Live Progress: <strong class="text-white text-xs">${live.current}</strong> / <strong class="text-emerald-300">${live.target}+ ${item.stat}</strong>
+                  Live Progress: <strong class="text-white text-xs">${live.current}</strong> / <strong class="text-emerald-300">${live.target}+ ${window.formatStatLabel(item.stat)}</strong>
                   ${live.boxLine ? `<span class="text-cyan-300 text-[10px] ml-1">(${live.boxLine})</span>` : ''}
                 </span>
                 <span class="font-bold ${live.isCashed ? 'text-emerald-400' : (live.isProtected ? 'text-cyan-300' : 'text-amber-300')}">
@@ -12076,14 +12076,14 @@ updateBetSlipCartWidget();
           <div class="rounded-xl bg-slate-950/80 border ${borderCls} p-3.5 space-y-1">
             <div class="flex items-center justify-between gap-2">
               <strong class="text-white">${idx + 1}. ${p.player} (${p.team} vs ${p.opp})</strong>
-              <span class="px-2 py-0.5 rounded ${pillCls} font-mono-code font-bold">${sideShort}${p.line} ${p.stat} (${oddsStr}) • ${Number(p.units || 0).toFixed(1)}u</span>
+              <span class="px-2 py-0.5 rounded ${pillCls} font-mono-code font-bold">${sideShort}${p.line} ${window.formatStatLabel(p.stat)} (${oddsStr}) • ${Number(p.units || 0).toFixed(1)}u</span>
             </div>
             <p class="text-slate-300">${noteText} (${p.trueProb}% True Win).</p>
           </div>
         `;
       }).join('');
 
-      const bubbleNames = bubbleList.slice(0, 5).map(b => `${b.player} (${b.stat})`).join(', ');
+      const bubbleNames = bubbleList.slice(0, 5).map(b => `${b.player} (${window.formatStatLabel(b.stat)})`).join(', ');
       panel.innerHTML = `
         <div class="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-slate-900 via-[#0d1d18] to-slate-950 p-5">
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-4">
@@ -12407,6 +12407,41 @@ updateBetSlipCartWidget();
     // =========================================================================
     // SHARPSLATE V2.1 VISUAL ENGINES (PHASE A BELL CURVE, EQUITY/CLV, PHASE B QUADRANT)
     // =========================================================================
+    
+    window.formatStatLabel = function(raw) {
+      const s = String(raw || '').trim();
+      const map = {
+        'REC_YDS': 'Rec Yds', 'RECEIVING_YARDS': 'Rec Yds',
+        'RUSH_YDS': 'Rush Yds', 'RUSHING_YARDS': 'Rush Yds',
+        'PASS_YDS': 'Pass Yds', 'PASSING_YARDS': 'Pass Yds',
+        'PASS_TDS': 'Pass TDs', 'PASSING_TDS': 'Pass TDs',
+        'PASS_COMP': 'Completions', 'COMPLETIONS': 'Completions',
+        'PASS_ATT': 'Pass Att', 'PASS_ATTEMPTS': 'Pass Att',
+        'RUSH_REC': 'Rush+Rec Yds', 'RUSH_REC_YDS': 'Rush+Rec Yds',
+        'PASS_RUSH_YDS': 'Pass+Rush Yds',
+        'ANYTIME_TD': 'Anytime TD', 'ATD': 'Anytime TD',
+        'RECEPTIONS': 'Receptions', 'REC': 'Receptions'
+      };
+      const up = s.toUpperCase();
+      if (map[up]) return map[up];
+      if (s.includes('_')) {
+        return s.split('_').map(w => w ? (w[0].toUpperCase() + w.slice(1).toLowerCase()) : '').join(' ');
+      }
+      return s;
+    };
+    window.cleanStatText = function(txt) {
+      return String(txt || '')
+        .replace(/\bREC_YDS\b/g, 'Rec Yds')
+        .replace(/\bRUSH_YDS\b/g, 'Rush Yds')
+        .replace(/\bPASS_YDS\b/g, 'Pass Yds')
+        .replace(/\bPASS_TDS\b/g, 'Pass TDs')
+        .replace(/\bRUSH_REC_YDS\b/g, 'Rush+Rec Yds')
+        .replace(/\bRUSH_REC\b/g, 'Rush+Rec Yds')
+        .replace(/\bPASS_ATT\b/g, 'Pass Att')
+        .replace(/\bPASS_COMP\b/g, 'Completions')
+        .replace(/\bANYTIME_TD\b/g, 'Anytime TD');
+    };
+
     window.renderTrueScoreBellCurveSvg = function(p, rt, isLarge) {
       if (!p) return '';
       const prob = Math.min(92, Math.max(8, Number((rt && rt.adjustedTrueProb) || p.trueProb || 56)));
@@ -13320,7 +13355,7 @@ updateBetSlipCartWidget();
                   : (isVoidDnp
                       ? 'DNP — Pre-Game Scratch (Auto-Voided 0.00u)'
                       : (isNflLive
-                          ? (box.nflBoxLine || `${actualVal} ${p.stat}`)
+                          ? (box.nflBoxLine || `${actualVal} ${window.formatStatLabel(p.stat)}`)
                           : `${box.pts} PTS, ${box.reb} REB, ${box.ast} AST${box.shootSplit ? ' (' + box.shootSplit + ')' : ''}`))
               };
             }
@@ -13351,7 +13386,7 @@ updateBetSlipCartWidget();
                   date: targetDate,
                   category: 'STRAIGHT',
                   player: `${p.player} (${p.team})`,
-                  prop: `${p.side} ${p.line} ${p.stat} (${box.isFinal ? 'Final' : 'Clinched Live'}: ${actualVal})`,
+                  prop: `${p.side} ${p.line} ${window.formatStatLabel(p.stat)} (${box.isFinal ? 'Final' : 'Clinched Live'}: ${actualVal})`,
                   odds: formatOdds(p.baseOdds),
                   clv: `Beat CLV (${p.clvTarget.split(' ')[0]})`,
                   prob: `${p.trueProb.toFixed(1)}%`,
@@ -13385,7 +13420,7 @@ updateBetSlipCartWidget();
               fg3: box.fg3 || 0,
               pra: box.pra || 0,
               boxLine: isNflLive
-                ? (box.nflBoxLine || `${actualVal} ${b.stat}`)
+                ? (box.nflBoxLine || `${actualVal} ${window.formatStatLabel(b.stat)}`)
                 : `${box.pts || 0} PTS, ${box.reb || 0} REB, ${box.ast || 0} AST${box.shootSplit ? ' (' + box.shootSplit + ')' : ''}`
             };
             state.liveTracking.props[b.id] = updatedEntry;
@@ -13632,7 +13667,7 @@ updateBetSlipCartWidget();
               date: '2026-11-05',
               category: 'STRAIGHT',
               player: `${p.player} (${p.team}) [AUTO-VOID: OUT]`,
-              prop: `${p.side} ${p.line} ${p.stat} → Swapped to ${pv.pivotPlayer}`,
+              prop: `${p.side} ${p.line} ${window.formatStatLabel(p.stat)} → Swapped to ${pv.pivotPlayer}`,
               odds: formatOdds(p.baseOdds),
               clv: 'VOID / INJURY',
               prob: `${p.trueProb.toFixed(1)}%`,
@@ -13698,7 +13733,7 @@ updateBetSlipCartWidget();
         if ((outMap['chet holmgren'] || outMap['jalen williams']) && (p.player.includes('Gilgeous') || p.player.includes('Hartenstein')) && !p.okcBoostApplied) {
           logs.push({
             type: 'BOOST',
-            text: `📈 OKC INJURY VACUUM (OKC @ POR): Chet Holmgren & Jalen Williams confirmed OUT → Verified ${p.player} (${p.stat}) volume monopoly.`
+            text: `📈 OKC INJURY VACUUM (OKC @ POR): Chet Holmgren & Jalen Williams confirmed OUT → Verified ${p.player} (${window.formatStatLabel(p.stat)}) volume monopoly.`
           });
           p = { ...p, okcBoostApplied: true };
         }
@@ -14193,11 +14228,11 @@ updateBetSlipCartWidget();
       let actionType = 'HOLD_TICKET';
       let actionBadge = '⏳ HOLD PRE-GAME TICKET';
       let actionColor = 'bg-slate-800 text-slate-300 border-slate-700';
-      let liveBetSpec = `${p.side} ${liveBookLine} ${p.stat}`;
+      let liveBetSpec = `${p.side} ${liveBookLine} ${window.formatStatLabel(p.stat)}`;
       let liveOdds = -112;
       let liveEdgePct = 4.2;
       let liveUnits = 0.50;
-      let strategyNote = `Tracking on schedule (${current}/${line} ${p.stat} in ${paceMetrics.mins.toFixed(1)} MIN). Hold original pre-game position.`;
+      let strategyNote = `Tracking on schedule (${current}/${line} ${window.formatStatLabel(p.stat)} in ${paceMetrics.mins.toFixed(1)} MIN). Hold original pre-game position.`;
 
       if (isPre) {
         // Assign distinct pre-planned live betting blueprints for tonight's Tuesday Nov. 10 games so all 4 Graphic Boxes & Filters work in Pre-Game mode too!
@@ -14212,7 +14247,7 @@ updateBetSlipCartWidget();
           actionType = 'LIVE_HEDGE';
           actionBadge = '🛡️ PRE-PLANNED 4Q BLOWOUT / B2B HEDGE WATCH';
           actionColor = 'bg-rose-500/20 text-rose-200 border-rose-400/50';
-          liveBetSpec = p.side === 'UNDER' ? `PRE-TIP UNDER ${line} ${p.stat}` : `LIVE UNDER ${+(line + 1.5).toFixed(1)} ${p.stat} (If 3Q Margin ≥16)`;
+          liveBetSpec = p.side === 'UNDER' ? `PRE-TIP UNDER ${line} ${window.formatStatLabel(p.stat)}` : `LIVE UNDER ${+(line + 1.5).toFixed(1)} ${window.formatStatLabel(p.stat)} (If 3Q Margin ≥16)`;
           liveOdds = -112;
           liveEdgePct = 7.4;
           liveUnits = 0.50;
@@ -14221,16 +14256,16 @@ updateBetSlipCartWidget();
           actionType = 'LIVE_MIDDLE';
           actionBadge = '🎯 2-WAY LIVE MIDDLE TARGET ARMED';
           actionColor = 'bg-purple-500/20 text-purple-200 border-purple-400/50';
-          liveBetSpec = `TARGET LIVE UNDER ${middleTriggerLine} ${p.stat} (On Hot 1H Surge)`;
+          liveBetSpec = `TARGET LIVE UNDER ${middleTriggerLine} ${window.formatStatLabel(p.stat)} (On Hot 1H Surge)`;
           liveOdds = -110;
           liveEdgePct = 9.2;
           liveUnits = 0.60;
-          strategyNote = `Wed Nov 18 Live Blueprint (${p.matchup.split('•')[0].trim()}): Pre-game Over ${line} ${p.stat} armed (Half Target: ${halfTarget}). If 1H usage surge pushes live line to ${middleTriggerLine}+, fire Live Under ${middleTriggerLine} for a 3-point Two-Way Middle!`;
+          strategyNote = `Wed Nov 18 Live Blueprint (${p.matchup.split('•')[0].trim()}): Pre-game Over ${line} ${window.formatStatLabel(p.stat)} armed (Half Target: ${halfTarget}). If 1H usage surge pushes live line to ${middleTriggerLine}+, fire Live Under ${middleTriggerLine} for a 3-point Two-Way Middle!`;
         } else {
           actionType = 'LIVE_DOUBLE';
           actionBadge = '🔥 LIVE BUY-LOW / DOUBLE-DOWN TRIGGER ARMED';
           actionColor = 'bg-cyan-500/20 text-cyan-200 border-cyan-400/50';
-          liveBetSpec = `LIVE ${p.side} ${buyLowLine} ${p.stat} (Q1 Buy-Low Trigger)`;
+          liveBetSpec = `LIVE ${p.side} ${buyLowLine} ${window.formatStatLabel(p.stat)} (Q1 Buy-Low Trigger)`;
           liveOdds = -112;
           liveEdgePct = 8.6;
           liveUnits = 0.75;
@@ -14241,11 +14276,11 @@ updateBetSlipCartWidget();
         actionType = won ? 'GRADED_WIN' : 'GRADED_LOSS';
         actionBadge = won ? '🏆 GRADED WINNER' : '❌ GRADED LOSS';
         actionColor = won ? 'bg-emerald-400 text-slate-950 font-black' : 'bg-rose-500/20 text-rose-300 border-rose-500/40';
-        liveBetSpec = `FINAL: ${current} ${p.stat} (Line ${line})`;
+        liveBetSpec = `FINAL: ${current} ${window.formatStatLabel(p.stat)} (Line ${line})`;
         liveOdds = -110;
         liveEdgePct = 0.0;
         liveUnits = 0.0;
-        strategyNote = `Game completed. Final box-score stat: ${current} ${p.stat} in ${paceMetrics.mins.toFixed(1)} MIN.`;
+        strategyNote = `Game completed. Final box-score stat: ${current} ${window.formatStatLabel(p.stat)} in ${paceMetrics.mins.toFixed(1)} MIN.`;
       } else if (p.side === 'OVER' && (liveBookLine - line) >= 2.5 && paceDelta >= 2.0) {
         // TWO-WAY MIDDLE WINDOW! Pre-game Over is way ahead, Live Book Line has inflated by 2.5+ points
         const middleLow = Math.floor(line) + 1;
@@ -14253,36 +14288,36 @@ updateBetSlipCartWidget();
         actionType = 'LIVE_MIDDLE';
         actionBadge = `🎯 ${+(liveBookLine - line).toFixed(1)}-PT LIVE MIDDLE WINDOW`;
         actionColor = 'bg-purple-500/25 text-purple-200 border-purple-400/60 shadow-sm';
-        liveBetSpec = `LIVE UNDER ${liveBookLine} ${p.stat}`;
+        liveBetSpec = `LIVE UNDER ${liveBookLine} ${window.formatStatLabel(p.stat)}`;
         liveOdds = -110;
         liveEdgePct = 9.4;
         liveUnits = 0.60;
-        strategyNote = `Pre-game Over ${line} is way ahead (${current} in ${paceMetrics.mins.toFixed(1)}m). Betting Live UNDER ${liveBookLine} (-110) creates a Two-Way Middle (${middleLow}–${Math.max(middleLow, middleHigh)} ${p.stat} wins BOTH bets, worst-case 1-1 push)!`;
+        strategyNote = `Pre-game Over ${line} is way ahead (${current} in ${paceMetrics.mins.toFixed(1)}m). Betting Live UNDER ${liveBookLine} (-110) creates a Two-Way Middle (${middleLow}–${Math.max(middleLow, middleHigh)} ${window.formatStatLabel(p.stat)} wins BOTH bets, worst-case 1-1 push)!`;
       } else if ((fouls >= 3 && paceMetrics.mins < 26) || paceMetrics.status === 'PACE_DANGER' || paceMetrics.status === 'PROJECTED_MISS' || String(p.id) === 'b1' || String(p.id) === 'b2') {
         // LIVE HEDGE / BLOWOUT OR FOUL PROTECTION
         const hedgeSide = p.side === 'OVER' ? 'UNDER' : 'OVER';
         actionType = 'LIVE_HEDGE';
         actionBadge = '🛡️ LIVE HEDGE / PROTECT';
         actionColor = 'bg-rose-500/25 text-rose-200 border-rose-400/60';
-        liveBetSpec = `LIVE ${hedgeSide} ${liveBookLine} ${p.stat}`;
+        liveBetSpec = `LIVE ${hedgeSide} ${liveBookLine} ${window.formatStatLabel(p.stat)}`;
         liveOdds = -115;
         liveEdgePct = 6.8;
         liveUnits = 0.45;
         strategyNote = fouls >= 3
           ? `Early Whistle Alert (${fouls} PF in ${paceMetrics.mins.toFixed(1)}m trims ~3.5 rotation mins). Hedge 0.45u on Live ${hedgeSide} ${liveBookLine} to protect 78% of stake.`
-          : `4Q Blowout / Pace Sweat Alert (${current}/${line} ${p.stat}). Live ${hedgeSide} ${liveBookLine} (-115) locks in downside protection if starters sit early.`;
+          : `4Q Blowout / Pace Sweat Alert (${current}/${line} ${window.formatStatLabel(p.stat)}). Live ${hedgeSide} ${liveBookLine} (-115) locks in downside protection if starters sit early.`;
       } else if (modelVsLiveBookDiff >= 1.2 || paceDelta >= 0.8 || p.side === 'UNDER') {
         // LIVE DOUBLE-DOWN (+EV IN-GAME ENTRY)
         actionType = 'LIVE_DOUBLE';
         actionBadge = '🔥 LIVE DOUBLE-DOWN (+EV)';
         actionColor = 'bg-cyan-500/25 text-cyan-200 border-cyan-400/60 shadow-sm';
-        liveBetSpec = `LIVE ${p.side} ${liveBookLine} ${p.stat}`;
+        liveBetSpec = `LIVE ${p.side} ${liveBookLine} ${window.formatStatLabel(p.stat)}`;
         liveOdds = -112;
         liveEdgePct = +(Math.max(6.4, Math.min(13.8, Math.abs(modelVsLiveBookDiff) * 3.6 + 4.2))).toFixed(1);
         liveUnits = 0.75;
         strategyNote = p.side === 'UNDER'
-          ? `Pace suppression confirmed (${current}/${line} ${p.stat} through ${paceMetrics.mins.toFixed(1)}m; RoG proj ${projFinal}). Live UNDER ${liveBookLine} carries +${liveEdgePct}% EV.`
-          : `Elite court time & usage surge (${current} ${p.stat} in ${paceMetrics.mins.toFixed(1)}m; RoG proj ${projFinal} vs Live Line ${liveBookLine}). High-value Live ${p.side} entry!`;
+          ? `Pace suppression confirmed (${current}/${line} ${window.formatStatLabel(p.stat)} through ${paceMetrics.mins.toFixed(1)}m; RoG proj ${projFinal}). Live UNDER ${liveBookLine} carries +${liveEdgePct}% EV.`
+          : `Elite court time & usage surge (${current} ${window.formatStatLabel(p.stat)} in ${paceMetrics.mins.toFixed(1)}m; RoG proj ${projFinal} vs Live Line ${liveBookLine}). High-value Live ${p.side} entry!`;
       }
 
       return {
@@ -14502,7 +14537,7 @@ updateBetSlipCartWidget();
                 return `
                   <div class="rounded-xl bg-slate-950/90 border border-white/10 px-2.5 py-2 space-y-1">
                     <div class="flex items-center justify-between text-[10px] font-mono-code">
-                      <span class="text-slate-300 font-bold">📡 Pace Track: <strong class="text-white">${curVal}</strong> / ${lineVal} ${item.stat}</span>
+                      <span class="text-slate-300 font-bold">📡 Pace Track: <strong class="text-white">${curVal}</strong> / ${lineVal} ${window.formatStatLabel(item.stat)}</span>
                       <span class="font-extrabold ${isGood ? 'text-emerald-400' : 'text-amber-300'}">Proj ${projVal} (${pace.liveProb.toFixed(0)}%)</span>
                     </div>
                     <div class="og-pace-track">
@@ -14548,7 +14583,7 @@ updateBetSlipCartWidget();
                   </div>
                   <div class="text-right shrink-0">
                     <div class="text-[10px] uppercase font-mono-code text-slate-400">Pre-Game Line</div>
-                    <div class="text-sm font-black text-emerald-300 font-mono-code">${item.side} ${item.line} ${item.stat}</div>
+                    <div class="text-sm font-black text-emerald-300 font-mono-code">${item.side} ${item.line} ${window.formatStatLabel(item.stat)}</div>
                   </div>
                 </div>
               </div>
@@ -14557,7 +14592,7 @@ updateBetSlipCartWidget();
               <div class="rounded-xl bg-slate-950/90 border border-white/10 p-3 space-y-2">
                 <div class="flex items-center justify-between text-xs font-mono-code">
                   <span class="text-slate-300">
-                    Actual: <strong class="text-white text-sm">${pace.current}</strong> / ${item.line} ${item.stat}
+                    Actual: <strong class="text-white text-sm">${pace.current}</strong> / ${item.line} ${window.formatStatLabel(item.stat)}
                     <span class="text-[11px] ${pace.paceDelta >= 0 ? 'text-emerald-400' : 'text-amber-300'} ml-1">(${pace.paceDelta >= 0 ? '+' : ''}${pace.paceDelta} vs Req Pace ${pace.expectedPace})</span>
                   </span>
                   <span class="text-cyan-300 font-extrabold">
@@ -14582,7 +14617,7 @@ updateBetSlipCartWidget();
                       ? `Checkpoints: Q1 ${pace.q1Checkpoint} • Half ${pace.halfCheckpoint} • 3Q ${pace.q3Checkpoint}`
                       : (pace.neededToCash <= 0
                           ? '🏆 TARGET LINE CLEARED ✅'
-                          : `Needs ${pace.neededToCash} more ${item.stat} in ${pace.remMins.toFixed(1)}m`)}
+                          : `Needs ${pace.neededToCash} more ${window.formatStatLabel(item.stat)} in ${pace.remMins.toFixed(1)}m`)}
                   </span>
                 </div>
                 <div class="flex items-center justify-between pt-0.5 text-[11px]">
@@ -15047,7 +15082,7 @@ updateBetSlipCartWidget();
       const goblinDemonTag = play.goblinDemonTag || ('Standard Square (' + (play.ppOdds || '-119') + ' Implied)');
       const bestApp = play.bestApp || 'PrizePicks';
       const rebootPushTag = play.rebootPushTag || '🛡️ Injury Reboot Protected • Half-Pt Push-Safe';
-      const ifBumpedNote = play.ifBumpedNote || ('Playable up to ' + (direction === 'MORE' ? +(dfsLine + 0.5).toFixed(1) : Math.max(0.5, +(dfsLine - 0.5).toFixed(1))) + ' ' + (play.stat || '') + '; pivot if bumped further.');
+      const ifBumpedNote = window.cleanStatText(play.ifBumpedNote || ('Playable up to ' + (direction === 'MORE' ? +(dfsLine + 0.5).toFixed(1) : Math.max(0.5, +(dfsLine - 0.5).toFixed(1))) + ' ' + window.formatStatLabel(play.stat || '') + '; pivot if bumped further.'));
 
       const bump = Number(window.dfsHubState.lineBumps[play.id] || 0);
       const currentLine = +(dfsLine + bump).toFixed(1);
@@ -15504,7 +15539,7 @@ updateBetSlipCartWidget();
             <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-white">
               <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">${p.adjScore}</span>
               <span>${p.player} (${p.team})</span>
-              <span class="${dirColor} font-black">${p.direction} ${p.currentLine} ${p.stat}</span>
+              <span class="${dirColor} font-black">${p.direction} ${p.currentLine} ${window.formatStatLabel(p.stat)}</span>
               <button type="button" onclick="window.toggleDfsPickInSlip('${p.id}')" class="ml-1 text-slate-400 hover:text-rose-400 cursor-pointer" title="Remove from slip">✕</button>
             </div>
           `;
@@ -15522,7 +15557,7 @@ updateBetSlipCartWidget();
         .map(p => window.getDfsAdjustedPlay(p));
 
       const lines = activePlays.map((p, idx) =>
-        `${idx + 1}. ${p.player} (${p.team}) ${p.direction} ${p.currentLine} ${p.stat} [${p.adjScore}/100 • ${'⭐'.repeat(p.adjStars)} • ${p.adjWinProb}% Win]`
+        `${idx + 1}. ${p.player} (${p.team}) ${p.direction} ${p.currentLine} ${window.formatStatLabel(p.stat)} [${p.adjScore}/100 • ${'⭐'.repeat(p.adjStars)} • ${p.adjWinProb}% Win]`
       );
       const text = `💎 SHARPSLATE™ v10.7 DFS PICK'EM SLIP (${cfg.label.split('(')[0].trim()} — ${cfg.topMult}x)\n` +
         lines.join('\n') +
@@ -15650,7 +15685,7 @@ updateBetSlipCartWidget();
                   <div class="text-[9px] font-bold uppercase text-slate-400">DFS Pick'em Line</div>
                   <div class="mt-0.5 flex items-center gap-1.5">
                     <span class="px-1.5 py-0.5 rounded text-[10px] font-black border ${dirBadge}">${p.direction === 'MORE' ? '⬆️ MORE' : '⬇️ LESS'}</span>
-                    <span class="text-sm font-black text-white font-mono">${p.currentLine} ${p.stat}</span>
+                    <span class="text-sm font-black text-white font-mono">${p.currentLine} ${window.formatStatLabel(p.stat)}</span>
                   </div>
                 </div>
                 <div>
@@ -15659,7 +15694,7 @@ updateBetSlipCartWidget();
                 </div>
                 <div>
                   <div class="text-[9px] font-bold uppercase text-slate-400">5-Lens Proj • Win %</div>
-                  <div class="text-xs font-extrabold text-emerald-300 font-mono mt-1">${p.projection} ${p.stat} <span class="text-cyan-300">(${p.adjWinProb}%)</span></div>
+                  <div class="text-xs font-extrabold text-emerald-300 font-mono mt-1">${p.projection} ${window.formatStatLabel(p.stat)} <span class="text-cyan-300">(${p.adjWinProb}%)</span></div>
                 </div>
               </div>
 
@@ -15673,7 +15708,7 @@ updateBetSlipCartWidget();
                   <div class="rounded-xl bg-slate-950/85 border border-cyan-500/25 px-2.5 py-2 mb-2.5 space-y-1">
                     <div class="flex items-center justify-between text-[10px] font-mono-code">
                       <span class="text-cyan-300 font-extrabold">⚡ Value Gap Meter</span>
-                      <span class="text-emerald-300 font-extrabold">${gap >= 0 ? '+' : ''}${gap} ${p.stat} Discrepancy (${p.adjWinProb}% Win)</span>
+                      <span class="text-emerald-300 font-extrabold">${gap >= 0 ? '+' : ''}${gap} ${window.formatStatLabel(p.stat)} Discrepancy (${p.adjWinProb}% Win)</span>
                     </div>
                     <div class="og-vgap-track">
                       <div style="position:absolute;left:0;top:0;bottom:0;width:${fillPct}%;background:linear-gradient(90deg,#06b6d4,#34d399);box-shadow:0 0 10px rgba(6,182,212,0.65);border-radius:999px;"></div>
@@ -16018,7 +16053,7 @@ updateBetSlipCartWidget();
           const lineReadout = card.querySelector(`[data-card-line-readout="${pid}"]`);
           if (lineReadout) {
             lineReadout.className = `text-base font-extrabold ${rt.status === 'PASS' ? 'line-through text-rose-300' : 'text-white'} font-mono-code`;
-            lineReadout.textContent = `${p.line} ${p.stat}`;
+            lineReadout.textContent = `${p.line} ${window.formatStatLabel(p.stat)}`;
           }
           const statusPill = card.querySelector(`[data-card-status-pill="${pid}"]`);
           if (statusPill) {
@@ -16828,9 +16863,9 @@ updateBetSlipCartWidget();
           const book = state.selectedBook || 'DraftKings';
           const url = getSportsbookDeepLink(book);
           const items = [];
-          (state.props || []).forEach(p => { if (isBetStarred(p.id)) items.push(`• ${p.player} (${p.team}) ${p.side} ${p.line} ${p.stat}`); });
-          (state.bubbleWatchlist || []).forEach(b => { if (isBetStarred(b.id)) items.push(`• ${b.player} (${b.team}) ${b.side} ${b.line} ${b.stat}`); });
-          (state.spotPlays || []).forEach(sp => { if (isBetStarred(sp.id)) items.push(`• ${sp.player} (${sp.team}) ${sp.side} ${sp.line} ${sp.stat}`); });
+          (state.props || []).forEach(p => { if (isBetStarred(p.id)) items.push(`• ${p.player} (${p.team}) ${p.side} ${p.line} ${window.formatStatLabel(p.stat)}`); });
+          (state.bubbleWatchlist || []).forEach(b => { if (isBetStarred(b.id)) items.push(`• ${b.player} (${b.team}) ${b.side} ${b.line} ${window.formatStatLabel(b.stat)}`); });
+          (state.spotPlays || []).forEach(sp => { if (isBetStarred(sp.id)) items.push(`• ${sp.player} (${sp.team}) ${sp.side} ${sp.line} ${window.formatStatLabel(sp.stat)}`); });
           copyTextToClipboard(items.join(' | '), `📲 Copied your ${items.length} bets & opening ${book}!`);
           if (e.target.closest('a[href]')) { e.target.closest('a[href]').href = url; } else { openSportsbookUrl(url, book); }
           return;
@@ -16970,7 +17005,7 @@ updateBetSlipCartWidget();
           const url = getSportsbookDeepLink(book);
           if (p) {
             const odds = getBookAdjustedOdds(p.baseOdds || p.odds || -110, book);
-            const slipLine = `${p.player} (${p.team}) ${p.side} ${p.line} ${p.stat} (${formatOdds(odds)} on ${book})`;
+            const slipLine = `${p.player} (${p.team}) ${p.side} ${p.line} ${window.formatStatLabel(p.stat)} (${formatOdds(odds)} on ${book})`;
             copyTextToClipboard(slipLine, `📲 Copied "${slipLine}" & opening ${book}!`);
           }
           if (e.target.closest('a[href]')) { e.target.closest('a[href]').href = url; } else { openSportsbookUrl(url, book); }
@@ -17004,7 +17039,7 @@ updateBetSlipCartWidget();
           const myProps = allPropsPool.filter(p => !!trackedMap[p.id]);
           const lines = [
             `★ MY ${state.saasConfig.brandName.toUpperCase()} SLIP (${book}):`,
-            ...myProps.map(p => `• ${p.player} (${p.team}) ${p.side} ${p.line} ${p.stat} (${formatOdds(getBookAdjustedOdds(p.baseOdds || p.odds || -110, book))})`)
+            ...myProps.map(p => `• ${p.player} (${p.team}) ${p.side} ${p.line} ${window.formatStatLabel(p.stat)} (${formatOdds(getBookAdjustedOdds(p.baseOdds || p.odds || -110, book))})`)
           ];
           copyTextToClipboard(lines.join(' | '), `📲 Copied your ${myProps.length} tracked picks & opening ${book}!`);
           if (e.target.closest('a[href]')) { e.target.closest('a[href]').href = url; } else { openSportsbookUrl(url, book); }
@@ -17469,7 +17504,7 @@ updateBetSlipCartWidget();
           ctx.fillRect(92, 505, W - 184, 110);
           ctx.fillStyle = '#030a07';
           ctx.font = '900 54px JetBrains Mono, monospace';
-          const pillText = `${p.side} ${p.line} ${p.stat} (${formatOdds(adjOdds)})`;
+          const pillText = `${p.side} ${p.line} ${window.formatStatLabel(p.stat)} (${formatOdds(adjOdds)})`;
           ctx.fillText(pillText.slice(0, 28), 118, 579);
 
           const rows = [
@@ -17586,7 +17621,7 @@ updateBetSlipCartWidget();
         const combProb = (document.getElementById('altCombinedTrueProb')?.textContent || '62.8%');
         const text = [
           `🚨 ${state.saasConfig.brandName} SYNDICATE SLIP (${state.selectedBook}) 🚨`,
-          ...state.props.slice(0, 4).map(p => `✅ ${p.player} ${p.side} ${p.line} ${p.stat} (EPM +${p.epmDelta.toFixed(1)}Δ | ${p.trueProb.toFixed(1)}% Win)`),
+          ...state.props.slice(0, 4).map(p => `✅ ${p.player} ${p.side} ${p.line} ${window.formatStatLabel(p.stat)} (EPM +${p.epmDelta.toFixed(1)}Δ | ${p.trueProb.toFixed(1)}% Win)`),
           `🎯 Combined Odds: ${combOdds} | 10k Monte Carlo Cover: ${combProb}`,
           `🔒 Safe Bet Cap Sized`
         ].join('\n');
@@ -18266,7 +18301,7 @@ updateBetSlipCartWidget();
           `📊 Cumulative Verified Bankroll: +92.57u (+$8,524 @ $100/u) • ⭐ Pick of the Day: 16-2 (88.9% • +17.19u) | Tue Recap (+1.13u): Both 4-Leg SGPs Swept 8/8 ✅, Grimes 10 3PM (+105 & +215) ✅!`,
           '',
           '🎯 TOP 5-LENS v11.2 OFFICIAL PICKS (FRI NOV 20):',
-          ...state.props.map((p, idx) => `${idx + 1}. ${p.player} (${p.team}) — ${p.side} ${p.line} ${p.stat} (${formatOdds(getBookAdjustedOdds(p.baseOdds, state.selectedBook))}) | True: ${p.trueProb}% | ${p.units.toFixed(2)}u`),
+          ...state.props.map((p, idx) => `${idx + 1}. ${p.player} (${p.team}) — ${p.side} ${p.line} ${window.formatStatLabel(p.stat)} (${formatOdds(getBookAdjustedOdds(p.baseOdds, state.selectedBook))}) | True: ${p.trueProb}% | ${p.units.toFixed(2)}u`),
           '',
           `🛡️ HYBRID CUSHION™ SGP #1 (+114): Maxey 27+ P+A / Jokić 37+ PRA / Mitchell 26+ P+A / SGA 31+ P+A`,
           `💎 FLOOR DOUBLE™ SGP #2 (+115): Wagner 27+ PRA / Zion 24+ P+R / Booker 26+ P+A / Jalen Johnson 26+ PRA`,
@@ -19082,7 +19117,7 @@ updateBetSlipCartWidget();
       }
     };
     window.copyClvReceiptPack = function() {
-      const lines = (state.props || []).slice(0, 4).map(p => `• ${p.player} (${p.team}) ${p.side} ${p.line} ${p.stat} (${p.baseOdds > 0 ? '+'+p.baseOdds : p.baseOdds}) | ${p.units}u | ${p.trueProb}% True Win`);
+      const lines = (state.props || []).slice(0, 4).map(p => `• ${p.player} (${p.team}) ${p.side} ${p.line} ${window.formatStatLabel(p.stat)} (${p.baseOdds > 0 ? '+'+p.baseOdds : p.baseOdds}) | ${p.units}u | ${p.trueProb}% True Win`);
       const txt = `⚡ SHARPSLATE PULSE 3 LOCK (${CURRENT_SLATE_DATE})\n` + lines.join('\n') + `\n\nVerified Live Ledger & Free POTD -> https://alphaprop-pro.pages.dev`;
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
       if (typeof showToast === 'function') showToast('📋 SharpSlate CLV Receipt copied to clipboard!', 'emerald');
@@ -19677,7 +19712,7 @@ updateBetSlipCartWidget();
           ic.className = isNfl ? 'fa-solid fa-football text-amber-400' : 'fa-solid fa-basketball text-emerald-400';
         });
         document.querySelectorAll('[data-mobile-tab="board"] span').forEach(sp => {
-          sp.textContent = isNfl ? '🏈 VIP Picks' : '🏀 VIP Picks';
+          sp.textContent = (sp.closest && sp.closest('.mobile-nav-btn')) ? 'VIP Picks' : (isNfl ? '🏈 VIP Picks' : '🏀 VIP Picks');
         });
         CURRENT_SLATE_DATE = pack.slateDate;
         NOV5_CSV_SAMPLE = pack.NOV5_CSV_SAMPLE;
@@ -20829,7 +20864,7 @@ updateBetSlipCartWidget();
         const vipRows = props.map(p => `
           <div class="rounded-xl bg-slate-900/90 border border-emerald-500/25 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div>
-              <div class="font-extrabold text-white">${p.player} <span class="text-emerald-300">${p.side} ${p.line} ${p.stat}</span> <span class="font-mono-code text-slate-400">(${p.baseOdds > 0 ? '+' + p.baseOdds : p.baseOdds})</span></div>
+              <div class="font-extrabold text-white">${p.player} <span class="text-emerald-300">${p.side} ${p.line} ${window.formatStatLabel(p.stat)}</span> <span class="font-mono-code text-slate-400">(${p.baseOdds > 0 ? '+' + p.baseOdds : p.baseOdds})</span></div>
               <div class="text-[11px] text-slate-400 mt-0.5">${p.matchup || ''} • ${p.preTipNote || p.epmSummary || ''}</div>
             </div>
             <div class="flex items-center gap-2 font-mono-code">
@@ -20840,7 +20875,7 @@ updateBetSlipCartWidget();
 
         const bubbleRows = bubble.map(b => `
           <div class="rounded-xl bg-slate-900/60 border border-white/10 p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="text-slate-200 font-bold">${b.player} <span class="text-slate-400">${b.side} ${b.line} ${b.stat} (${b.odds})</span></span>
+            <span class="text-slate-200 font-bold">${b.player} <span class="text-slate-400">${b.side} ${b.line} ${window.formatStatLabel(b.stat)} (${b.odds})</span></span>
             <span class="text-[11px] font-mono-code text-amber-300">${b.missReasonBadge || '0.00u Hold'}</span>
           </div>`).join('');
 
@@ -20858,7 +20893,7 @@ updateBetSlipCartWidget();
       window.copyTodayBriefText = function() {
         const sport = (typeof state !== 'undefined' && state.activeSport) ? state.activeSport : 'NBA';
         const props = (typeof state !== 'undefined' && Array.isArray(state.props)) ? state.props : [];
-        const lines = [`SharpSlate ${sport} Brief (${CURRENT_SLATE_DATE})`, ...props.map(p => `- ${p.player} ${p.side} ${p.line} ${p.stat} (${p.baseOdds > 0 ? '+' + p.baseOdds : p.baseOdds}) | ${p.units}u | ${p.trueProb}% Win`)];
+        const lines = [`SharpSlate ${sport} Brief (${CURRENT_SLATE_DATE})`, ...props.map(p => `- ${p.player} ${p.side} ${p.line} ${window.formatStatLabel(p.stat)} (${p.baseOdds > 0 ? '+' + p.baseOdds : p.baseOdds}) | ${p.units}u | ${p.trueProb}% Win`)];
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lines.join('\n'));
         if (typeof showToast === 'function') showToast("📋 Today's Brief copied to clipboard!", 'emerald');
       };
