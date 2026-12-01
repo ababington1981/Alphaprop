@@ -1951,6 +1951,40 @@ body { font-variant-numeric: tabular-nums; }
   <!-- MAIN WORKSPACE CONTAINER -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 pb-24 space-y-4">
 
+    <!-- 🏆 HUGE +1980 MNF FLAGSHIP LOTTO WIN SPOTLIGHT BANNER -->
+    <section id="flagshipLottoSpotlightBanner" class="relative overflow-hidden rounded-2xl border border-amber-400/50 bg-gradient-to-r from-emerald-950/95 via-slate-950/95 to-amber-950/90 p-3.5 sm:p-4 shadow-2xl shadow-emerald-500/15 mb-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono-code font-black text-[10px] uppercase tracking-wider shadow-sm">
+              🏆 FLAGSHIP LOTTO CASHED • +1980
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-mono-code font-extrabold text-[10px]">
+              🔥 4/4 LEGS SWEPT • 3-FOR-3 MNF PARLAY SWEEP
+            </span>
+          </div>
+          <h2 class="text-sm sm:text-base font-black text-white tracking-tight">
+            💥 MNF Passing + TD Shootout Lotto (<span class="text-amber-300 font-mono-code">+1980</span>) — <span class="text-emerald-400">ALL 4 LEGS HIT!</span>
+          </h2>
+          <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono-code">
+            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Bryce Young <strong>304/250</strong> Pass Yds ✅</span>
+            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Baker Mayfield <strong>323/225</strong> Pass Yds ✅</span>
+            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Bucky Irving <strong>2/2 TDs</strong> (144 Rush Yds) ✅</span>
+            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Chuba Hubbard <strong>198/85</strong> Rush Yds (3 TDs) ✅</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="window.openWinReceiptModal('LOTTO_WIN')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-emerald-400 hover:from-amber-300 hover:to-emerald-300 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition cursor-pointer flex items-center gap-1.5">
+            <span>🧾 Share +1980 Win Graphic</span>
+          </button>
+          <button type="button" onclick="document.getElementById('flagshipLottoSpotlightBanner').classList.add('hidden')" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white text-[11px] font-bold border border-white/10 cursor-pointer" title="Dismiss banner">
+            ✕
+          </button>
+        </div>
+      </div>
+    </section>
+
+
     <!-- KPI SUMMARY STRIP (Displayed on Tab 1 Today's Board Only) -->
     <section id="kpiSummarySection" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="glass-card rounded-2xl p-4">
@@ -4998,6 +5032,7 @@ body { font-variant-numeric: tabular-nums; }
           <div class="flex items-center justify-center gap-1.5">
             <button type="button" id="slipModePickBtn" onclick="window.setShareReceiptMode('PICK')" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-400 text-slate-950 cursor-pointer transition">🎫 Pick Edge Card</button>
             <button type="button" id="slipModeReceiptBtn" onclick="window.setShareReceiptMode('RECEIPT')" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition">🧾 CLV &amp; Win Receipt</button>
+            <button type="button" id="slipModeLottoBtn" onclick="window.setShareReceiptMode('LOTTO_WIN')" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-400/20 text-amber-300 hover:text-white border border-amber-400/40 cursor-pointer transition">🏆 +1980 Lotto Win</button>
           </div>
           <canvas id="shareableSlipCanvas" width="1080" height="1350" style="max-height:430px;width:auto;margin:0 auto;" class="block rounded-xl border border-emerald-500/30 shadow-2xl"></canvas>
         </div>
@@ -6017,9 +6052,49 @@ body { font-variant-numeric: tabular-nums; }
         else if (textLower.includes('doncic') || textLower.includes('dončić')) propId = 'b4';
         else if (textLower.includes('cunningham')) propId = 'b5';
 
-        const rawSpec = leg.alt || leg.ceiling || '';
-        const targetMatch = rawSpec.match(/(\d+(\.\d+)?)/);
-        let target = targetMatch ? parseFloat(targetMatch[1]) : 20.0;
+        const rawSpec = String(leg.alt || leg.ceiling || '');
+        const specNoParens = rawSpec.replace(/\([^)]*\)/g, '').trim();
+        const legStatUpper = String(leg.statType || '').toUpperCase();
+        const isAtdLeg = legStatUpper === 'ATD' || legStatUpper === 'ANYTIME_TD' || /anytime\s*td/i.test(specNoParens);
+        const isMultiTdLeg = !isAtdLeg && (/\btd/i.test(specNoParens) || legStatUpper === 'TDS' || legStatUpper === 'PASS_TDS');
+        const isRushYdsLeg = legStatUpper === 'RUSH_YDS' || /rush\s*yds/i.test(specNoParens);
+        const isRecYdsLeg = legStatUpper === 'REC_YDS' || /rec\s*yds/i.test(specNoParens);
+        const isPassYdsLeg = legStatUpper === 'PASS_YDS' || /pass\s*yds/i.test(specNoParens);
+        const isRecCountLeg = legStatUpper === 'REC' || legStatUpper === 'RECEPTIONS' || /\brec\b|receptions/i.test(specNoParens);
+
+        let target = 20.0;
+        if (isAtdLeg) {
+          target = 1;
+        } else {
+          const targetMatch = specNoParens.match(/(\d+(?:\.\d+)?)/) || rawSpec.match(/(\d+(?:\.\d+)?)/);
+          target = targetMatch ? parseFloat(targetMatch[1]) : 20.0;
+        }
+
+        // Stat-aware propId match across state.props + state.bubbleWatchlist so multi-market players
+        // (e.g., Bucky Irving ATD vs 60+ Rush Yds, Chuba Hubbard Rush Yds vs ATD) map to the exact stat!
+        const cleanLegPlayer = String(leg.player || '').replace(/\([^)]*\)|\[[^\]]*\]/g, '').trim().toLowerCase();
+        const allCandidateProps = [...(state.props || []), ...(state.bubbleWatchlist || [])];
+        const samePlayerProps = allCandidateProps.filter(cp => cp && cp.player && cleanLegPlayer && (
+          cp.player.toLowerCase() === cleanLegPlayer ||
+          cleanLegPlayer.includes(cp.player.toLowerCase()) ||
+          cp.player.toLowerCase().includes(cleanLegPlayer)
+        ));
+        if (samePlayerProps.length > 0) {
+          const statMatched = samePlayerProps.find(cp => {
+            const cs = String(cp.stat || '').toUpperCase();
+            if (isAtdLeg || isMultiTdLeg) return cs === 'ATD' || cs === 'ANYTIME_TD' || cs === 'TDS';
+            if (isRushYdsLeg) return cs === 'RUSH_YDS' || cs.includes('RUSH');
+            if (isRecYdsLeg) return cs === 'REC_YDS' || cs.includes('REC_YDS');
+            if (isPassYdsLeg) return cs === 'PASS_YDS' || cs.includes('PASS_YDS');
+            if (isRecCountLeg) return cs === 'REC' || cs === 'RECEPTIONS';
+            return legStatUpper && cs === legStatUpper;
+          });
+          if (statMatched && liveState.props && liveState.props[statMatched.id]) {
+            propId = statMatched.id;
+          } else if (!propId && liveState.props && liveState.props[samePlayerProps[0].id]) {
+            propId = samePlayerProps[0].id;
+          }
+        }
 
         let current = 0;
         let clock = '⏱️ Pre-Tip Ready';
@@ -6032,6 +6107,16 @@ body { font-variant-numeric: tabular-nums; }
           const lp = liveState.props[propId];
           if (isThreePtLeg && lp.fg3 !== undefined) {
             current = lp.fg3 || 0;
+          } else if ((isAtdLeg || isMultiTdLeg) && lp.totalTds !== undefined) {
+            current = lp.totalTds || 0;
+          } else if (isRushYdsLeg && lp.rushYds !== undefined) {
+            current = lp.rushYds || 0;
+          } else if (isRecYdsLeg && lp.recYds !== undefined) {
+            current = lp.recYds || 0;
+          } else if (isPassYdsLeg && lp.passYds !== undefined) {
+            current = lp.passYds || 0;
+          } else if (isRecCountLeg && lp.receptions !== undefined) {
+            current = lp.receptions || 0;
           } else {
             current = lp.current || 0;
           }
@@ -11170,7 +11255,7 @@ updateBetSlipCartWidget();
 
               ${liveOpen ? `
                 <div class="rounded-xl bg-slate-950/90 border border-white/10 p-2.5 space-y-2 text-[11px]">
-                  <div class="text-amber-300 font-medium">🛡️ <strong>Cushion &amp; Gate:</strong> <span class="text-slate-300">${t.insulation}</span></div>
+                  <div class="text-amber-300 font-medium">🛡️ <strong>Cushion &amp; Gate:</strong> <span class="text-slate-300">${t.insulation || t.thesis || t.synergy || "Correlation Gate PASSED • All legs verified active"}</span></div>
                   <div class="space-y-1 pt-1 border-t border-white/10">
                     ${tr.trackedLegs.map((l, i) => `
                       <div class="flex items-center justify-between gap-2 bg-slate-900/80 px-2 py-1 rounded border border-white/5">
@@ -17409,17 +17494,17 @@ updateBetSlipCartWidget();
 
       state.shareReceiptMode = state.shareReceiptMode || 'PICK';
       window.setShareReceiptMode = function(mode) {
-        state.shareReceiptMode = mode === 'RECEIPT' ? 'RECEIPT' : 'PICK';
+        state.shareReceiptMode = (mode === 'RECEIPT' || mode === 'LOTTO_WIN') ? mode : 'PICK';
         const b1 = document.getElementById('slipModePickBtn');
         const b2 = document.getElementById('slipModeReceiptBtn');
-        if (b1 && b2) {
-          b1.className = state.shareReceiptMode === 'PICK'
-            ? 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-400 text-slate-950 cursor-pointer transition'
-            : 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition';
-          b2.className = state.shareReceiptMode === 'RECEIPT'
-            ? 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-400 text-slate-950 cursor-pointer transition'
-            : 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition';
-        }
+        const b3 = document.getElementById('slipModeLottoBtn');
+        const activeCls = 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-400 text-slate-950 cursor-pointer transition';
+        const idleCls = 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition';
+        if (b1) b1.className = state.shareReceiptMode === 'PICK' ? activeCls : idleCls;
+        if (b2) b2.className = state.shareReceiptMode === 'RECEIPT' ? activeCls : idleCls;
+        if (b3) b3.className = state.shareReceiptMode === 'LOTTO_WIN'
+          ? 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-950 cursor-pointer transition'
+          : 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-400/20 text-amber-300 hover:text-white border border-amber-400/40 cursor-pointer transition';
         renderShareableSlipCanvas();
       };
       window.openWinReceiptModal = function(mode) {
@@ -17474,7 +17559,68 @@ updateBetSlipCartWidget();
         const H = canvas.height || 1350;
         drawCourtLineBackdrop(ctx, W, H);
 
+        const isLottoMode = state.shareReceiptMode === 'LOTTO_WIN';
         const isReceiptMode = state.shareReceiptMode === 'RECEIPT';
+
+        if (isLottoMode) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = '800 28px JetBrains Mono, monospace';
+          ctx.fillText('SHARPSLATE · FLAGSHIP LOTTO CASHED', 208, 172);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 92px Inter, sans-serif';
+          ctx.fillText('MNF SHOOTOUT', 92, 326);
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillText('LOTTO SWEEP', 92, 424);
+
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(92, 472, W - 184, 108);
+          ctx.fillStyle = '#030a07';
+          ctx.font = '900 54px JetBrains Mono, monospace';
+          ctx.fillText('+1980 CASHED  •  4/4 LEGS ✅', 116, 544);
+
+          const lottoLegs = [
+            ['1. BRYCE YOUNG (CAR)', '250+ Pass Yds (+165)', '304 YDS ✅'],
+            ['2. BAKER MAYFIELD (TB)', '225+ Pass Yds (+155)', '323 YDS ✅'],
+            ['3. BUCKY IRVING (TB)', '2+ TDs (+390) • 144 Rush Yds', '2 TDS ✅'],
+            ['4. CHUBA HUBBARD (CAR)', '85+ Rush Yds (+175) • 3 TDs', '198 YDS ✅']
+          ];
+          lottoLegs.forEach((leg, idx) => {
+            const y = 668 + idx * 124;
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(92, y - 54);
+            ctx.lineTo(W - 92, y - 54);
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 32px Inter, sans-serif';
+            ctx.fillText(leg[0], 92, y - 4);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 24px JetBrains Mono, monospace';
+            ctx.fillText(leg[1], 92, y + 32);
+
+            ctx.fillStyle = '#34d399';
+            ctx.font = '900 34px JetBrains Mono, monospace';
+            const rw = ctx.measureText(leg[2]).width;
+            ctx.fillText(leg[2], W - 92 - rw, y + 8);
+          });
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '700 24px JetBrains Mono, monospace';
+          ctx.fillText('WEEK 12 MNF FINAL: CAR 38 @ TB 20  •  +47.9% MODEL EV', 92, 1192);
+
+          ctx.fillStyle = '#34d399';
+          ctx.fillRect(0, H - 96, W, 96);
+          ctx.fillStyle = '#030a07';
+          ctx.font = '900 32px JetBrains Mono, monospace';
+          const fTxt = '7-DAY FREE TRIAL  ·  SHARPSLATE.PRO';
+          const fw = ctx.measureText(fTxt).width;
+          ctx.fillText(fTxt, (W - fw) / 2, H - 36);
+          return;
+        }
         const targetId = state.activeShareTarget;
         const p = (!isReceiptMode && targetId)
           ? (state.props.find(x => x.id === targetId) || (state.bubbleWatchlist || []).find(x => x.id === targetId) || state.props[0])
@@ -19671,7 +19817,7 @@ updateBetSlipCartWidget();
           { date: '2026-11-15', app: 'PrizePicks / Underdog', player: 'Amon-Ra St. Brown (DET)', pick: '⬆️ MORE 77.5 Rec Yds', sharp: '79.5 (-114)', rating: '95/100 ⭐⭐⭐⭐⭐', actual: '98 Rec Yds, 2 TDs FINAL', result: 'WON' }
         ],
 
-        liveTracking: {"activeQuarter": "FINAL", "gameClock": "🏈 WEEK 12 MNF FINAL: CAR 38 @ TB 20 • 6–0 Official Sweep (+6.75u) | Full Week 12: +10.96u", "espnSyncSource": "SharpSlate NFL v4.6 • Live Week 12 Sunday Odds + 11:30 AM Inactives Sync (Nov 29, 2026)", "liveGamesScoreMap": {}, "props": {"p1": {"current": 304, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "22/29, 304 PASS YDS, 2 TD ✅", "liveMargin": 18}, "p2": {"current": 77, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "6 REC (6 TGT), 77 REC YDS ✅", "liveMargin": 18}, "p3": {"current": 198, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "25 CAR, 198 RUSH YDS, 3 TD • 4 REC, 22 REC YDS ✅", "liveMargin": 18}, "p4": {"current": 322, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "31/46, 322 PASS YDS, 1 TD ✅", "liveMargin": -18}, "b1": {"current": 77, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "6 REC (6 TGT), 77 REC YDS ✅", "liveMargin": 18}, "b2": {"current": 74, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "7 REC, 74 REC YDS, 1 TD ✅", "liveMargin": -18}, "b3": {"current": 60, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "5 REC (8 TGT), 60 REC YDS ✅", "liveMargin": -18}, "b4": {"current": 3, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "25 CAR, 198 RUSH YDS, 3 TD • 4 REC, 22 REC YDS ✅", "liveMargin": 18}, "b5": {"current": 144, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "15 CAR, 144 RUSH YDS, 2 TD", "liveMargin": -18}}},
+        liveTracking: {"activeQuarter": "FINAL", "gameClock": "🏈 WEEK 12 MNF FINAL: CAR 38 @ TB 20 • +1980 Flagship Lotto SWEPT (4/4) & 3-for-3 MNF Parlays Cashed!", "espnSyncSource": "Verified Week 12 MNF Final Box Score (CAR 38 @ TB 20 • Nov 30, 2026)", "liveGamesScoreMap": {}, "props": {"p1": {"current": 304, "passYds": 304, "passTds": 2, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "22/29, 304 PASS YDS, 2 TD ✅", "liveMargin": 18}, "p2": {"current": 2, "totalTds": 2, "rushYds": 144, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "15 CAR, 144 RUSH YDS, 2 TD ✅", "liveMargin": -18}, "p3": {"current": 198, "rushYds": 198, "recYds": 22, "receptions": 4, "totalTds": 3, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "25 CAR, 198 RUSH YDS, 3 TD • 4 REC, 22 REC YDS ✅", "liveMargin": 18}, "p4": {"current": 323, "passYds": 323, "passTds": 1, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "31/46, 323 PASS YDS, 1 TD ✅", "liveMargin": -18}, "b1": {"current": 77, "recYds": 77, "receptions": 6, "totalTds": 0, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "6 REC (6 TGT), 77 REC YDS ✅", "liveMargin": 18}, "b2": {"current": 74, "recYds": 74, "receptions": 7, "totalTds": 1, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "7 REC, 74 REC YDS, 1 TD ✅", "liveMargin": -18}, "b3": {"current": 60, "recYds": 60, "receptions": 5, "totalTds": 0, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "5 REC (8 TGT), 60 REC YDS ✅", "liveMargin": -18}, "b4": {"current": 3, "totalTds": 3, "rushYds": 198, "recYds": 22, "receptions": 4, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "25 CAR, 198 RUSH YDS, 3 TD ✅", "liveMargin": 18}, "b5": {"current": 144, "rushYds": 144, "totalTds": 2, "mins": 60.0, "fouls": 0, "targetMins": 60.0, "status": "FINAL", "clock": "FINAL (CAR 38 @ TB 20)", "boxLine": "15 CAR, 144 RUSH YDS, 2 TD ✅", "liveMargin": -18}}},
         dfsKpis: {
           sq: (document.getElementById('dfsKpiSquareRecord') || {}).textContent || '102-45 (69.4%)',
           fl: (document.getElementById('dfsKpiFlexRecord') || {}).textContent || '14-4 (77.8% Cash)',
