@@ -3048,7 +3048,17 @@ body { font-variant-numeric: tabular-nums; }
         </div>
       </div>
 
-<div id="vipPropsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <!-- SYNDICATE V3.0 PORTFOLIO CORRELATION & ENGINE STRIP -->
+      <div id="syndicateV3PortfolioStrip" class="glass-card rounded-2xl px-3.5 py-2.5 border border-emerald-500/25 bg-slate-950/85 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-code">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-extrabold">🧠 SYNDICATE v3.0 ENGINE</span>
+          <span class="text-slate-300">55% Market-Mean Pre-Sim • Log-Loss Pruned • Kalman Decay • Coupled 10k Sim</span>
+        </div>
+        <div id="syndicateV3CapReadout" class="flex flex-wrap items-center gap-2 text-[10.5px]"></div>
+      </div>
+
+      <div id="vipPropsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Populated dynamically by JS -->
       </div>
 
@@ -9332,7 +9342,30 @@ updateBetSlipCartWidget();
       }).join('');
     }
 
+    
+    window.renderSyndicateV3PortfolioCaps = function() {
+      const el = document.getElementById('syndicateV3CapReadout');
+      if (!el) return;
+      const props = (state.props || []).filter(p => p.playerStatus !== 'OUT');
+      const byGame = {};
+      let netDir = 0;
+      props.forEach(p => {
+        const u = Number(p.units || 0);
+        const g = String(p.matchup || `${p.team}_${p.opp}`).split('(')[0].trim();
+        byGame[g] = +( (byGame[g] || 0) + u ).toFixed(2);
+        netDir += (String(p.side || 'OVER').toUpperCase() === 'UNDER' ? -u : u);
+      });
+      const maxGameU = Object.values(byGame).length ? Math.max(...Object.values(byGame)) : 0;
+      const gameOk = maxGameU <= 2.5;
+      const dirOk = Math.abs(netDir) <= 4.0;
+      el.innerHTML = `
+        <span class="px-2 py-0.5 rounded-full ${gameOk ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35' : 'bg-amber-500/20 text-amber-300 border-amber-400/45'} border font-bold">Max Game: ${maxGameU.toFixed(1)}u / 2.5u</span>
+        <span class="px-2 py-0.5 rounded-full ${dirOk ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35' : 'bg-amber-500/20 text-amber-300 border-amber-400/45'} border font-bold">Net Dir Bias: ${netDir >= 0 ? '+' : ''}${netDir.toFixed(1)}u / ±4.0u</span>
+      `;
+    };
+
     function renderVipPropsBoard() {
+      if (typeof window.renderSyndicateV3PortfolioCaps === 'function') window.renderSyndicateV3PortfolioCaps();
       if (typeof window.renderOfficialGameLinesSection === 'function') window.renderOfficialGameLinesSection();
       if (typeof syncAllDailyStapleGraphics === 'function') syncAllDailyStapleGraphics();
       if (typeof window.renderDfsPickemHubTab === 'function') window.renderDfsPickemHubTab();

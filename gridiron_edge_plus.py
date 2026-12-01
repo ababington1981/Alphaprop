@@ -3590,6 +3590,170 @@ class NFLCLVAutoCalibrator:
 
 
 
+
+
+# =============================================================================
+# GRIDIRON EDGE+ v4.6 — EMPIRICAL CALIBRATION, TD CONCENTRATION & WET-BALL FIXES
+# Grounded in Week 11-12 & Thanksgiving Day forensic ledger audit (Nov 2026)
+# =============================================================================
+
+class NFLOverconfidenceCalibrator:
+    """
+    Fixes the +13.5% Over probability inflation found in the NFL ledger
+    (NFL Overs: 63.5% predicted vs 50.0% actual, -1.84u; Spreads/Unders: 100%).
+    """
+    @staticmethod
+    def calibrate(raw_prob: float, market_novig_prob: float, side: str = "OVER", market_type: str = "PLAYER_PROP") -> Dict[str, Any]:
+        p_raw = max(0.05, min(0.95, float(raw_prob)))
+        p_mkt = max(0.05, min(0.95, float(market_novig_prob)))
+        mt = market_type.upper()
+        if mt in ("SPREAD", "ML") or side.upper() == "UNDER":
+            temp, w_mkt = 1.15, 0.35
+        elif mt in ("RUSH_YDS", "REC_YDS", "RECEPTIONS", "REC"):
+            temp, w_mkt = 1.22, 0.42
+        else:
+            temp, w_mkt = 1.38, 0.55
+        logit = lambda p: math.log(p / (1.0 - p))
+        inv_logit = lambda x: 1.0 / (1.0 + math.exp(-x))
+        z_cal = (1.0 - w_mkt) * (logit(p_raw) / temp) + w_mkt * logit(p_mkt)
+        p_cal = round(inv_logit(z_cal), 4)
+        return {
+            "raw_prob": round(p_raw, 4),
+            "calibrated_prob": p_cal,
+            "temp": temp,
+            "w_market": w_mkt,
+        }
+
+
+class TDExposureAndParlayConcentrationGuard:
+    """
+    Fixes the Thanksgiving Day TD variance & multi-parlay cascade (-6.64u):
+      1. Hard-caps any straight Anytime TD bet at 1.0u max (never 1.5u).
+      2. Zero Duplicate TD Leg Rule: blocks any player's ATD from appearing in >1 active parlay/SGP.
+      3. Bellcow RZ Cannibalization Penalty: when team RB1 holds >=42% inside-10 touch share
+         (e.g. Jahmyr Gibbs in DET), docks WR1 ATD probability by -5.5% logit shift.
+    """
+    @staticmethod
+    def evaluate_straight_atd(
+        player_name: str,
+        position: str,
+        raw_td_prob: float,
+        requested_units: float = 1.5,
+        team_rb1_inside10_share: float = 0.35,
+    ) -> Dict[str, Any]:
+        p = max(0.05, min(0.90, float(raw_td_prob)))
+        rz_cannibalized = position.upper() in ("WR", "TE") and team_rb1_inside10_share >= 0.42
+        if rz_cannibalized:
+            logit = math.log(p / (1.0 - p)) - 0.24  # ~ -5.5% prob shift near 50%
+            p = 1.0 / (1.0 + math.exp(-logit))
+        capped_units = min(float(requested_units), 1.0)
+        return {
+            "player": player_name,
+            "adj_td_prob": round(p, 4),
+            "recommended_units": round(capped_units * 2.0) / 2.0,
+            "rz_cannibalization_applied": rz_cannibalized,
+            "cap_note": "ATD_HARD_CAP_1_0U" + (" + RB1_RZ_CANNIBALIZATION_TAX" if rz_cannibalized else ""),
+        }
+
+    @staticmethod
+    def audit_parlay_td_duplication(parlay_tickets: List[Dict[str, Any]]) -> Dict[str, Any]:
+        seen: Dict[str, List[str]] = {}
+        violations = []
+        for t in parlay_tickets:
+            tid = t.get("id", "ticket")
+            for leg in t.get("legs", []):
+                if str(leg.get("stat_type", "")).upper() in ("ATD", "ANYTIME_TD", "TD"):
+                    pl = str(leg.get("player", "")).strip()
+                    seen.setdefault(pl, []).append(tid)
+        for pl, tids in seen.items():
+            if len(tids) > 1:
+                violations.append(f"VETO_DUPLICATE_TD_PARLAY_EXPOSURE: {pl} ATD appears in {len(tids)} tickets ({', '.join(tids)})")
+        return {"passed": len(violations) == 0, "violations": violations}
+
+
+class WetBallRainSlippageGuard:
+    """
+    Extends NonLinearWeatherCliffEngine to catch Moderate Rain / Snow at 8-17 mph wind
+    (fixes the KC @ BUF Thanksgiving rain blind spot where Shakir hooked at 3 rec in a 13-10 game).
+    """
+    @staticmethod
+    def evaluate(
+        player_name: str,
+        stat_type: str,
+        base_proj: float,
+        wind_mph: float,
+        precip_type: str = "none",
+        side: str = "OVER",
+        requested_units: float = 1.5,
+    ) -> Dict[str, Any]:
+        wet = precip_type.lower() in ("rain", "moderate_rain", "heavy_rain", "snow", "sleet")
+        if not wet or wind_mph < 8.0:
+            return {"regime": "DRY_OR_INDOOR", "adj_proj": round(base_proj, 2), "max_units": requested_units, "approved": True}
+        st = stat_type.upper()
+        if st in ("RECEPTIONS", "REC", "PASS_YDS", "REC_YDS"):
+            mult = 0.935 if wind_mph < 18.0 else 0.85
+            adj = round(base_proj * mult, 2)
+            max_u = min(requested_units, 0.5) if side.upper() == "OVER" else requested_units
+            return {
+                "regime": "WET_BALL_SLIPPAGE_TIER",
+                "adj_proj": adj,
+                "max_units": max_u,
+                "approved": True if side.upper() == "UNDER" else (max_u > 0),
+                "signal": "WET_BALL_RECEPTION_CAP_0_5U" if side.upper() == "OVER" else "WET_BALL_UNDER_TAILWIND",
+            }
+        if st in ("ATD", "PASS_TD"):
+            return {
+                "regime": "WET_BALL_SLIPPAGE_TIER",
+                "adj_proj": round(base_proj * 0.92, 3),
+                "max_units": min(requested_units, 0.5),
+                "approved": True,
+                "signal": "WET_BALL_RZ_EFFICIENCY_TAX",
+            }
+        return {"regime": "WET_BALL_RB_NEUTRAL", "adj_proj": round(base_proj * 1.03, 2), "max_units": requested_units, "approved": True}
+
+
+class MobileQBRushScriptGuard:
+    """
+    Prevents the Joe Milton Thanksgiving trap (3 car, 15 rush yds / 331 pass yds):
+    When a mobile/backup QB faces a bottom-10 pass defense or low pressure rate without
+    >= 4.5 designed rushes/game, scramble volume collapses as they throw from clean pockets.
+    """
+    @staticmethod
+    def evaluate(
+        qb_name: str,
+        base_rush_yds: float,
+        designed_carries_pg: float,
+        opp_pass_def_rank: int,
+        opp_pressure_rate: float,
+        side: str = "OVER",
+    ) -> Dict[str, Any]:
+        clean_pocket_trap = (opp_pass_def_rank >= 23 or opp_pressure_rate <= 0.28) and designed_carries_pg < 4.5
+        if clean_pocket_trap:
+            adj_yds = round(base_rush_yds * 0.86, 1)
+            return {
+                "approved": side.upper() != "OVER",
+                "adj_rush_yds": adj_yds,
+                "signal": "MOBILE_QB_PASS_SCRIPT_CANNIBALIZATION_VETO" if side.upper() == "OVER" else "MOBILE_QB_RUSH_UNDER_BOOST",
+            }
+        return {"approved": True, "adj_rush_yds": round(base_rush_yds, 1), "signal": "DESIGNED_RUSH_VOLUME_VERIFIED"}
+
+
+
+# === ELITE SYNDICATE v3.0 INTEGRATION (NFL v4.7) ===
+try:
+    from sharpslate_syndicate_v3_core import (
+        MarketImpliedMeanBlender as GridironMarketMeanBlender,
+        LogLossFeaturePruningGate as GridironLogLossGate,
+        CoupledNFLDriveOpportunitySim as GridironCoupledOpportunitySim,
+        NFLReceiverOpportunitySpec as GridironReceiverSpec,
+        NFLMarketExecutionRouter as GridironExecutionRouter,
+        PortfolioCorrelationController as GridironPortfolioController,
+    )
+    HAS_GRIDIRON_SYNDICATE_V3 = True
+except Exception:
+    HAS_GRIDIRON_SYNDICATE_V3 = False
+
+
 def run_self_test() -> int:
     print("=== Gridiron Edge+ v4.1 (Syndicate TD Intelligence Edition) Self-Test ===")
 
@@ -4082,7 +4246,68 @@ def run_self_test() -> int:
     assert w_res["status"] == "AUTO_SHRINK_NEGATIVE_CLV" and w_res["weight_mult"] < 0.60
     print(f"  [PASS] Test 38 — Shared NFL CLV Auto-Calibrator: NegCLV ({w_res['mean_clv_pct']}%) shrunk weight to {w_res['weight_mult']}x")
 
-    print("=== ALL 38/38 GRIDIRON EDGE+ v4.4 SELF-TESTS PASSED ===")
+
+    # =========================================================================
+    # GRIDIRON EDGE+ v4.6 TESTS (39–42): OVERCONFIDENCE, TD CAP, WET-BALL, QB RUSH TRAP
+    # =========================================================================
+    # Test 39: NFL Overconfidence Calibrator shrinks 63.5% raw Over to ~55-56%
+    nfl_ov = NFLOverconfidenceCalibrator.calibrate(0.635, 0.510, side="OVER", market_type="PLAYER_PROP")
+    nfl_sp = NFLOverconfidenceCalibrator.calibrate(0.610, 0.520, side="OVER", market_type="SPREAD")
+    assert 0.53 <= nfl_ov["calibrated_prob"] <= 0.575 and nfl_sp["calibrated_prob"] > nfl_ov["calibrated_prob"]
+    print(f"  [PASS] Test 39 — NFL Overconfidence Calibrator: Prop Over 63.5%->{nfl_ov['calibrated_prob']*100:.1f}% | Spread 61.0%->{nfl_sp['calibrated_prob']*100:.1f}%")
+
+    # Test 40: TD Exposure Guard (1.0u cap, RB1 RZ cannibalization, duplicate TD parlay veto)
+    td_wr = TDExposureAndParlayConcentrationGuard.evaluate_straight_atd("Amon-Ra St. Brown", "WR", 0.52, requested_units=1.5, team_rb1_inside10_share=0.54)
+    dup_audit = TDExposureAndParlayConcentrationGuard.audit_parlay_td_duplication([
+        {"id": "sgp1", "legs": [{"player": "Josh Allen", "stat_type": "ATD"}]},
+        {"id": "sgp2", "legs": [{"player": "Josh Allen", "stat_type": "ATD"}]},
+    ])
+    assert td_wr["recommended_units"] == 1.0 and td_wr["rz_cannibalization_applied"] and td_wr["adj_td_prob"] < 0.47
+    assert (not dup_audit["passed"]) and "VETO_DUPLICATE_TD_PARLAY_EXPOSURE" in dup_audit["violations"][0]
+    print(f"  [PASS] Test 40 — TD Exposure & Parlay Guard: Amon-Ra ATD 52.0%->{td_wr['adj_td_prob']*100:.1f}% (1.0u cap) | DupTD={len(dup_audit['violations'])} VETO")
+
+    # Test 41: Wet-Ball Rain Slippage Guard catches 12 mph Buffalo rain on WR Receptions
+    wb_rec = WetBallRainSlippageGuard.evaluate("Khalil Shakir", "RECEPTIONS", base_proj=4.1, wind_mph=12.0, precip_type="rain", side="OVER", requested_units=1.5)
+    assert wb_rec["regime"] == "WET_BALL_SLIPPAGE_TIER" and wb_rec["max_units"] == 0.5 and wb_rec["adj_proj"] < 3.9
+    print(f"  [PASS] Test 41 — Wet-Ball Rain Slippage Guard: 12mph Rain Shakir 4.1->{wb_rec['adj_proj']} rec (0.5u cap)")
+
+    # Test 42: Mobile QB Rush Script Guard vetoes low-designed-carry QB vs soft pass defense
+    qb_trap = MobileQBRushScriptGuard.evaluate("Joe Milton", base_rush_yds=34.0, designed_carries_pg=2.8, opp_pass_def_rank=28, opp_pressure_rate=0.25, side="OVER")
+    qb_ok = MobileQBRushScriptGuard.evaluate("Jalen Hurts", base_rush_yds=42.0, designed_carries_pg=7.2, opp_pass_def_rank=28, opp_pressure_rate=0.25, side="OVER")
+    assert (not qb_trap["approved"]) and qb_trap["signal"] == "MOBILE_QB_PASS_SCRIPT_CANNIBALIZATION_VETO"
+    assert qb_ok["approved"] and qb_ok["adj_rush_yds"] == 42.0
+    print(f"  [PASS] Test 42 — Mobile QB Rush Script Guard: Milton(2.8 des car)=VETO ({qb_trap['adj_rush_yds']} yds) | Hurts(7.2)=APPROVED")
+
+
+    # Tests 43-46: Gridiron Edge+ v4.7 Elite Syndicate v3.0 Integration
+    assert HAS_GRIDIRON_SYNDICATE_V3, "sharpslate_syndicate_v3_core must load cleanly"
+    _g_blend = GridironMarketMeanBlender.blend_pre_sim(
+        bottom_up_mean=70.0, sharp_line=57.5, sharp_over_odds=-112, sharp_under_odds=-108,
+        cv=0.45, distribution="lognormal", market_weight=0.55
+    )
+    assert _g_blend["market_implied_mean"] > 57.5
+    print(f"  [PASS] Test 43 — NFL Market-Implied Mean Pre-Sim Blend: Line 57.5 -> MktMean {_g_blend['market_implied_mean']} | Blended {_g_blend['blended_pre_sim_mean']}")
+
+    _g_sim = GridironCoupledOpportunitySim.simulate_receiving_props([
+        GridironReceiverSpec("WR1 Alpha", 0.90, 0.25, 0.67, 11.4, 4.8, 0.28)
+    ], n_trials=4000)
+    _wr = _g_sim["receivers"]["WR1 Alpha"]
+    assert _wr["mean_rec_yards"] > _wr["median_rec_yards"]
+    print(f"  [PASS] Test 44 — NFL Coupled Opportunity Sim (Skewed Median): Mean={_wr['mean_rec_yards']} vs Median={_wr['median_rec_yards']}")
+
+    _g_route_m = GridironExecutionRouter.route_market("SPREAD", "TUE", epa_edge_pts=2.5)
+    _g_route_d = GridironExecutionRouter.route_market("RECEPTIONS", "SAT", soft_book_lag_ev_pct=5.0)
+    assert _g_route_m["action"] == "FIRE_EARLY_OPENER" and _g_route_d["action"] == "FIRE_LATE_DERIVATIVE"
+    print(f"  [PASS] Test 45 — NFL Main vs Derivative Router: Spread={_g_route_m['action']} | Rec={_g_route_d['action']}")
+
+    _g_cap = GridironPortfolioController.enforce_caps([
+        {"id": "n1", "game_key": "KC_BUF", "side": "OVER", "units": 1.5, "ev_pct": 11.0},
+        {"id": "n2", "game_key": "KC_BUF", "side": "OVER", "units": 1.5, "ev_pct": 9.5},
+    ])
+    assert _g_cap["game_exposure"]["KC_BUF"] == 2.5
+    print(f"  [PASS] Test 46 — NFL Portfolio Correlation Cap: KC_BUF capped at {_g_cap['game_exposure']['KC_BUF']}u (<=2.5u)")
+
+    print("=== ALL 46/46 GRIDIRON EDGE+ v4.7 ELITE SYNDICATE SELF-TESTS PASSED ===")
     return 0
 
 

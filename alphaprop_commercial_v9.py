@@ -5392,6 +5392,80 @@ def render_streamlit_app() -> None:
 # SELF-TEST SUITE (5-PILLAR + UPGRADES 1–8 VERIFICATION)
 # ============================================================================
 
+
+# === ELITE SYNDICATE v3.0 INTEGRATION (NBA v9.2) ===
+try:
+    from sharpslate_syndicate_v3_core import (
+        MarketImpliedMeanBlender as SyndicateMarketMeanBlender,
+        LogLossFeaturePruningGate as SyndicateLogLossGate,
+        CoupledNBABoxScoreSim as SyndicateCoupledNBASim,
+        NBAPlayerSimSpec as SyndicateNBAPlayerSpec,
+        KalmanStatDecayFilter as SyndicateKalmanFilter,
+        PortfolioCorrelationController as SyndicatePortfolioController,
+    )
+    HAS_SYNDICATE_V3_CORE = True
+except Exception:
+    HAS_SYNDICATE_V3_CORE = False
+
+
+class NBASyndicateV3Pipeline:
+    """Unified NBA v9.2 Elite Syndicate wrapper executing Upgrades #1, #2, #3, #4, #6."""
+
+    @staticmethod
+    def evaluate_slate_card(
+        roster_specs: list,
+        prop_candidates: list,
+        oos_registry: dict = None,
+        n_trials: int = 10_000,
+    ) -> dict:
+        if not HAS_SYNDICATE_V3_CORE:
+            raise RuntimeError("sharpslate_syndicate_v3_core.py not found in PYTHONPATH")
+        oos_registry = oos_registry or {}
+        sim_out = SyndicateCoupledNBASim.simulate_team_boxscore(roster_specs, n_trials=n_trials)
+        evaluated = []
+        for cand in prop_candidates:
+            # Upgrade #4: Kalman Stat Decay baseline
+            k_res = SyndicateKalmanFilter.filter_series(
+                stat=cand.get("stat", "PTS"),
+                observations=cand.get("recent_logs", [cand.get("bottom_up_mean", 20.0)]),
+                career_prior=cand.get("career_prior", cand.get("bottom_up_mean", 20.0)),
+            )
+            # Upgrade #2: Log-Loss Feature Pruning Gate
+            prune_res = SyndicateLogLossGate.prune_rule_stack(
+                candidate_adjustments=cand.get("modifier_deltas", {}),
+                oos_audit_registry=oos_registry,
+            )
+            adjusted_bu_mean = k_res["kalman_estimate"] + prune_res["total_approved_delta"]
+            # Upgrade #1: Market-Implied Mean Pre-Sim Blend (55% market anchor)
+            blend_res = SyndicateMarketMeanBlender.blend_pre_sim(
+                bottom_up_mean=adjusted_bu_mean,
+                sharp_line=cand["line"],
+                sharp_over_odds=cand.get("sharp_over_odds", -110),
+                sharp_under_odds=cand.get("sharp_under_odds", -110),
+                cv=cand.get("cv", 0.28),
+                distribution=cand.get("distribution", "normal"),
+                market_weight=cand.get("market_weight", 0.55),
+            )
+            evaluated.append({
+                "id": cand.get("id", cand["player"]),
+                "player": cand["player"],
+                "game_key": cand.get("game_key", "GAME_1"),
+                "side": blend_res["best_side"],
+                "units": 0.0 if blend_res["false_edge_filtered"] else cand.get("units", 1.0),
+                "ev_pct": blend_res["post_blend_edge_pct"],
+                "kalman": k_res,
+                "pruning": prune_res,
+                "market_blend": blend_res,
+            })
+        # Upgrade #6: Portfolio & Correlation Caps (max 2.5u/game, max 4.0u dir bias)
+        capped = SyndicatePortfolioController.enforce_caps(evaluated)
+        return {
+            "coupled_sim_conservation_err": sim_out["min_conservation_max_err"],
+            "emergent_correlations": sim_out["emergent_correlations"],
+            "portfolio": capped,
+        }
+
+
 def run_self_test() -> int:
     print("=== AlphaProp Commercial v9.0 (Upgrades 1–8 Locked) Self-Test ===")
     # 1. Upgrade #3: Automated nba_api PbP Stint Parser, SQLite Cache & On/Off Usage Ingestion
@@ -6466,6 +6540,130 @@ class CLVAutoCalibrationEngine:
         self.conn.close()
 
 
+
+
+# =============================================================================
+# ALPHAPROP NBA v8.9 — EMPIRICAL CALIBRATION, HEAVY-VIG & DRAWDOWN GUARDRAILS
+# Grounded in 411-play verified ledger audit (Nov 2026)
+# =============================================================================
+
+class NBACalibrationTemperatureEngine:
+    """
+    Corrects empirical overconfidence discovered in the 411-play NBA ledger:
+      - Overall Straights: 63.2% predicted vs 58.0% actual (-5.2% bias)
+      - P+A Combos: 65.1% predicted vs 53.7% actual (-11.4% bias)
+      - P+R Combos: 63.5% predicted vs 52.3% actual (-11.2% bias)
+      - 3PM Props:  60.9% predicted vs 52.8% actual (-8.1% bias)
+      - Single-Stat PTS (66.7%), REB (80.0%), AST (80.0%), UNDERs (61.0%) outperformed.
+    Applies category-specific log-odds temperature scaling + market-anchor shrinkage.
+    """
+    CATEGORY_PARAMS = {
+        "PTS": {"temp": 1.10, "w_market": 0.25},
+        "REB": {"temp": 1.10, "w_market": 0.25},
+        "AST": {"temp": 1.10, "w_market": 0.25},
+        "UNDER": {"temp": 1.10, "w_market": 0.25},
+        "PRA": {"temp": 1.24, "w_market": 0.42},
+        "P+A": {"temp": 1.42, "w_market": 0.55},
+        "PTS+AST": {"temp": 1.42, "w_market": 0.55},
+        "P+R": {"temp": 1.42, "w_market": 0.55},
+        "PTS+REB": {"temp": 1.42, "w_market": 0.55},
+        "3PM": {"temp": 1.38, "w_market": 0.50},
+    }
+
+    @classmethod
+    def calibrate(cls, raw_prob: float, market_novig_prob: float, stat_type: str, side: str = "OVER") -> Dict[str, Any]:
+        key = "UNDER" if side.upper() == "UNDER" and stat_type.upper() not in ("P+A", "P+R", "PTS+AST", "PTS+REB") else stat_type.upper()
+        params = cls.CATEGORY_PARAMS.get(key, {"temp": 1.28, "w_market": 0.45})
+        p_raw = max(0.05, min(0.95, float(raw_prob)))
+        p_mkt = max(0.05, min(0.95, float(market_novig_prob)))
+        # Temperature-scale model logit toward 50/50, then anchor to sharp market logit
+        z_model = _logit(p_raw) / params["temp"]
+        z_mkt = _logit(p_mkt)
+        w_m = params["w_market"]
+        z_cal = (1.0 - w_m) * z_model + w_m * z_mkt
+        p_cal = round(_inv_logit(z_cal), 4)
+        return {
+            "raw_prob": round(p_raw, 4),
+            "market_novig_prob": round(p_mkt, 4),
+            "calibrated_prob": p_cal,
+            "temp": params["temp"],
+            "w_market": w_m,
+            "category_key": key,
+        }
+
+
+class NBAHeavyVigAndComboGuardrail:
+    """
+    Ledger-proven juice & combo protection:
+      - Heavy-vig straights (<-120) hit 44.4% (-2.64u) vs STD (-101..-120) 58.1% (+21.03u) & PLUS (+100+) 61.3% (+7.81u).
+      - Hard rule: odds < -122 require >= +5.5% calibrated EV AND hard-cap stake at 1.0u (never 1.5u at -125/-133).
+      - 2-stat combos (P+A, P+R) require independent edge on both components, else cap at 0.5u.
+    """
+    @staticmethod
+    def evaluate(
+        calibrated_prob: float,
+        offered_odds: int,
+        stat_type: str,
+        requested_units: float = 1.5,
+        both_combo_components_have_edge: bool = True,
+    ) -> Dict[str, Any]:
+        dec = odds_to_decimal(offered_odds)
+        ev_pct = round((calibrated_prob * dec - 1.0) * 100.0, 2)
+        approved = True
+        max_units = float(requested_units)
+        reasons = []
+
+        if offered_odds < -122:
+            if ev_pct < 5.5:
+                approved = False
+                max_units = 0.0
+                reasons.append(f"HEAVY_VIG_VETO ({offered_odds} requires >=+5.5% cal EV, got {ev_pct:+.2f}%)")
+            else:
+                max_units = min(max_units, 1.0)
+                reasons.append(f"HEAVY_VIG_1U_CAP ({offered_odds} capped at 1.0u)")
+
+        if stat_type.upper() in ("P+A", "PTS+AST", "P+R", "PTS+REB") and not both_combo_components_have_edge:
+            max_units = min(max_units, 0.5)
+            reasons.append("COMBO_SINGLE_COMPONENT_CAP_0_5U")
+
+        if ev_pct < 3.0 and approved:
+            approved = False
+            max_units = 0.0
+            reasons.append(f"BELOW_MIN_CALIBRATED_EV ({ev_pct:+.2f}% < +3.0%)")
+
+        return {
+            "approved": approved,
+            "calibrated_ev_pct": ev_pct,
+            "recommended_units": round(max_units * 2.0) / 2.0,
+            "reasons": reasons,
+        }
+
+
+class NBARollingDrawdownCircuitBreaker:
+    """
+    Prevents multi-day drawdown spirals (e.g., Nov 19-24 6-day -24.68u slide).
+    When trailing 5-day straight WR < 48% or net units <= -5.0u, engages Drawdown Shield:
+      - Caps max straight stake at 1.0u
+      - Vetoes heavy-vig Overs (odds < -122; allows Tier-A single-stat plays down to -122)
+      - Mandates >= 30% Unders/Alt-Floors on the card.
+    """
+    @staticmethod
+    def evaluate(trailing_5d_wins: int, trailing_5d_losses: int, trailing_5d_net_units: float) -> Dict[str, Any]:
+        total = trailing_5d_wins + trailing_5d_losses
+        wr = (trailing_5d_wins / total) if total > 0 else 0.55
+        shield_active = (total >= 12 and wr < 0.48) or (trailing_5d_net_units <= -5.0)
+        return {
+            "shield_active": shield_active,
+            "trailing_5d_wr": round(wr * 100.0, 1),
+            "trailing_5d_net_units": round(trailing_5d_net_units, 2),
+            "max_straight_units": 1.0 if shield_active else 2.0,
+            "veto_heavy_vig_overs": shield_active,
+            "shield_over_odds_floor": -122 if shield_active else -135,
+            "min_under_share_pct": 30.0 if shield_active else 15.0,
+            "mode": "DRAWDOWN_SHIELD_ACTIVE" if shield_active else "NORMAL_OPERATIONS",
+        }
+
+
 def run_v88_syndicate_tests() -> int:
     """Automated verification suite for NBA v8.8 + Cross-Sport CLV Auto-Calibration."""
     print("=== RUNNING ALPHAPROP NBA v8.8 SYNDICATE + CLV AUTO-CALIBRATION TESTS ===")
@@ -6526,7 +6724,56 @@ def run_v88_syndicate_tests() -> int:
     assert neg_w["status"] == "AUTO_SHRINK_NEGATIVE_CLV" and neg_w["weight_mult"] < 0.70
     assert pos_w["status"] == "CONFIRMED_POSITIVE_CLV" and pos_w["weight_mult"] > 1.05
     print(f"  [PASS] v8.8-4 — Cross-Sport CLV Auto-Calibrator: NegCLV shrunk to {neg_w['weight_mult']}x ({neg_w['calibrated_delta']}) | PosCLV boosted to {pos_w['weight_mult']}x")
-    print("=== ALL 4/4 ALPHAPROP NBA v8.8 + CLV AUTO-CALIBRATION TESTS PASSED ===")
+
+    # --- v8.9 Empirical Calibration, Heavy-Vig & Drawdown Circuit Breaker Tests ---
+    # Test E: Temperature scaling shrinks overconfident P+A combo (65.1% -> ~55.3%)
+    cal_pa = NBACalibrationTemperatureEngine.calibrate(raw_prob=0.651, market_novig_prob=0.515, stat_type="P+A", side="OVER")
+    cal_pts = NBACalibrationTemperatureEngine.calibrate(raw_prob=0.630, market_novig_prob=0.520, stat_type="PTS", side="OVER")
+    assert 0.53 <= cal_pa["calibrated_prob"] <= 0.575, f"Expected P+A shrinkage, got {cal_pa}"
+    assert cal_pts["calibrated_prob"] > cal_pa["calibrated_prob"]
+    print(f"  [PASS] v8.9-1 — Empirical Temperature Calibration: P+A 65.1%->{cal_pa['calibrated_prob']*100:.1f}% | PTS 63.0%->{cal_pts['calibrated_prob']*100:.1f}%")
+
+    # Test F: Heavy-Vig Guardrail vetoes marginal -133 Over & caps strong -125 Over at 1.0u
+    hv_veto = NBAHeavyVigAndComboGuardrail.evaluate(calibrated_prob=0.585, offered_odds=-133, stat_type="REB", requested_units=1.5)
+    hv_cap = NBAHeavyVigAndComboGuardrail.evaluate(calibrated_prob=0.610, offered_odds=-125, stat_type="PTS", requested_units=1.5)
+    combo_cap = NBAHeavyVigAndComboGuardrail.evaluate(calibrated_prob=0.575, offered_odds=-110, stat_type="P+A", requested_units=1.5, both_combo_components_have_edge=False)
+    assert (not hv_veto["approved"]) and hv_veto["recommended_units"] == 0.0
+    assert hv_cap["approved"] and hv_cap["recommended_units"] == 1.0
+    assert combo_cap["approved"] and combo_cap["recommended_units"] == 0.5
+    print(f"  [PASS] v8.9-2 — Heavy-Vig & Combo Guardrail: -133(58.5%)=VETO | -125(61.0%)=1.0u Cap | 1-Leg P+A=0.5u Cap")
+
+    # Test G: Rolling Drawdown Circuit Breaker activates on cold 5-day stretch
+    cb_on = NBARollingDrawdownCircuitBreaker.evaluate(trailing_5d_wins=14, trailing_5d_losses=22, trailing_5d_net_units=-8.4)
+    cb_off = NBARollingDrawdownCircuitBreaker.evaluate(trailing_5d_wins=18, trailing_5d_losses=12, trailing_5d_net_units=4.2)
+    assert cb_on["shield_active"] and cb_on["max_straight_units"] == 1.0 and cb_on["veto_heavy_vig_overs"]
+    assert (not cb_off["shield_active"]) and cb_off["max_straight_units"] == 2.0
+    print(f"  [PASS] v8.9-3 — Drawdown Circuit Breaker: Cold(-8.4u)={cb_on['mode']} (1.0u cap) | Hot(+4.2u)={cb_off['mode']}")
+
+    print("=== ALL 7/7 ALPHAPROP NBA v8.9 + CLV AUTO-CALIBRATION TESTS PASSED ===")
+    # Syndicate v3.0 Elite Verification (Upgrades #1, #2, #3, #4, #6)
+    assert HAS_SYNDICATE_V3_CORE, "sharpslate_syndicate_v3_core must load cleanly"
+    _syn_roster = [
+        SyndicateNBAPlayerSpec("PG1", "T1", 35.0, 2.2, 26.0, 5.0, 8.2, True),
+        SyndicateNBAPlayerSpec("SG1", "T1", 33.0, 2.4, 21.0, 4.6, 3.4, True),
+        SyndicateNBAPlayerSpec("SF1", "T1", 32.0, 2.6, 17.0, 6.5, 3.1, True),
+        SyndicateNBAPlayerSpec("PF1", "T1", 30.0, 3.0, 16.0, 8.8, 2.4, True),
+        SyndicateNBAPlayerSpec("C1",  "T1", 30.0, 3.4, 14.0, 11.0, 2.6, True),
+        SyndicateNBAPlayerSpec("B1",  "T1", 26.0, 2.3, 17.0, 3.8, 4.0, False),
+        SyndicateNBAPlayerSpec("B2",  "T1", 22.0, 2.5, 11.0, 6.0, 1.5, False),
+        SyndicateNBAPlayerSpec("B3",  "T1", 18.0, 2.1, 10.0, 3.0, 3.2, False),
+        SyndicateNBAPlayerSpec("B4",  "T1", 14.0, 3.1, 9.0,  9.2, 1.1, False),
+    ]
+    _syn_res = NBASyndicateV3Pipeline.evaluate_slate_card(
+        _syn_roster,
+        [{"id": "p1", "player": "PG1", "game_key": "T1_T2", "stat": "PTS", "line": 22.5,
+          "recent_logs": [25, 28, 24, 29, 27], "career_prior": 24.5, "units": 1.5,
+          "modifier_deltas": {"injury_vacuum": 2.4, "unverified_noise": 1.8}}],
+        oos_registry={"injury_vacuum": {"approved_weight": 1.0}},
+        n_trials=2000,
+    )
+    assert _syn_res["coupled_sim_conservation_err"] < 1e-4
+    assert _syn_res["portfolio"]["picks"][0]["pruning"]["pruned_count"] == 1
+    print("  [PASS] NBA v9.2 Elite Syndicate v3.0 Pipeline (Market-Mean Blend, Log-Loss Pruning, 240-Min Sim, Kalman, Portfolio Caps)")
     return 0
 
 
