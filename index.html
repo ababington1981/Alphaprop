@@ -3325,10 +3325,6 @@ body { font-variant-numeric: tabular-nums; }
 
     <section id="tabPanel-parlays" class="hidden space-y-4">
 
-      
-        <div id="sharpSlateSpecialsGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-4"></div>
-      </div>
-
       <!-- COLLAPSIBLE 🩺 SLIP DOCTOR™ ACCORDION (1-Line Header by Default to Keep Parlay Cards Above the Fold!) -->
       <div class="glass-card rounded-2xl border border-purple-500/40 overflow-hidden bg-slate-950/90">
         <button type="button" onclick="document.getElementById('slipDoctorBody').classList.toggle('hidden')" class="w-full px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-purple-950/50 via-slate-900 to-slate-900 hover:bg-slate-800/80 transition cursor-pointer text-left">
@@ -3817,10 +3813,6 @@ body { font-variant-numeric: tabular-nums; }
          TAB 4: MULTI-BOOK ALT-LINE LADDER BUILDER
          ========================================== -->
     <section id="tabPanel-ladders" class="hidden space-y-5">
-
-      
-        <div id="sharpSlateCheatSheetTableHost" class="overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80"></div>
-      </div>
 
       <!-- Tab 4 Header: 90% Cover Alt-Lines & Cushion Parlay Studio -->
       <div class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-500/30 flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-950/95">
@@ -4392,13 +4384,13 @@ body { font-variant-numeric: tabular-nums; }
           <span id="proToolsDrawerBadge" class="px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs">
             <i class="fa-solid fa-fire-flame-curved mr-1"></i>SOCIAL
           </span>
-          <h2 id="proToolsDrawerTitle" class="text-sm sm:text-base font-extrabold text-white">SharpSlate™ Social — Full-Slate Parlays &amp; L10 Hit Sheets</h2>
+          <h2 id="proToolsDrawerTitle" class="text-sm sm:text-base font-extrabold text-white">SharpSlate™ Social — Daily Specials &amp; Fun Plays</h2>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <!-- Subscriber Pro Tools Quick Actions (Shown in Subscriber Mode) -->
           <div id="subscriberToolsHeaderBar" class="flex items-center gap-1.5">
             <button type="button" id="proToolTabBtn-social" onclick="window.switchProToolTab('social')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-emerald-400 text-slate-950 shadow">
-              📣 Social &amp; L10 Sheets
+              🔥 Daily Specials
             </button>
             <button type="button" id="proToolTabBtn-auditor" onclick="window.switchProToolTab('auditor')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-800 text-slate-200 hover:text-white border border-white/10">
               🔬 5-Lens Simulator
@@ -4426,60 +4418,89 @@ body { font-variant-numeric: tabular-nums; }
       </div>
       <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
         
-        <section id="tabPanel-social" class="space-y-5">
-          <!-- Social Shareable Graphics Quick Bar -->
-          <div class="glass-card rounded-2xl p-3.5 sm:p-4 border border-emerald-500/30 bg-slate-950/90 flex flex-wrap items-center justify-between gap-2.5">
-            <div>
-              <div class="text-[10px] font-mono-code uppercase tracking-wider text-emerald-400 font-bold">📣 SharpSlate™ Social Hub</div>
-              <div class="text-xs sm:text-sm font-extrabold text-white">Full-Slate Parlays, 80%–100% L10 Hit Sheets &amp; 1-Tap Share Cards</div>
-            </div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <button type="button" onclick="window.openWinReceiptModal && window.openWinReceiptModal('PICK')" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] cursor-pointer transition">
-                🎫 Share Pick Graphic
+        <section id="tabPanel-social" class="space-y-4">
+          <!-- Clean 3-Pill Sub-Navigation (Leads Immediately with Daily Specials) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-white/10">
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              <button type="button" id="socialSubBtn-specials" onclick="window.setSocialSubView('specials')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 shadow cursor-pointer transition whitespace-nowrap">
+                🔥 Daily Specials
               </button>
-              <button type="button" onclick="window.openWinReceiptModal && window.openWinReceiptModal('RECEIPT')" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 font-extrabold text-[11px] cursor-pointer transition">
-                🧾 Share Win Receipt
+              <button type="button" id="socialSubBtn-sheets" onclick="window.setSocialSubView('sheets')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition whitespace-nowrap">
+                📊 L10 Hit Sheets
+              </button>
+              <button type="button" id="socialSubBtn-share" onclick="window.setSocialSubView('share')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition whitespace-nowrap">
+                📣 Share Graphics
               </button>
             </div>
-          </div>
-          <!-- 🔥 SHARPSLATE™ FULL-SLATE SPECIALS: ONE LEG PER GAME & QUARTER LOTTO SHOWCASE -->
-      <div id="sharpSlateSpecialsShowcase" class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-400/35 bg-gradient-to-br from-slate-950 via-slate-950 to-emerald-950/15 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/45 font-mono-code font-extrabold text-[10px] uppercase">🔥 SharpSlate™ Full-Slate Specials</span>
-              <span id="sharpSlateSpecialsBadge" class="text-[11px] font-mono-code text-cyan-300 font-bold">Wed, Dec. 2 • 9-Game Full-Slate Tickets</span>
-            </div>
-            <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">SharpSlate™ One-Leg-Per-Game Parlay &amp; Quarter-Consistency Lotto</h3>
-            <p class="text-xs text-slate-300">High-floor 80%–100% L10 hit-rate legs across every matchup on tonight's board, verified by SharpSlate™'s 5-Lens model (0.00u fun-size bonus cards).</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" id="sharpSlateBoostToggleBtn" onclick="window.toggleSharpSlateProfitBoost()" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/45 font-mono-code font-extrabold text-[11px] cursor-pointer transition">
-              🚀 30% Profit Boost: ON
+            <button type="button" id="sharpSlateBoostToggleBtn" onclick="window.toggleSharpSlateProfitBoost()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/40 font-mono-code font-extrabold text-[11px] cursor-pointer transition whitespace-nowrap">
+              🚀 30% Boost: ON
             </button>
           </div>
-        </div>
-          <!-- 📊 SHARPSLATE™ L10 HIT SHEETS: 80%-100% L10 OVERS & UNDERS HIT SHEETS -->
-      <div id="sharpSlateCheatSheetsCard" class="glass-card rounded-2xl p-4 sm:p-5 border border-cyan-400/35 bg-slate-950/95 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/45 font-mono-code font-extrabold text-[10px] uppercase">📊 SharpSlate™ L10 Hit Sheets</span>
-              <span id="sharpSlateSheetsBadge" class="text-[11px] font-mono-code text-emerald-300 font-bold">80%–100% L10 Hit Rates • Model Verified</span>
+
+          <!-- VIEW 1 (DEFAULT): DAILY SPECIALS — FUN & SUBSCRIBER-ENGAGING SOCIAL PLAYS -->
+          <div id="socialSubView-specials" class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-white">Today's Social Specials</h3>
+                <p id="sharpSlateSpecialsBadge" class="text-xs text-slate-400 mt-0.5">Wed, Dec. 2 • Fun, high-engagement plays built for subscribers &amp; social feeds (0.00u bonus cards)</p>
+              </div>
             </div>
-            <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">SharpSlate™ Daily Overs &amp; Unders L10 Hit-Rate Cheat Sheet</h3>
+
+            <!-- 2-Column Clean Daily Specials Grid (One-Leg-Per-Game + Quarter Lotto) -->
+            <div id="sharpSlateSpecialsGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-4"></div>
+
+            <!-- Free Edge Social Spotlight Card -->
+            <div id="socialFreeSpotlightHost"></div>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" id="sharpSlateSheetOversBtn" onclick="window.setSharpSlateSheetMode('OVERS')" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-400 text-slate-950 cursor-pointer transition">🟢 Overs Hit Sheet</button>
-            <button type="button" id="sharpSlateSheetUndersBtn" onclick="window.setSharpSlateSheetMode('UNDERS')" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition">🔴 Unders Hit Sheet</button>
-            <select id="sharpSlateSheetStatFilter" onchange="window.renderSharpSlateCheatSheet()" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-white/15 text-xs text-white font-mono-code cursor-pointer">
-              <option value="ALL">All Stats</option>
-              <option value="PTS">PTS</option>
-              <option value="REB">REB</option>
-              <option value="AST">AST</option>
-            </select>
+
+          <!-- VIEW 2: L10 HIT SHEETS (80%-100% OVERS & UNDERS) -->
+          <div id="socialSubView-sheets" class="hidden space-y-4">
+            <div id="sharpSlateCheatSheetsCard" class="glass-card rounded-2xl p-4 sm:p-5 border border-cyan-400/30 bg-slate-950/95 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div>
+                  <h3 class="text-base font-extrabold text-white">80%–100% L10 Hit-Rate Cheat Sheets</h3>
+                  <p id="sharpSlateSheetsBadge" class="text-xs text-slate-400 mt-0.5">Model-verified streaks across tonight's active slate</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" id="sharpSlateSheetOversBtn" onclick="window.setSharpSlateSheetMode('OVERS')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 cursor-pointer transition">🟢 Overs</button>
+                  <button type="button" id="sharpSlateSheetUndersBtn" onclick="window.setSharpSlateSheetMode('UNDERS')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition">🔴 Unders</button>
+                  <select id="sharpSlateSheetStatFilter" onchange="window.renderSharpSlateCheatSheet()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-white/15 text-xs text-white font-mono-code cursor-pointer">
+                    <option value="ALL">All Stats</option>
+                    <option value="PTS">PTS</option>
+                    <option value="REB">REB</option>
+                    <option value="AST">AST</option>
+                  </select>
+                </div>
+              </div>
+              <div id="sharpSlateCheatSheetTableHost" class="space-y-2"></div>
+            </div>
           </div>
-        </div>
+
+          <!-- VIEW 3: 1-TAP SHAREABLE GRAPHICS & SOCIAL POSTS -->
+          <div id="socialSubView-share" class="hidden space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="glass-card rounded-2xl p-5 border border-emerald-500/30 bg-slate-950/90 flex flex-col justify-between gap-4">
+                <div class="space-y-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 text-[10px] font-mono-code font-bold uppercase">Instagram / X / Threads</span>
+                  <h4 class="text-base font-extrabold text-white">Branded Pick Edge Card (1080×1350)</h4>
+                  <p class="text-xs text-slate-300">Export our court-line Obsidian &amp; Emerald graphic for today's featured play with model probability and market signal.</p>
+                </div>
+                <button type="button" onclick="window.openWinReceiptModal && window.openWinReceiptModal('PICK')" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs cursor-pointer transition">
+                  🎫 Open Pick Edge Graphic
+                </button>
+              </div>
+              <div class="glass-card rounded-2xl p-5 border border-cyan-500/30 bg-slate-950/90 flex flex-col justify-between gap-4">
+                <div class="space-y-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/35 text-[10px] font-mono-code font-bold uppercase">Verified Receipts</span>
+                  <h4 class="text-base font-extrabold text-white">CLV &amp; Win Receipt Graphic</h4>
+                  <p class="text-xs text-slate-300">Generate a transparent yesterday-recap &amp; closing-line-value receipt card ready to post across social channels.</p>
+                </div>
+                <button type="button" onclick="window.openWinReceiptModal && window.openWinReceiptModal('RECEIPT')" class="w-full py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/45 font-extrabold text-xs cursor-pointer transition">
+                  🧾 Open Win Receipt Graphic
+                </button>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section id="tabPanel-auditor" class="hidden space-y-5">
@@ -13284,7 +13305,7 @@ updateBetSlipCartWidget();
       state.sharpSlateBoostOn = !state.sharpSlateBoostOn;
       const btn = document.getElementById('sharpSlateBoostToggleBtn');
       if (btn) {
-        btn.textContent = state.sharpSlateBoostOn ? '🚀 30% Profit Boost: ON' : '🚀 30% Profit Boost: OFF';
+        btn.textContent = state.sharpSlateBoostOn ? '🚀 30% Boost: ON' : '🚀 30% Boost: OFF';
         btn.className = state.sharpSlateBoostOn
           ? 'px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/45 font-mono-code font-extrabold text-[11px] cursor-pointer transition'
           : 'px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-white/15 font-mono-code font-extrabold text-[11px] cursor-pointer transition';
@@ -13399,37 +13420,26 @@ updateBetSlipCartWidget();
         return;
       }
 
-      host.innerHTML = `
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="border-b border-white/10 bg-slate-900/90 text-[10px] font-mono-code uppercase text-slate-400">
-              <th class="py-2 px-3">Player &amp; Game</th>
-              <th class="py-2 px-3">Prop Line</th>
-              <th class="py-2 px-3">L10 Hit Rate</th>
-              <th class="py-2 px-3">L5 / Avg</th>
-              <th class="py-2 px-3">Model Prob</th>
-              <th class="py-2 px-3">5-Lens Check</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-white/5">
-            ${rows.map(r => `
-              <tr class="hover:bg-white/5 transition">
-                <td class="py-2 px-3">
-                  <div class="font-extrabold text-white">${r.player} <span class="text-slate-400 font-normal">(${r.team})</span></div>
-                  <div class="text-[10px] text-slate-400">${r.matchup} • ${r.note}</div>
-                </td>
-                <td class="py-2 px-3 font-mono-code font-extrabold ${state.sharpSlateSheetMode === 'UNDERS' ? 'text-rose-300' : 'text-emerald-300'}">${r.line} <span class="text-slate-400 font-normal">(${r.odds})</span></td>
-                <td class="py-2 px-3 font-mono-code">
-                  <span class="px-2 py-0.5 rounded-full font-extrabold text-[10px] ${r.l10.includes('100%') ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/50' : 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/40'}">${r.l10}</span>
-                </td>
-                <td class="py-2 px-3 font-mono-code text-slate-200">${r.l5} • <span class="text-slate-400">${r.avg}</span></td>
-                <td class="py-2 px-3 font-mono-code font-extrabold text-white">${r.trueProb}</td>
-                <td class="py-2 px-3 font-mono-code text-[10px] font-extrabold text-emerald-300">${r.verdict}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      `;
+      const isUnders = state.sharpSlateSheetMode === 'UNDERS';
+      host.innerHTML = rows.map(r => `
+        <div class="rounded-xl p-3 bg-slate-900/80 border border-white/8 hover:border-emerald-400/35 transition flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-extrabold text-sm text-white">${r.player}</span>
+              <span class="text-[11px] font-mono-code text-slate-400">${r.matchup}</span>
+              <span class="px-2 py-0.5 rounded-full font-mono-code font-extrabold text-[10px] ${r.l10.includes('100%') ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/50' : 'bg-cyan-500/15 text-cyan-200 border border-cyan-400/35'}">${r.l10}</span>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${r.note} • L5: <span class="text-slate-200 font-semibold">${r.l5}</span> • Avg: <span class="text-slate-200 font-semibold">${r.avg}</span></div>
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 font-mono-code">
+            <span class="px-2.5 py-1 rounded-lg font-extrabold text-xs ${isUnders ? 'bg-rose-500/15 text-rose-300 border border-rose-400/35' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/35'}">${r.line} (${r.odds})</span>
+            <div class="text-right">
+              <div class="text-xs font-extrabold text-white">${r.trueProb}</div>
+              <div class="text-[10px] font-bold text-emerald-300">${r.verdict}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
     };
 
     function renderLedgerTab() {
@@ -15531,6 +15541,55 @@ updateBetSlipCartWidget();
       showToast('🔄 Synced Live Slate Odds, Injury Triggers & ESPN Player Box-Scores!');
     }
 
+    
+    // === STREAMLINED SOCIAL HUB SUB-VIEW SWITCHER & SPOTLIGHT ===
+    state.socialSubView = 'specials';
+    window.setSocialSubView = function(viewKey) {
+      const target = ['specials', 'sheets', 'share'].includes(viewKey) ? viewKey : 'specials';
+      state.socialSubView = target;
+      ['specials', 'sheets', 'share'].forEach(k => {
+        const panel = document.getElementById(`socialSubView-${k}`);
+        if (panel) panel.classList.toggle('hidden', k !== target);
+        const btn = document.getElementById(`socialSubBtn-${k}`);
+        if (btn) {
+          btn.className = k === target
+            ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 shadow cursor-pointer transition whitespace-nowrap'
+            : 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition whitespace-nowrap';
+        }
+      });
+      if (target === 'specials') {
+        if (typeof window.renderSharpSlateSpecials === 'function') window.renderSharpSlateSpecials();
+        if (typeof window.renderSocialFreeSpotlight === 'function') window.renderSocialFreeSpotlight();
+      } else if (target === 'sheets') {
+        if (typeof window.renderSharpSlateCheatSheet === 'function') window.renderSharpSlateCheatSheet();
+      }
+    };
+
+    window.renderSocialFreeSpotlight = function() {
+      const host = document.getElementById('socialFreeSpotlightHost');
+      if (!host) return;
+      const topPick = (state.props || []).find(p => p.freePickOfTheDay) || (state.props || [])[0];
+      if (!topPick) { host.innerHTML = ''; return; }
+      const oddsStr = Number(topPick.baseOdds) > 0 ? `+${topPick.baseOdds}` : `${topPick.baseOdds}`;
+      host.innerHTML = `
+        <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-emerald-950/50 via-slate-950 to-slate-950 border border-emerald-400/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 font-mono-code font-extrabold text-[10px] uppercase">💎 Free Social Spotlight</span>
+              <span class="text-[11px] font-mono-code text-slate-400">${topPick.matchup || ''}</span>
+            </div>
+            <div class="text-base font-extrabold text-white">${topPick.player} <span class="text-emerald-300">${topPick.side} ${topPick.line} ${topPick.stat} (${oddsStr})</span></div>
+            <p class="text-xs text-slate-300">Model True Win: <strong class="text-emerald-300">${Number(topPick.trueProb || 58).toFixed(1)}%</strong> • Ready to post as today's free social play.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="state.activeShareTarget='${topPick.id}'; window.openWinReceiptModal && window.openWinReceiptModal('PICK');" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs cursor-pointer transition">
+              🎫 Share Graphic
+            </button>
+          </div>
+        </div>
+      `;
+    };
+
     window.switchProToolTab = function(toolKey) {
       const isCreator = toolKey === 'admin';
       const target = isCreator ? 'admin' : (toolKey === 'auditor' ? 'auditor' : 'social');
@@ -15579,8 +15638,12 @@ updateBetSlipCartWidget();
         shell.classList.toggle('border-emerald-500/30', !isCreator);
       }
       if (target === 'social') {
-        if (typeof window.renderSharpSlateSpecials === 'function') window.renderSharpSlateSpecials();
-        if (typeof window.renderSharpSlateCheatSheet === 'function') window.renderSharpSlateCheatSheet();
+        if (typeof window.setSocialSubView === 'function') {
+          window.setSocialSubView('specials');
+        } else {
+          if (typeof window.renderSharpSlateSpecials === 'function') window.renderSharpSlateSpecials();
+          if (typeof window.renderSharpSlateCheatSheet === 'function') window.renderSharpSlateCheatSheet();
+        }
       }
       if (target === 'auditor' && typeof renderAuditorTab === 'function') renderAuditorTab();
     };
@@ -15617,7 +15680,8 @@ updateBetSlipCartWidget();
     });
 
     function switchTab(tabKey) {
-      if (tabKey === 'auditor' || tabKey === 'admin') {
+      if (!tabKey) return;
+      if (tabKey === 'social' || tabKey === 'auditor' || tabKey === 'admin') {
         window.openProToolsDrawer(tabKey);
         return;
       }
@@ -17065,9 +17129,12 @@ updateBetSlipCartWidget();
         });
       }
 
-      // Nav tabs
-      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      // Nav tabs (only bind switchTab to buttons that actually carry a data-tab attribute)
+      document.querySelectorAll('.nav-tab-btn[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.getAttribute('data-tab');
+          if (targetTab) switchTab(targetTab);
+        });
       });
 
       // Live In-Game Tracker Quarter Switcher Buttons (Registered ONCE on startup)
