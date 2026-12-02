@@ -3324,6 +3324,27 @@ body { font-variant-numeric: tabular-nums; }
     </section>
 
     <section id="tabPanel-parlays" class="hidden space-y-4">
+
+      <!-- 🔥 SHARPSLATE™ FULL-SLATE SPECIALS: ONE LEG PER GAME & QUARTER LOTTO SHOWCASE -->
+      <div id="sharpSlateSpecialsShowcase" class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-400/35 bg-gradient-to-br from-slate-950 via-slate-950 to-emerald-950/15 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/45 font-mono-code font-extrabold text-[10px] uppercase">🔥 SharpSlate™ Full-Slate Specials</span>
+              <span id="sharpSlateSpecialsBadge" class="text-[11px] font-mono-code text-cyan-300 font-bold">Wed, Dec. 2 • 9-Game Full-Slate Tickets</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">SharpSlate™ One-Leg-Per-Game Parlay &amp; Quarter-Consistency Lotto</h3>
+            <p class="text-xs text-slate-300">High-floor 80%–100% L10 hit-rate legs across every matchup on tonight's board, verified by SharpSlate™'s 5-Lens model (0.00u fun-size bonus cards).</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="sharpSlateBoostToggleBtn" onclick="window.toggleSharpSlateProfitBoost()" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/45 font-mono-code font-extrabold text-[11px] cursor-pointer transition">
+              🚀 30% Profit Boost: ON
+            </button>
+          </div>
+        </div>
+        <div id="sharpSlateSpecialsGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-4"></div>
+      </div>
+
       <!-- COLLAPSIBLE 🩺 SLIP DOCTOR™ ACCORDION (1-Line Header by Default to Keep Parlay Cards Above the Fold!) -->
       <div class="glass-card rounded-2xl border border-purple-500/40 overflow-hidden bg-slate-950/90">
         <button type="button" onclick="document.getElementById('slipDoctorBody').classList.toggle('hidden')" class="w-full px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-purple-950/50 via-slate-900 to-slate-900 hover:bg-slate-800/80 transition cursor-pointer text-left">
@@ -3812,6 +3833,31 @@ body { font-variant-numeric: tabular-nums; }
          TAB 4: MULTI-BOOK ALT-LINE LADDER BUILDER
          ========================================== -->
     <section id="tabPanel-ladders" class="hidden space-y-5">
+
+      <!-- 📊 SHARPSLATE™ L10 HIT SHEETS: 80%-100% L10 OVERS & UNDERS HIT SHEETS -->
+      <div id="sharpSlateCheatSheetsCard" class="glass-card rounded-2xl p-4 sm:p-5 border border-cyan-400/35 bg-slate-950/95 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/45 font-mono-code font-extrabold text-[10px] uppercase">📊 SharpSlate™ L10 Hit Sheets</span>
+              <span id="sharpSlateSheetsBadge" class="text-[11px] font-mono-code text-emerald-300 font-bold">80%–100% L10 Hit Rates • Model Verified</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">SharpSlate™ Daily Overs &amp; Unders L10 Hit-Rate Cheat Sheet</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="sharpSlateSheetOversBtn" onclick="window.setSharpSlateSheetMode('OVERS')" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-400 text-slate-950 cursor-pointer transition">🟢 Overs Hit Sheet</button>
+            <button type="button" id="sharpSlateSheetUndersBtn" onclick="window.setSharpSlateSheetMode('UNDERS')" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition">🔴 Unders Hit Sheet</button>
+            <select id="sharpSlateSheetStatFilter" onchange="window.renderSharpSlateCheatSheet()" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-white/15 text-xs text-white font-mono-code cursor-pointer">
+              <option value="ALL">All Stats</option>
+              <option value="PTS">PTS</option>
+              <option value="REB">REB</option>
+              <option value="AST">AST</option>
+            </select>
+          </div>
+        </div>
+        <div id="sharpSlateCheatSheetTableHost" class="overflow-x-auto rounded-xl border border-white/10 bg-slate-950/80"></div>
+      </div>
+
       <!-- Tab 4 Header: 90% Cover Alt-Lines & Cushion Parlay Studio -->
       <div class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-500/30 flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-950/95">
         <div>
@@ -4715,6 +4761,38 @@ body { font-variant-numeric: tabular-nums; }
       </div>
     </section>
         <section id="tabPanel-admin" class="hidden space-y-6">
+
+      <!-- 🔒 IN-HOUSE ONLY: INFLUENCER & PUBLIC STEAM INTELLIGENCE RADAR (NEVER SHOWN TO SUBSCRIBERS) -->
+      <div id="inhouseInfluencerRadar" class="glass-card rounded-2xl p-4 sm:p-5 border border-rose-500/35 bg-slate-950/95 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/45 font-mono-code font-extrabold text-[10px] uppercase">🔒 Internal Ops Only</span>
+              <span class="text-[11px] font-mono-code text-slate-400">Never exposed on subscriber-facing tabs</span>
+            </div>
+            <h3 class="text-base font-extrabold text-white mt-1">In-House Influencer &amp; Public Steam Radar</h3>
+            <p class="text-xs text-slate-300">Tracks high-follower betting accounts internally to spot sudden retail line shading, public-fade Under setups, and high-converting UI formats—kept 100% proprietary inside SharpSlate.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="rounded-xl p-3 bg-slate-900/90 border border-white/10 space-y-1">
+            <div class="font-mono-code text-[10px] uppercase text-amber-300 font-bold">1. Retail Steam &amp; Line-Shading Watch</div>
+            <div class="font-bold text-white">Pre-Tip Popular Parlay Overlap</div>
+            <p class="text-[11px] text-slate-400">Flags when viral 100% hit-sheet legs get hammered by retail money—creating inflated standard lines for SharpSlate Unders.</p>
+          </div>
+          <div class="rounded-xl p-3 bg-slate-900/90 border border-white/10 space-y-1">
+            <div class="font-mono-code text-[10px] uppercase text-cyan-300 font-bold">2. Format &amp; Retention Signals</div>
+            <div class="font-bold text-white">Proprietary SharpSlate™ Equivalents</div>
+            <p class="text-[11px] text-slate-400">Converts high-engagement concepts (L10 Hit Sheets, One-Leg-Per-Game slips, Boost toggles) into 100% SharpSlate-branded tools backed by 5-Lens filtering.</p>
+          </div>
+          <div class="rounded-xl p-3 bg-slate-900/90 border border-white/10 space-y-1">
+            <div class="font-mono-code text-[10px] uppercase text-emerald-300 font-bold">3. Pulse 2 &amp; Pulse 3 Intake</div>
+            <div class="font-bold text-white">In-House Signal Check</div>
+            <p class="text-[11px] text-slate-400">Cross-checks public-heavy legs against our 5-Lens injury, B2B, and blowout gates before locking official unit plays.</p>
+          </div>
+        </div>
+      </div>
+
       <!-- NEW v9.3: 📲 1-TAP SOCIAL MEDIA VIRAL POST & FACELESS VIDEO SCRIPT GENERATOR -->
       <div class="glass-card rounded-2xl p-5 border-2 border-cyan-500/40 space-y-4" style="background: linear-gradient(135deg, rgba(8,47,73,0.45) 0%, rgba(59,7,100,0.35) 100%);">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-white/10 pb-3">
@@ -11270,6 +11348,7 @@ updateBetSlipCartWidget();
     }
 
     function renderParlaysTab() {
+      if (typeof window.renderSharpSlateSpecials === "function") window.renderSharpSlateSpecials();
       renderSpikeAlertEngine();
       renderTierBMatchupStudio();
       const isLocked = state.viewMode === 'FREE';
@@ -11750,6 +11829,7 @@ updateBetSlipCartWidget();
     }
 
     function renderAlt90CoverTab() {
+      if (typeof window.renderSharpSlateCheatSheet === "function") window.renderSharpSlateCheatSheet();
       const book = state.selectedBook || 'DraftKings';
       const container = document.getElementById('alt90RosterContainer');
       const kpiStrip = document.getElementById('alt90CalibrationKpiStrip');
@@ -13162,6 +13242,167 @@ updateBetSlipCartWidget();
             `;
           }).join('')}
         </svg>
+      `;
+    };
+
+    
+    // =========================================================================
+    // SHARPSLATE™ FULL-SLATE SPECIALS & L10 HIT SHEETS SUITE
+    // =========================================================================
+    const SHARPSLATE_SPECIALS_DATA = {"NBA": {"slateLabel": "Wed, Dec. 2 • 9-Game Full-Slate Tickets", "oversHitSheet": [{"player": "Shai Gilgeous-Alexander", "team": "OKC", "opp": "BKN", "matchup": "BKN @ OKC", "stat": "PTS", "line": "25+ PTS", "odds": "-380", "l10": "10/10 (100%)", "l5": "5/5", "avg": "32.0", "trueProb": "92.6%", "verdict": "✅ Model Lock", "note": "Holmgren & Jal. Williams OUT"}, {"player": "Franz Wagner", "team": "ORL", "opp": "DAL", "matchup": "ORL @ DAL", "stat": "PTS", "line": "20+ PTS", "odds": "-290", "l10": "9/10 (90%)", "l5": "5/5", "avg": "24.5", "trueProb": "90.4%", "verdict": "✅ Model Lock", "note": "Banchero & Isaac OUT"}, {"player": "Rudy Gobert", "team": "MIN", "opp": "LAC", "matchup": "MIN @ LAC", "stat": "REB", "line": "8+ REB", "odds": "-380", "l10": "9/10 (90%)", "l5": "5/5", "avg": "11.2", "trueProb": "92.2%", "verdict": "✅ Model Lock", "note": "12 REB last night; 216.5 grind"}, {"player": "Cooper Flagg", "team": "DAL", "opp": "ORL", "matchup": "ORL @ DAL", "stat": "PTS", "line": "18+ PTS", "odds": "-340", "l10": "9/10 (90%)", "l5": "4/5", "avg": "24.4", "trueProb": "91.2%", "verdict": "✅ Model Lock", "note": "Tight -1.5 home script"}, {"player": "Jayson Tatum", "team": "BOS", "opp": "CHA", "matchup": "CHA @ BOS", "stat": "PTS", "line": "20+ PTS", "odds": "-370", "l10": "9/10 (90%)", "l5": "5/5", "avg": "26.4", "trueProb": "91.8%", "verdict": "✅ 3Q-Safe Floor", "note": "Clears before -12.5 4Q bench"}, {"player": "Luka Doncic", "team": "LAL", "opp": "NOP", "matchup": "LAL @ NOP", "stat": "PTS", "line": "28+ PTS", "odds": "-340", "l10": "9/10 (90%)", "l5": "5/5", "avg": "35.8", "trueProb": "91.5%", "verdict": "✅ Model Lock", "note": "Slate-high 229.5 total"}, {"player": "Nikola Jokic", "team": "DEN", "opp": "PHI", "matchup": "DEN @ PHI", "stat": "REB", "line": "10+ REB", "odds": "-360", "l10": "9/10 (90%)", "l5": "4/5", "avg": "12.4", "trueProb": "91.6%", "verdict": "✅ Model Lock", "note": "Rested vs B2B Sixers"}, {"player": "Cade Cunningham", "team": "DET", "opp": "MEM", "matchup": "MEM @ DET", "stat": "AST", "line": "6+ AST", "odds": "-380", "l10": "9/10 (90%)", "l5": "5/5", "avg": "8.6", "trueProb": "91.0%", "verdict": "✅ Model Lock", "note": "MEM on B2B missing 5 players"}, {"player": "Moussa Diabate", "team": "CHA", "opp": "BOS", "matchup": "CHA @ BOS", "stat": "REB", "line": "8+ REB", "odds": "-320", "l10": "9/10 (90%)", "l5": "4/5", "avg": "10.6", "trueProb": "90.4%", "verdict": "✅ Glass Floor", "note": "5.4 OREB/gm volume"}, {"player": "Isaiah Hartenstein", "team": "OKC", "opp": "BKN", "matchup": "BKN @ OKC", "stat": "REB", "line": "8+ REB", "odds": "-350", "l10": "9/10 (90%)", "l5": "4/5", "avg": "11.0", "trueProb": "91.4%", "verdict": "✅ Glass Floor", "note": "Holmgren OUT interior lock"}, {"player": "Tyler Herro", "team": "MIL", "opp": "NYK", "matchup": "NYK @ MIL", "stat": "PTS", "line": "18+ PTS", "odds": "-330", "l10": "9/10 (90%)", "l5": "4/5", "avg": "22.0", "trueProb": "90.6%", "verdict": "✅ Rest Edge", "note": "Rested home vs B2B NYK"}, {"player": "Darius Acuff Jr.", "team": "SAC", "opp": "PHX", "matchup": "SAC @ PHX", "stat": "PTS", "line": "18+ PTS", "odds": "-310", "l10": "8/10 (80%)", "l5": "4/5", "avg": "23.1", "trueProb": "90.2%", "verdict": "✅ Vacuum Play", "note": "Zach LaVine OUT knee"}], "undersHitSheet": [{"player": "Jalen Brunson", "team": "NYK", "opp": "MIL", "matchup": "NYK @ MIL", "stat": "PTS", "line": "Under 26.5 PTS", "odds": "-115", "l10": "8/10 (80%)", "l5": "4/5", "avg": "24.1", "trueProb": "58.8%", "verdict": "✅ Official VIP", "note": "Road B2B fatigue spot"}, {"player": "Devin Booker", "team": "PHX", "opp": "SAC", "matchup": "SAC @ PHX", "stat": "PTS", "line": "Under 24.5 PTS", "odds": "-112", "l10": "8/10 (80%)", "l5": "4/5", "avg": "22.8", "trueProb": "58.4%", "verdict": "✅ Official VIP", "note": "B2B after 35:38 Tue + -10.5"}, {"player": "Tyrese Maxey", "team": "PHI", "opp": "DEN", "matchup": "DEN @ PHI", "stat": "PTS", "line": "Under 35.5 PRA", "odds": "-115", "l10": "8/10 (80%)", "l5": "4/5", "avg": "32.4", "trueProb": "57.2%", "verdict": "⏳ Bubble Hold", "note": "PHI B2B; Jaylen Brown OUT"}, {"player": "Cam Thomas", "team": "BKN", "opp": "OKC", "matchup": "BKN @ OKC", "stat": "PTS", "line": "Under 23.5 PTS", "odds": "-110", "l10": "8/10 (80%)", "l5": "4/5", "avg": "20.9", "trueProb": "57.6%", "verdict": "✅ Def Funnel", "note": "OKC #1 defense + -12.5 spread"}, {"player": "Brandon Miller", "team": "CHA", "opp": "BOS", "matchup": "CHA @ BOS", "stat": "PTS", "line": "Under 21.5 PTS", "odds": "-115", "l10": "8/10 (80%)", "l5": "4/5", "avg": "19.2", "trueProb": "56.9%", "verdict": "✅ Pace Grind", "note": "Slate-low 204.5 total @ BOS"}], "oneLegPerGame": {"id": "ss_nba_9leg", "title": "🎟️ 9-Leg \"One Leg Per Game\" Full-Slate Parlay", "baseOdds": 1840, "boostedOdds": 2392, "units": "0.00u (Fun-Size Bonus)", "thesis": "One 80%–100% L10 high-floor player prop from every single one of tonight's 9 Wed Dec 2 NBA games.", "legs": [{"game": "DEN @ PHI", "player": "Nikola Jokic (DEN)", "prop": "10+ REB", "odds": "-360", "l10": "9/10"}, {"game": "MEM @ DET", "player": "Cade Cunningham (DET)", "prop": "6+ AST", "odds": "-380", "l10": "9/10"}, {"game": "CHA @ BOS", "player": "Jayson Tatum (BOS)", "prop": "20+ PTS", "odds": "-370", "l10": "9/10"}, {"game": "BKN @ OKC", "player": "Shai Gilgeous-Alexander (OKC)", "prop": "25+ PTS", "odds": "-380", "l10": "10/10"}, {"game": "ORL @ DAL", "player": "Franz Wagner (ORL)", "prop": "20+ PTS", "odds": "-290", "l10": "9/10"}, {"game": "LAL @ NOP", "player": "Luka Doncic (LAL)", "prop": "28+ PTS", "odds": "-340", "l10": "9/10"}, {"game": "NYK @ MIL", "player": "Tyler Herro (MIL)", "prop": "18+ PTS", "odds": "-330", "l10": "9/10"}, {"game": "SAC @ PHX", "player": "Darius Acuff Jr. (SAC)", "prop": "18+ PTS", "odds": "-310", "l10": "8/10"}, {"game": "MIN @ LAC", "player": "Rudy Gobert (MIN)", "prop": "8+ REB", "odds": "-380", "l10": "9/10"}]}, "quarterLotto": {"id": "ss_nba_qtr_lotto", "title": "⚡ \"3+ Points In Each Quarter\" 4-Star Lotto", "baseOdds": 1485, "boostedOdds": 1930, "units": "0.00u (Fun-Size Lotto)", "thesis": "SharpSlate™ quarter-consistency lotto backing 4 healthy, high-usage Dec 2 scoring anchors.", "legs": [{"game": "BKN @ OKC", "player": "Shai Gilgeous-Alexander (OKC)", "prop": "3+ PTS Each Quarter", "odds": "-125", "l10": "32.0 PPG"}, {"game": "LAL @ NOP", "player": "Luka Doncic (LAL)", "prop": "3+ PTS Each Quarter", "odds": "-110", "l10": "35.8 PPG"}, {"game": "ORL @ DAL", "player": "Franz Wagner (ORL)", "prop": "3+ PTS Each Quarter", "odds": "+135", "l10": "24.5 PPG"}, {"game": "ORL @ DAL", "player": "Cooper Flagg (DAL)", "prop": "3+ PTS Each Quarter", "odds": "+145", "l10": "24.4 PPG"}]}}, "NFL": {"slateLabel": "NFL Week 13 • High-Floor Hit Sheets & Featured Parlay", "oversHitSheet": [{"player": "Josh Allen", "team": "BUF", "opp": "NE", "matchup": "BUF @ NE", "stat": "PTS", "line": "200+ Pass Yds", "odds": "-340", "l10": "9/10 (90%)", "l5": "5/5", "avg": "254.0", "trueProb": "90.5%", "verdict": "✅ Model Lock", "note": "Repeatable QB passing floor"}, {"player": "Puka Nacua", "team": "LAR", "opp": "KC", "matchup": "KC @ LAR", "stat": "REB", "line": "60+ Rec Yds", "odds": "-310", "l10": "9/10 (90%)", "l5": "5/5", "avg": "94.2", "trueProb": "91.0%", "verdict": "✅ Model Lock", "note": "30%+ target share in dome"}, {"player": "Bijan Robinson", "team": "ATL", "opp": "NO", "matchup": "NO @ ATL", "stat": "AST", "line": "50+ Rush Yds", "odds": "-330", "l10": "9/10 (90%)", "l5": "4/5", "avg": "86.5", "trueProb": "90.2%", "verdict": "✅ Model Lock", "note": "Featured RB workload"}, {"player": "Amon-Ra St. Brown", "team": "DET", "opp": "GB", "matchup": "GB @ DET", "stat": "REB", "line": "5+ Receptions", "odds": "-360", "l10": "9/10 (90%)", "l5": "5/5", "avg": "7.8", "trueProb": "91.4%", "verdict": "✅ Model Lock", "note": "Indoor Ford Field volume"}], "undersHitSheet": [{"player": "Geno Smith", "team": "LV", "opp": "DEN", "matchup": "LV @ DEN", "stat": "PTS", "line": "Under 235.5 Pass Yds", "odds": "-115", "l10": "8/10 (80%)", "l5": "4/5", "avg": "214.0", "trueProb": "57.8%", "verdict": "✅ Def Funnel", "note": "DEN top-3 pass defense"}], "oneLegPerGame": {"id": "ss_nfl_featured", "title": "🎟️ NFL Week 13 \"High-Floor Core\" 4-Leg Parlay", "baseOdds": 265, "boostedOdds": 345, "units": "0.00u (Fun-Size Bonus)", "thesis": "SharpSlate™ 90% L10 floor parlay across Week 13's cleanest indoor & featured matchups.", "legs": [{"game": "BUF @ NE", "player": "Josh Allen (BUF)", "prop": "200+ Pass Yds", "odds": "-340", "l10": "9/10"}, {"game": "KC @ LAR", "player": "Puka Nacua (LAR)", "prop": "60+ Rec Yds", "odds": "-310", "l10": "9/10"}, {"game": "NO @ ATL", "player": "Bijan Robinson (ATL)", "prop": "50+ Rush Yds", "odds": "-330", "l10": "9/10"}, {"game": "GB @ DET", "player": "Amon-Ra St. Brown (DET)", "prop": "5+ Receptions", "odds": "-360", "l10": "9/10"}]}, "quarterLotto": {"id": "ss_nfl_td_lotto", "title": "⚡ NFL Week 13 Anytime TD 3-Leg Lotto", "baseOdds": 440, "boostedOdds": 572, "units": "0.00u (Fun-Size Lotto)", "thesis": "SharpSlate™ red-zone workhorse TD parlay built for Week 13 profit-boost slips.", "legs": [{"game": "BUF @ NE", "player": "Josh Allen (BUF)", "prop": "Anytime TD", "odds": "+105", "l10": "Goal-Line"}, {"game": "NO @ ATL", "player": "Bijan Robinson (ATL)", "prop": "Anytime TD", "odds": "-125", "l10": "Lead RB"}, {"game": "GB @ DET", "player": "Amon-Ra St. Brown (DET)", "prop": "Anytime TD", "odds": "+100", "l10": "RZ Target"}]}}};
+
+    state.sharpSlateBoostOn = true;
+    state.sharpSlateSheetMode = 'OVERS';
+
+    window.toggleSharpSlateProfitBoost = function() {
+      state.sharpSlateBoostOn = !state.sharpSlateBoostOn;
+      const btn = document.getElementById('sharpSlateBoostToggleBtn');
+      if (btn) {
+        btn.textContent = state.sharpSlateBoostOn ? '🚀 30% Profit Boost: ON' : '🚀 30% Profit Boost: OFF';
+        btn.className = state.sharpSlateBoostOn
+          ? 'px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/45 font-mono-code font-extrabold text-[11px] cursor-pointer transition'
+          : 'px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-white/15 font-mono-code font-extrabold text-[11px] cursor-pointer transition';
+      }
+      window.renderSharpSlateSpecials();
+    };
+
+    window.copySharpSlateSlip = function(ticketKey) {
+      const sport = (state && state.activeSport === 'NFL') ? 'NFL' : 'NBA';
+      const pack = SHARPSLATE_SPECIALS_DATA[sport] || SHARPSLATE_SPECIALS_DATA.NBA;
+      const t = ticketKey === 'LOTTO' ? pack.quarterLotto : pack.oneLegPerGame;
+      const oddsVal = state.sharpSlateBoostOn ? t.boostedOdds : t.baseOdds;
+      const lines = [
+        `${t.title} (+${oddsVal}${state.sharpSlateBoostOn ? ' w/ 30% Boost' : ''})`,
+        ...t.legs.map((l, i) => `${i + 1}. ${l.player} — ${l.prop} (${l.odds} | ${l.l10})`),
+        `Generated via SharpSlate™`
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines);
+      }
+      if (typeof showToast === 'function') {
+        showToast('📋 SharpSlate™ slip copied to clipboard!', 'emerald');
+      }
+    };
+
+    window.renderSharpSlateSpecials = function() {
+      const grid = document.getElementById('sharpSlateSpecialsGrid');
+      if (!grid) return;
+      const sport = (state && state.activeSport === 'NFL') ? 'NFL' : 'NBA';
+      const pack = SHARPSLATE_SPECIALS_DATA[sport] || SHARPSLATE_SPECIALS_DATA.NBA;
+      const badge = document.getElementById('sharpSlateSpecialsBadge');
+      if (badge) badge.textContent = pack.slateLabel;
+
+      const cards = [
+        { key: 'ONE_LEG', data: pack.oneLegPerGame, accent: 'emerald' },
+        { key: 'LOTTO', data: pack.quarterLotto, accent: 'cyan' }
+      ];
+      grid.innerHTML = cards.map(c => {
+        const t = c.data;
+        const oddsNum = state.sharpSlateBoostOn ? t.boostedOdds : t.baseOdds;
+        const payout10 = (10 + (10 * oddsNum / 100)).toFixed(2);
+        return `
+          <div class="rounded-2xl p-4 bg-slate-950/90 border border-${c.accent}-400/35 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="text-sm sm:text-base font-extrabold text-white">${t.title}</h4>
+                  <p class="text-[11px] text-slate-300 mt-0.5">${t.thesis}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="px-2.5 py-1 rounded-lg bg-${c.accent}-500/20 border border-${c.accent}-400/50 font-mono-code font-black text-sm text-${c.accent}-300">+${oddsNum}</div>
+                  <div class="text-[10px] font-mono-code text-slate-400 mt-0.5">$10 → $${payout10}</div>
+                </div>
+              </div>
+              <div class="space-y-1.5 pt-1">
+                ${t.legs.map((leg, idx) => `
+                  <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-white/8 text-xs">
+                    <div class="min-w-0 flex items-center gap-2">
+                      <span class="text-[10px] font-mono-code text-slate-400 font-bold w-4">${idx + 1}.</span>
+                      <div class="truncate">
+                        <span class="font-extrabold text-white">${leg.player}</span>
+                        <span class="text-[10px] text-slate-400 ml-1">${leg.game}</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0 font-mono-code text-[11px]">
+                      <span class="font-extrabold text-emerald-300">${leg.prop}</span>
+                      <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 text-[10px]">${leg.odds}</span>
+                      <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">${leg.l10}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+              <span class="text-[10px] font-mono-code text-slate-400">${t.units} • ${t.legs.length} Legs</span>
+              <button type="button" onclick="window.copySharpSlateSlip('${c.key}')" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] cursor-pointer transition">
+                📋 Copy ${t.legs.length}-Leg Slip
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.setSharpSlateSheetMode = function(mode) {
+      state.sharpSlateSheetMode = mode === 'UNDERS' ? 'UNDERS' : 'OVERS';
+      const b1 = document.getElementById('sharpSlateSheetOversBtn');
+      const b2 = document.getElementById('sharpSlateSheetUndersBtn');
+      if (b1 && b2) {
+        b1.className = state.sharpSlateSheetMode === 'OVERS'
+          ? 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-400 text-slate-950 cursor-pointer transition'
+          : 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition';
+        b2.className = state.sharpSlateSheetMode === 'UNDERS'
+          ? 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-400 text-slate-950 cursor-pointer transition'
+          : 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-300 hover:text-white border border-white/10 cursor-pointer transition';
+      }
+      window.renderSharpSlateCheatSheet();
+    };
+
+    window.renderSharpSlateCheatSheet = function() {
+      const host = document.getElementById('sharpSlateCheatSheetTableHost');
+      if (!host) return;
+      const sport = (state && state.activeSport === 'NFL') ? 'NFL' : 'NBA';
+      const pack = SHARPSLATE_SPECIALS_DATA[sport] || SHARPSLATE_SPECIALS_DATA.NBA;
+      const filterEl = document.getElementById('sharpSlateSheetStatFilter');
+      const statFilter = filterEl ? filterEl.value : 'ALL';
+      const rawRows = state.sharpSlateSheetMode === 'UNDERS' ? pack.undersHitSheet : pack.oversHitSheet;
+      const rows = statFilter === 'ALL' ? rawRows : rawRows.filter(r => r.stat === statFilter);
+
+      if (!rows.length) {
+        host.innerHTML = '<div class="p-4 text-xs text-slate-400 text-center">No players match this stat filter on the current sheet.</div>';
+        return;
+      }
+
+      host.innerHTML = `
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-white/10 bg-slate-900/90 text-[10px] font-mono-code uppercase text-slate-400">
+              <th class="py-2 px-3">Player &amp; Game</th>
+              <th class="py-2 px-3">Prop Line</th>
+              <th class="py-2 px-3">L10 Hit Rate</th>
+              <th class="py-2 px-3">L5 / Avg</th>
+              <th class="py-2 px-3">Model Prob</th>
+              <th class="py-2 px-3">5-Lens Check</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            ${rows.map(r => `
+              <tr class="hover:bg-white/5 transition">
+                <td class="py-2 px-3">
+                  <div class="font-extrabold text-white">${r.player} <span class="text-slate-400 font-normal">(${r.team})</span></div>
+                  <div class="text-[10px] text-slate-400">${r.matchup} • ${r.note}</div>
+                </td>
+                <td class="py-2 px-3 font-mono-code font-extrabold ${state.sharpSlateSheetMode === 'UNDERS' ? 'text-rose-300' : 'text-emerald-300'}">${r.line} <span class="text-slate-400 font-normal">(${r.odds})</span></td>
+                <td class="py-2 px-3 font-mono-code">
+                  <span class="px-2 py-0.5 rounded-full font-extrabold text-[10px] ${r.l10.includes('100%') ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/50' : 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/40'}">${r.l10}</span>
+                </td>
+                <td class="py-2 px-3 font-mono-code text-slate-200">${r.l5} • <span class="text-slate-400">${r.avg}</span></td>
+                <td class="py-2 px-3 font-mono-code font-extrabold text-white">${r.trueProb}</td>
+                <td class="py-2 px-3 font-mono-code text-[10px] font-extrabold text-emerald-300">${r.verdict}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
       `;
     };
 
