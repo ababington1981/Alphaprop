@@ -8608,12 +8608,16 @@ body { font-variant-numeric: tabular-nums; }
     }
 
     function oddsToImpliedProb(odds) {
-      if (odds > 0) return (100 / (odds + 100)) * 100;
-      return (Math.abs(odds) / (Math.abs(odds) + 100)) * 100;
+      const n = Number(odds);
+      if (!Number.isFinite(n) || n === 0) return 52.38;
+      if (n > 0) return (100 / (n + 100)) * 100;
+      return (Math.abs(n) / (Math.abs(n) + 100)) * 100;
     }
 
     function formatOdds(odds) {
-      return odds > 0 ? `+${odds}` : `${odds}`;
+      const n = Number(odds);
+      if (!Number.isFinite(n) || n === 0) return '-110';
+      return n > 0 ? `+${n}` : `${n}`;
     }
 
     function showToast(msg) {
@@ -9548,9 +9552,21 @@ updateBetSlipCartWidget();
       const games = SLATE_MATCHUPS || [];
       const promoted = [];
       const seenIds = new Set();
+      const activeSport = (state && state.activeSport) || 'NBA';
       (typeof OFFICIAL_GAME_LINES !== 'undefined' ? OFFICIAL_GAME_LINES : []).forEach(gl => {
+        if (gl.sport && gl.sport !== activeSport) return;
         if (!gl.date || gl.date === CURRENT_SLATE_DATE) {
-          promoted.push(gl);
+          promoted.push({
+            ...gl,
+            odds: formatOdds(gl.odds),
+            units: Number(gl.units || 1.0),
+            wave: gl.wave || gl.timing || '⚡ Official Lock',
+            edgeTxt: gl.edgeTxt || (gl.edgePts ? `+${Number(gl.edgePts).toFixed(1)} pts Edge${gl.ev ? ' • ' + gl.ev : ''}` : (gl.ev || 'Model Edge')),
+            tag: gl.tag || gl.badge || '🎯 True-Score™ Official Game Line',
+            tagClass: gl.tagClass || 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
+            vegasRef: gl.vegasRef || (gl.bookLine ? `Vegas: ${gl.bookLine}` : (gl.modelLine ? `Model: ${gl.modelLine}` : 'Verified Line')),
+            note: gl.note || gl.thesis || ''
+          });
           if (gl.id) seenIds.add(gl.id);
         }
       });
@@ -9592,7 +9608,7 @@ updateBetSlipCartWidget();
             vegasRef: `Vegas: ${spStr} • O/U ${bTot}`,
             tag: isDog ? '🛡️ 70/30 Split-Shield™ • Live Dog Value™' : '🎯 True-Score™ Side Auto-Promote',
             tagClass: isDog ? 'bg-amber-500/20 text-amber-300 border-amber-400/40' : 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
-            wave: '🌅 Pulse 3: 4:45 PM Pre-Tip Lock',
+            wave: '⚡ Pulse 3: 4:45 PM Pre-Tip Lock',
             note: g.coachNote || g.injuryNote || ''
           });
         } else if (Math.abs(totGap) >= 4.0) {
@@ -9608,7 +9624,7 @@ updateBetSlipCartWidget();
             vegasRef: `Vegas: ${spStr} • O/U ${bTot}`,
             tag: isUnder ? '🛑 Pace Drag™ Under Auto-Promote' : '🚀 Green-Light Pace™ Over Auto-Promote',
             tagClass: isUnder ? 'bg-rose-500/20 text-rose-300 border-rose-400/40' : 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
-            wave: '🌅 Pulse 3: 4:45 PM Pre-Tip Lock',
+            wave: '⚡ Pulse 3: 4:45 PM Pre-Tip Lock',
             note: g.coachNote || g.injuryNote || ''
           });
         }
@@ -9624,16 +9640,16 @@ updateBetSlipCartWidget();
         <div class="rounded-xl bg-slate-900/90 border border-white/10 p-3 flex flex-col justify-between gap-2.5">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-1 text-[10px] font-mono-code">
-              <span class="text-slate-300 font-bold">${item.matchup}</span>
-              <span class="px-1.5 py-0.5 rounded bg-slate-950 border border-white/10 text-emerald-300 font-bold">${item.wave}</span>
+              <span class="text-slate-300 font-bold">${item.matchup || ''}</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-950 border border-white/10 text-emerald-300 font-bold">${item.wave || item.timing || '⚡ Model Lock'}</span>
             </div>
             <div class="flex items-center justify-between gap-2">
-              <div class="text-base font-black text-white tracking-tight">${item.pick} <span class="text-xs font-mono-code text-emerald-400">(${item.odds})</span></div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-extrabold bg-cyan-500/20 text-cyan-200 border border-cyan-400/40">${item.edgeTxt}</span>
+              <div class="text-base font-black text-white tracking-tight">${item.pick || ''} <span class="text-xs font-mono-code text-emerald-400">(${formatOdds(item.odds)})</span></div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-extrabold bg-cyan-500/20 text-cyan-200 border border-cyan-400/40">${item.edgeTxt || item.ev || 'Model Edge'}</span>
             </div>
-            <div class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold border ${item.tagClass}">${item.tag}</div>
-            <div class="text-[11px] font-mono-code text-slate-300 pt-0.5">${item.modelScore}</div>
-            <div class="text-[10px] text-slate-400">${item.vegasRef} • ${item.note}</div>
+            <div class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold border ${item.tagClass || 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'}">${item.tag || item.badge || '🎯 True-Score™ Official Line'}</div>
+            <div class="text-[11px] font-mono-code text-slate-300 pt-0.5">${item.modelScore || ''}</div>
+            <div class="text-[10px] text-slate-400">${item.vegasRef || ''}${item.note ? ' • ' + item.note : ''}</div>
           </div>
           <div class="flex items-center justify-between pt-1 border-t border-white/10">
             <span class="text-[11px] font-mono-code font-extrabold text-emerald-300">${item.units.toFixed(1)}u Staked</span>
@@ -12060,7 +12076,7 @@ updateBetSlipCartWidget();
                     </span>
                     ${renderUpgradeBadgesHtml(item.propId || item.id, item, true)}
                   </div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">${live.clock} • Standard Line: <strong class="text-slate-300">${item.stdLine}</strong> (Cushion: <strong class="text-emerald-400">+${item.cushion} pts</strong>)</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">${live.clock} • Standard Line: <strong class="text-slate-300">${item.stdLine}</strong> (Cushion: <strong class="text-emerald-400">${String(item.cushion || "").startsWith("+") ? item.cushion : "+" + item.cushion}</strong>)</div>
                 </div>
               </div>
 
@@ -12086,7 +12102,7 @@ updateBetSlipCartWidget();
               return `
                 <div class="rounded-xl bg-slate-950/80 border border-emerald-500/25 px-2.5 py-2 space-y-1">
                   <div class="flex items-center justify-between text-[10px] font-mono-code">
-                    <span class="text-emerald-300 font-bold">🛡️ Cushion Buffer: <strong>+${item.cushion}</strong> below Vegas</span>
+                    <span class="text-emerald-300 font-bold">🛡️ Cushion Buffer: <strong>${String(item.cushion || "").startsWith("+") ? item.cushion : "+" + item.cushion}</strong> below Vegas</span>
                     <span class="text-slate-400">Alt <strong class="text-emerald-300">${altN}</strong> → Std <strong class="text-white">${stdN}</strong></span>
                   </div>
                   <div class="og-cushion-track">
@@ -21112,7 +21128,7 @@ updateBetSlipCartWidget();
           ? '🏈 SharpSlate NFL • Early Week 13 Lines, Injuries & End-Zone Picks Synced'
           : NBA_BANNER_SNAPSHOT.recheckTimestampBadge);
         setElTxt('alt90SlateDateBadge', isNfl
-          ? `NFL Week 12 Thanksgiving (Thu–Fri Nov 26–27) • ${(ALT_90_COVER_ROSTER || []).length} Matchup-Synced High-Floor Alt-Lines`
+          ? `NFL Week 13 (Thu–Mon Dec 3–7) • ${(ALT_90_COVER_ROSTER || []).length} Matchup-Synced High-Floor Alt-Lines`
           : NBA_BANNER_SNAPSHOT.alt90SlateDateBadge);
         if (isNfl) {
           const nflDfsWins = (DFS_HISTORICAL_LEDGER || []).filter(r => r.result === 'WON').length;
@@ -22206,7 +22222,7 @@ updateBetSlipCartWidget();
         if (typeof showToast === 'function') {
           showToast(
             target === 'NFL'
-              ? '🏈 Switched to NFL Week 12 Thanksgiving (Gridiron Edge+ v4.5) — All 9 Tabs Unlocked!'
+              ? '🏈 Switched to NFL Week 13 (Gridiron Edge+ v4.7) — All Tabs Unlocked!'
               : '🏀 Switched to NBA Slate (SharpSlate™ Pro) — All 9 Tabs Synced!',
             target === 'NFL' ? 'amber' : 'emerald'
           );
