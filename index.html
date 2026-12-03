@@ -5938,11 +5938,11 @@ body { font-variant-numeric: tabular-nums; }
         if (fouls >= 5) foulPenaltyMins = 8.5;
         remMins = Math.max(0, remMins - foulPenaltyMins);
 
-        if (liveMargin >= 18 && effMins >= 18) {
+        if (Math.abs(liveMargin) >= 18 && effMins >= 18) {
           blowoutPenaltyMins = 5.5;
           blowoutWarning = true;
-        } else if (liveMargin >= 11 && (String(p.id) === 'b1' || String(p.id) === 'b2')) {
-          blowoutPenaltyMins = 3.0;
+        } else if (Math.abs(liveMargin) >= 14 && effMins >= 24) {
+          blowoutPenaltyMins = 2.5;
           blowoutWarning = true;
         }
         remMins = Math.max(0, remMins - blowoutPenaltyMins);
@@ -5980,10 +5980,16 @@ body { font-variant-numeric: tabular-nums; }
       // 5. Projected Rest-of-Game (RoG) Final Stat
       const projFinal = isFinal ? current : +(current + (regressedRate * remMins)).toFixed(1);
 
-      // 6. Required Remaining Production Rate to Cash Over
+      // 6. Required Remaining Production Rate (OVER) or Max Allowed Pace / Cushion Left (UNDER)
       const minNeededTotal = p.side === 'OVER' ? Math.ceil(line + 0.01) : Math.floor(line - 0.01);
-      const neededToCash = p.side === 'OVER' ? Math.max(0, minNeededTotal - current) : Math.max(0, minNeededTotal - current);
-      const reqRemRatePerMin = remMins > 0 ? +(Math.max(0, (line + 0.5) - current) / remMins).toFixed(2) : 0.00;
+      const neededToCash = p.side === 'OVER'
+        ? Math.max(0, minNeededTotal - current)
+        : Math.max(0, Math.floor(line) - current);
+      const reqRemRatePerMin = remMins > 0
+        ? (p.side === 'OVER'
+            ? +(Math.max(0, (line + 0.5) - current) / remMins).toFixed(2)
+            : +(Math.max(0, (line - 0.5) - current) / remMins).toFixed(2))
+        : 0.00;
 
       // 7. Sport-Calibrated Live True Hit Probability (Fixes NBA 4.65 sigma bug on 250-yd NFL props!)
       let liveProb = p.trueProb;
@@ -13870,6 +13876,11 @@ updateBetSlipCartWidget();
         const pRes = await fetch(proxyUrl, { cache: 'no-store' });
         if (pRes.ok) return await pRes.json();
       } catch (err2) {}
+      try {
+        const proxyUrl2 = `https://corsproxy.io/?${encodeURIComponent(espnUrl)}`;
+        const pRes2 = await fetch(proxyUrl2, { cache: 'no-store' });
+        if (pRes2.ok) return await pRes2.json();
+      } catch (err3) {}
       return null;
     }
 
@@ -13959,6 +13970,10 @@ updateBetSlipCartWidget();
                   stateStr
                 );
                 teamsBox.forEach(tb => {
+                  const nflTeamAbbr = normalizeEspnTeamAbbr(tb.team && tb.team.abbreviation);
+                  const nflSignedMargin = nflTeamAbbr === awayAbbr
+                    ? (awayScore - homeScore)
+                    : (nflTeamAbbr === homeAbbr ? (homeScore - awayScore) : liveMargin);
                   (tb.statistics || []).forEach(statsGroup => {
                     const catName = String(statsGroup.name || '').toLowerCase();
                     if (!['passing', 'rushing', 'receiving'].includes(catName)) return;
@@ -13983,7 +13998,7 @@ updateBetSlipCartWidget();
                           rushAtt: 0, rushYds: 0, rushTd: 0,
                           receptions: 0, recYds: 0, recTd: 0, targets: 0,
                           anytimeTd: 0, rushRecYds: 0, passRushYds: 0,
-                          mins: nflElapsedMins, fouls: 0, statusDetail, liveMargin,
+                          mins: nflElapsedMins, fouls: 0, statusDetail, liveMargin: nflSignedMargin, teamMargin: nflSignedMargin,
                           isFinal, gameDate: evGameDate, dnp: false
                         };
                       }
@@ -14034,10 +14049,15 @@ updateBetSlipCartWidget();
                   const minIdx = keys.indexOf('MIN');
                   const pfIdx = keys.indexOf('PF');
 
+                  const boxTeamAbbr = normalizeEspnTeamAbbr(tb.team && tb.team.abbreviation);
+                  const teamSignedMargin = boxTeamAbbr === awayAbbr
+                    ? (awayScore - homeScore)
+                    : (boxTeamAbbr === homeAbbr ? (homeScore - awayScore) : liveMargin);
                   (statsGroup.athletes || []).forEach(ath => {
                     const name = (ath.athlete && ath.athlete.displayName) || '';
                     const st = ath.stats || [];
-                    if (!name || st.length === 0) return;
+                    const isExplicitDnp = Boolean(ath.didNotPlay);
+                    if (!name || (st.length === 0 && !isExplicitDnp)) return;
                     const pts = ptsIdx >= 0 ? (parseFloat(st[ptsIdx]) || 0) : 0;
                     const reb = rebIdx >= 0 ? (parseFloat(st[rebIdx]) || 0) : 0;
                     const ast = astIdx >= 0 ? (parseFloat(st[astIdx]) || 0) : 0;
@@ -14053,7 +14073,7 @@ updateBetSlipCartWidget();
                     const shootSplit = [fgStr ? `${fgStr} FG` : '', fg3Str && fg3Str !== '0-0' ? `${fg3Str} 3PT` : '', ftStr && ftStr !== '0-0' ? `${ftStr} FT` : ''].filter(Boolean).join(', ');
 
                     playerStatsMap[normalizePlayerKey(name)] = {
-                      pts, reb, ast, stl, blk, fg3, fg3Str, shootSplit, mins, fouls, statusDetail, liveMargin,
+                      pts, reb, ast, stl, blk, fg3, fg3Str, shootSplit, mins, fouls, statusDetail, liveMargin, teamMargin: teamSignedMargin,
                       stocks: stl + blk,
                       pra: pts + reb + ast,
                       pr: pts + reb,
@@ -14188,6 +14208,27 @@ updateBetSlipCartWidget();
             };
             state.liveTracking.props[b.id] = updatedEntry;
             state.liveTracking.props['p_prom_' + b.id] = { ...updatedEntry };
+          });
+
+          // 2B. Store full playerStatsMap & sync ALL 90% Alt-Floor Roster legs dynamically
+          state.liveTracking.playerStatsMap = playerStatsMap;
+          (typeof ALT_90_COVER_ROSTER !== 'undefined' ? ALT_90_COVER_ROSTER : []).forEach(altItem => {
+            const box = findPlayerBoxMatch(altItem.player, playerStatsMap);
+            if (!box) return;
+            const actualVal = computePropStatFromBox(altItem.stat, box);
+            const keyId = altItem.propId || altItem.id;
+            if (!state.liveTracking.props[keyId] || String(keyId).startsWith('alt')) {
+              state.liveTracking.props[keyId] = {
+                targetMins: isNflLive ? 60.0 : 34.0,
+                current: box.dnp ? 0 : actualVal,
+                mins: box.dnp ? 0 : (box.mins > 0 ? +box.mins.toFixed(1) : 0),
+                fouls: box.dnp ? 0 : (box.fouls || 0),
+                liveMargin: box.liveMargin || 0,
+                status: box.dnp ? 'VOID' : (box.isFinal ? 'FINAL' : 'LIVE'),
+                clock: box.dnp ? `⚪ DNP (${box.statusDetail || 'VOID'})` : (box.statusDetail || altItem.matchup),
+                boxLine: box.dnp ? 'DNP — Scratch' : (isNflLive ? (box.nflBoxLine || `${actualVal}`) : `${box.pts || 0} PTS, ${box.reb || 0} REB, ${box.ast || 0} AST`)
+              };
+            }
           });
 
           // 3. Sync Special Parlay & 90% Alt-Floor 3PT Legs (p_kyrie_3pt, p_maxey_3pt, team_dal)
@@ -17149,7 +17190,7 @@ updateBetSlipCartWidget();
       const hubEspnBtn = document.getElementById('hubSyncEspnBoxBtn');
       if (hubEspnBtn) {
         hubEspnBtn.addEventListener('click', () => {
-          setLiveQuarterState('LIVE');
+          state.liveTracking.activeQuarter = 'REALTIME';
           autoGradeFromEspnBoxScores(false);
         });
       }
