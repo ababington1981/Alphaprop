@@ -6277,31 +6277,18 @@ body { font-variant-numeric: tabular-nums; }
         const text = (leg.player || '') + ' ' + (leg.alt || leg.ceiling || '');
         const textLower = text.toLowerCase();
 
-        // 1. Dynamically resolve Prop ID from active state.props & state.bubbleWatchlist (never stale!)
+        // 1. Dynamically resolve player & exact stat from live ESPN playerStatsMap / parlayProps first (zero stale IDs!)
         let propId = null;
-        const isThreePtLeg = textLower.includes('three') || textLower.includes('3pm') || textLower.includes('splash');
+        const isThreePtLeg = textLower.includes('three') || textLower.includes('3pm') || textLower.includes('3pt') || textLower.includes('splash');
         const legPlayerClean = String(leg.player || '').split('(')[0].split('[')[0].trim().toLowerCase();
+        const legPlayerNorm = typeof normalizePlayerKey === 'function' ? normalizePlayerKey(legPlayerClean) : legPlayerClean;
         const allPool = [...(state.props || []), ...(state.bubbleWatchlist || [])];
         const matchedObj = allPool.find(item => {
           const pn = String(item.player || '').toLowerCase();
-          return pn && (legPlayerClean.includes(pn) || pn.includes(legPlayerClean) || (pn.split(' ').pop().length > 3 && legPlayerClean.includes(pn.split(' ').pop())));
+          const pnNorm = typeof normalizePlayerKey === 'function' ? normalizePlayerKey(pn) : pn;
+          return pnNorm && legPlayerNorm && (pnNorm === legPlayerNorm || legPlayerNorm.includes(pnNorm) || pnNorm.includes(legPlayerNorm));
         });
         if (matchedObj) propId = matchedObj.id;
-        else if (textLower.includes('maxey')) propId = 'p1';
-        else if (textLower.includes('jokic') || textLower.includes('jokić')) propId = 'p2';
-        else if (textLower.includes('mitchell')) propId = 'p3';
-        else if (textLower.includes('wagner')) propId = 'p4';
-        else if (textLower.includes('williamson') || textLower.includes('zion')) propId = 'p5';
-        else if (textLower.includes('booker')) propId = 'p6';
-        else if (textLower.includes('jalen johnson')) propId = 'p7';
-        else if (textLower.includes('quickley')) propId = 'p8';
-        else if (textLower.includes('alexander-walker')) propId = 'p9';
-        else if (textLower.includes('powell')) propId = 'p10';
-        else if (textLower.includes('gilgeous-alexander') || textLower.includes('sga')) propId = 'b1';
-        else if (textLower.includes('sengun') || textLower.includes('şengün')) propId = 'b2';
-        else if (textLower.includes('podziemski')) propId = 'b3';
-        else if (textLower.includes('doncic') || textLower.includes('dončić')) propId = 'b4';
-        else if (textLower.includes('cunningham')) propId = 'b5';
 
         const rawSpec = String(leg.alt || leg.ceiling || '');
         const specNoParens = rawSpec.replace(/\([^)]*\)/g, '').trim();
@@ -6347,17 +6334,76 @@ body { font-variant-numeric: tabular-nums; }
           }
         }
 
+        // Resolve exact stat type for this specific parlay leg
+        const resolvedLegStat = (() => {
+          if (isAtdLeg) return 'ATD';
+          if (isMultiTdLeg) return legStatUpper === 'PASS_TDS' ? 'PASS_TDS' : 'TDS';
+          if (isRushYdsLeg) return 'RUSH_YDS';
+          if (isRecYdsLeg) return 'REC_YDS';
+          if (isPassYdsLeg) return 'PASS_YDS';
+          if (isRecCountLeg) return 'REC';
+          if (isThreePtLeg || legStatUpper === '3PM' || legStatUpper === '3PT') return '3PM';
+          if (legStatUpper === 'PRA' || legStatUpper === 'PTS+REB+AST' || /pra|pts\+reb\+ast/i.test(specNoParens)) return 'PRA';
+          if (legStatUpper === 'PTS+REB' || legStatUpper === 'P+R' || /p\+r|pts\+reb/i.test(specNoParens)) return 'PTS+REB';
+          if (legStatUpper === 'PTS+AST' || legStatUpper === 'P+A' || /p\+a|pts\+ast/i.test(specNoParens)) return 'PTS+AST';
+          if (legStatUpper === 'REB+AST' || legStatUpper === 'R+A' || /r\+a|reb\+ast/i.test(specNoParens)) return 'REB+AST';
+          if (legStatUpper === 'STOCKS' || legStatUpper === 'STL+BLK' || /stocks|stl\+blk/i.test(specNoParens)) return 'STOCKS';
+          if (legStatUpper === 'REB' || /reb|rebounds/i.test(specNoParens)) return 'REB';
+          if (legStatUpper === 'AST' || /ast|assists/i.test(specNoParens)) return 'AST';
+          if (legStatUpper === 'PTS' || /pts|points/i.test(specNoParens)) return 'PTS';
+          return legStatUpper || 'PTS';
+        })();
+
         let current = 0;
         let clock = '⏱️ Pre-Tip Ready';
         let mins = 0;
-        let targetMins = propId === 'team_lac' ? 48.0 : 34.0;
+        let targetMins = state.activeSport === 'NFL' ? 60.0 : 34.0;
         let legStatus = 'PRE';
         let boxLine = '';
 
-        if (propId && liveState.props && liveState.props[propId]) {
+        // Primary Source: Live ESPN box score for ANY player on the slate (including parlay-only players!)
+        const espnBox = (liveState.playerStatsMap && typeof findPlayerBoxMatch === 'function')
+          ? findPlayerBoxMatch(cleanLegPlayer, liveState.playerStatsMap)
+          : null;
+        const cachedParlayBox = (liveState.parlayProps && liveState.parlayProps[legPlayerNorm]) || null;
+
+        if (espnBox && typeof computePropStatFromBox === 'function') {
+          const isDnpBox = !!espnBox.dnp;
+          current = isDnpBox ? 0 : computePropStatFromBox(resolvedLegStat, espnBox);
+          clock = isDnpBox ? `⚪ DNP (${espnBox.statusDetail || 'VOID'})` : (espnBox.statusDetail || 'LIVE');
+          mins = isDnpBox ? 0 : (espnBox.mins > 0 ? +espnBox.mins.toFixed(1) : 0);
+          targetMins = espnBox.isNfl ? 60.0 : 34.0;
+          legStatus = isDnpBox ? 'VOID' : (espnBox.isFinal ? 'FINAL' : 'LIVE');
+          boxLine = isDnpBox
+            ? 'DNP — Scratch'
+            : (espnBox.isNfl
+                ? (espnBox.nflBoxLine || `${current} ${resolvedLegStat}`)
+                : `${espnBox.pts || 0} PTS, ${espnBox.reb || 0} REB, ${espnBox.ast || 0} AST${espnBox.shootSplit ? ' (' + espnBox.shootSplit + ')' : ''}`);
+        } else if (cachedParlayBox) {
+          current = typeof computePropStatFromBox === 'function' ? computePropStatFromBox(resolvedLegStat, cachedParlayBox) : (cachedParlayBox.current || 0);
+          clock = cachedParlayBox.clock || 'LIVE';
+          mins = cachedParlayBox.mins || 0;
+          targetMins = cachedParlayBox.targetMins || targetMins;
+          legStatus = cachedParlayBox.status || 'PRE';
+          boxLine = cachedParlayBox.boxLine || '';
+        } else if (propId && liveState.props && liveState.props[propId]) {
           const lp = liveState.props[propId];
-          if (isThreePtLeg && lp.fg3 !== undefined) {
+          if (resolvedLegStat === '3PM' && lp.fg3 !== undefined) {
             current = lp.fg3 || 0;
+          } else if (resolvedLegStat === 'REB' && lp.reb !== undefined) {
+            current = lp.reb || 0;
+          } else if (resolvedLegStat === 'AST' && lp.ast !== undefined) {
+            current = lp.ast || 0;
+          } else if (resolvedLegStat === 'PTS' && lp.pts !== undefined) {
+            current = lp.pts || 0;
+          } else if (resolvedLegStat === 'PRA' && lp.pra !== undefined) {
+            current = lp.pra || 0;
+          } else if (resolvedLegStat === 'PTS+REB' && lp.pts !== undefined && lp.reb !== undefined) {
+            current = (lp.pts || 0) + (lp.reb || 0);
+          } else if (resolvedLegStat === 'PTS+AST' && lp.pts !== undefined && lp.ast !== undefined) {
+            current = (lp.pts || 0) + (lp.ast || 0);
+          } else if (resolvedLegStat === 'REB+AST' && lp.reb !== undefined && lp.ast !== undefined) {
+            current = (lp.reb || 0) + (lp.ast || 0);
           } else if ((isAtdLeg || isMultiTdLeg) && lp.totalTds !== undefined) {
             current = lp.totalTds || 0;
           } else if (isRushYdsLeg && lp.rushYds !== undefined) {
@@ -6373,7 +6419,7 @@ body { font-variant-numeric: tabular-nums; }
           }
           clock = lp.clock || 'LIVE';
           mins = lp.mins || 0;
-          targetMins = lp.targetMins || (propId === 'team_lac' ? 48.0 : 34.0);
+          targetMins = lp.targetMins || targetMins;
           legStatus = lp.status || 'PRE';
           boxLine = lp.boxLine || '';
         }
@@ -10098,6 +10144,46 @@ updateBetSlipCartWidget();
                   ${rt.status === 'UPGRADED' ? '🔼 Upgraded' : (rt.status === 'HELD' ? '🟢 Playable' : (rt.status === 'DECREASED' ? '🟡 Trim 50%' : '🛑 Steamed'))}
                 </span>
               </div>
+
+              <!-- LIVE STAT PROGRESS BAR ON FRONT OF VIP CARD (Shows Real-Time ESPN Box Score Updates) -->
+              ${(() => {
+                const lpStatus = (livePropData && livePropData.status) || 'PRE';
+                const isLiveOrFinal = lpStatus === 'LIVE' || lpStatus === 'FINAL' || lpStatus === 'VOID' || lpStatus === 'PROTECTED' || live.current > 0 || live.mins > 0;
+                const lineVal = Number(p.line || 10);
+                const curVal = Number(live.current || 0);
+                const projVal = Number(live.projFinal || lineVal);
+                const maxScale = Math.max(lineVal * 1.30, projVal * 1.12, curVal + 2, 5);
+                const curPct = Math.min(100, Math.max(isLiveOrFinal ? 4 : 0, Math.round((curVal / maxScale) * 100)));
+                const linePct = Math.min(94, Math.max(15, Math.round((lineVal / maxScale) * 100)));
+                const projPct = Math.min(98, Math.max(6, Math.round((projVal / maxScale) * 100)));
+                const isGood = p.side === 'UNDER' ? projVal < lineVal : projVal >= lineVal;
+                if (!isLiveOrFinal) {
+                  return `
+                    <div data-vip-live-track="${p.id}" class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-950/75 border border-white/8 text-[10px] font-mono-code">
+                      <span class="text-slate-300 truncate">⏱️ ${(livePropData && livePropData.clock) || p.matchup}</span>
+                      <span class="text-cyan-300 font-bold shrink-0">Live: 0 / ${lineVal} ${window.formatStatLabel(p.stat)}</span>
+                    </div>
+                  `;
+                }
+                return `
+                  <div data-vip-live-track="${p.id}" class="rounded-xl bg-slate-950/90 border ${isGood ? 'border-emerald-400/40' : 'border-amber-400/40'} px-2.5 py-2 space-y-1.5">
+                    <div class="flex items-center justify-between gap-1.5 text-[10px] font-mono-code">
+                      <span class="font-extrabold text-white truncate">${(livePropData && livePropData.clock) || '🟢 LIVE'}</span>
+                      <span class="px-1.5 py-0.5 rounded font-extrabold shrink-0 ${live.badgeClass || 'bg-emerald-500/20 text-emerald-300'}">${live.badgeLabel || '🟢 LIVE'}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[10.5px] font-mono-code">
+                      <span class="text-slate-200">Live: <strong class="text-white text-xs">${curVal}</strong> / ${lineVal} ${window.formatStatLabel(p.stat)} <span class="text-slate-400">(${live.mins || 0}m)</span></span>
+                      <span class="font-extrabold ${isGood ? 'text-emerald-400' : 'text-amber-300'}">Proj ${projVal} (${(live.liveProb || 50).toFixed(0)}%)</span>
+                    </div>
+                    <div class="og-pace-track">
+                      <div style="position:absolute;left:0;top:0;bottom:0;width:${curPct}%;background:${isGood ? 'linear-gradient(90deg,#059669,#34d399)' : 'linear-gradient(90deg,#d97706,#fbbf24)'};border-radius:999px;"></div>
+                      <div title="Target Line ${lineVal}" style="position:absolute;left:${linePct}%;top:-3px;bottom:-3px;width:2.5px;background:#fbbf24;box-shadow:0 0 6px rgba(251,191,36,0.9);"></div>
+                      <div title="Projected Final ${projVal}" style="position:absolute;left:calc(${projPct}% - 4px);top:-1px;width:9px;height:9px;border-radius:999px;background:#38bdf8;border:1.5px solid #020617;box-shadow:0 0 8px rgba(56,189,248,0.95);"></div>
+                    </div>
+                    ${livePropData && livePropData.boxLine ? `<div class="text-[9.5px] font-mono-code text-cyan-300/90 truncate">📊 ${livePropData.boxLine}</div>` : ''}
+                  </div>
+                `;
+              })()}
 
               <!-- 3-SECOND PICK CARD ELEMENT 3 & 4: True Prob vs. Book Implied Mini-Bar + 1-Tap Unit Size -->
               <div class="og-prob-compare-row">
@@ -14212,6 +14298,40 @@ updateBetSlipCartWidget();
 
           // 2B. Store full playerStatsMap & sync ALL 90% Alt-Floor Roster legs dynamically
           state.liveTracking.playerStatsMap = playerStatsMap;
+          state.liveTracking.parlayProps = state.liveTracking.parlayProps || {};
+          const allParlayLegsForSync = [
+            ...((typeof OFFICIAL_SGP_OF_DAY !== 'undefined' && OFFICIAL_SGP_OF_DAY && OFFICIAL_SGP_OF_DAY.legs) ? OFFICIAL_SGP_OF_DAY.legs : []),
+            ...((typeof SGP_SYSTEMS !== 'undefined' && Array.isArray(SGP_SYSTEMS)) ? SGP_SYSTEMS.flatMap(s => s.legs || []) : []),
+            ...((typeof MATCHUP_SGP_STUDIO !== 'undefined' && MATCHUP_SGP_STUDIO) ? Object.values(MATCHUP_SGP_STUDIO).flatMap(m => [...((m.safe && m.safe.legs) || []), ...((m.risky && m.risky.legs) || [])]) : []),
+            ...((typeof MOONSHOT_SYSTEMS !== 'undefined' && MOONSHOT_SYSTEMS) ? Object.values(MOONSHOT_SYSTEMS).flatMap(m => m.legs || []) : []),
+            ...((typeof CODY_BROWN_BETS_DATA !== 'undefined' && CODY_BROWN_BETS_DATA && CODY_BROWN_BETS_DATA[isNflLive ? 'NFL' : 'NBA']) ? [
+              ...((CODY_BROWN_BETS_DATA[isNflLive ? 'NFL' : 'NBA'].oneLegPerGame && CODY_BROWN_BETS_DATA[isNflLive ? 'NFL' : 'NBA'].oneLegPerGame.legs) || []),
+              ...((CODY_BROWN_BETS_DATA[isNflLive ? 'NFL' : 'NBA'].quarterLotto && CODY_BROWN_BETS_DATA[isNflLive ? 'NFL' : 'NBA'].quarterLotto.legs) || [])
+            ] : [])
+          ];
+          const syncedParlayKeys = new Set();
+          allParlayLegsForSync.forEach(leg => {
+            const cleanName = String((leg && leg.player) || '').replace(/\([^)]*\)|\[[^\]]*\]/g, '').trim();
+            if (!cleanName) return;
+            const pKey = normalizePlayerKey(cleanName);
+            if (!pKey || syncedParlayKeys.has(pKey)) return;
+            const box = findPlayerBoxMatch(cleanName, playerStatsMap);
+            if (!box) return;
+            syncedParlayKeys.add(pKey);
+            const isVoidDnp = !!box.dnp;
+            state.liveTracking.parlayProps[pKey] = {
+              ...box,
+              targetMins: isNflLive ? 60.0 : 34.0,
+              mins: isVoidDnp ? 0 : (box.mins > 0 ? +box.mins.toFixed(1) : 0),
+              status: isVoidDnp ? 'VOID' : (box.isFinal ? 'FINAL' : 'LIVE'),
+              clock: isVoidDnp ? `⚪ DNP (${box.statusDetail || 'VOID'})` : (box.statusDetail || 'LIVE'),
+              boxLine: isVoidDnp
+                ? 'DNP — Scratch'
+                : (isNflLive
+                    ? (box.nflBoxLine || 'Active in Game')
+                    : `${box.pts || 0} PTS, ${box.reb || 0} REB, ${box.ast || 0} AST${box.shootSplit ? ' (' + box.shootSplit + ')' : ''}`)
+            };
+          });
           (typeof ALT_90_COVER_ROSTER !== 'undefined' ? ALT_90_COVER_ROSTER : []).forEach(altItem => {
             const box = findPlayerBoxMatch(altItem.player, playerStatsMap);
             if (!box) return;
