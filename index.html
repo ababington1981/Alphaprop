@@ -1951,39 +1951,12 @@ body { font-variant-numeric: tabular-nums; }
   <!-- MAIN WORKSPACE CONTAINER -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 pb-24 space-y-4">
 
-    <!-- 🏆 HUGE +1980 MNF FLAGSHIP LOTTO WIN SPOTLIGHT BANNER -->
-    <section id="flagshipLottoSpotlightBanner" class="relative overflow-hidden rounded-2xl border border-amber-400/50 bg-gradient-to-r from-emerald-950/95 via-slate-950/95 to-amber-950/90 p-3.5 sm:p-4 shadow-2xl shadow-emerald-500/15 mb-4">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono-code font-black text-[10px] uppercase tracking-wider shadow-sm">
-              🏆 FLAGSHIP LOTTO CASHED • +1980
-            </span>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-mono-code font-extrabold text-[10px]">
-              🔥 4/4 LEGS SWEPT • 3-FOR-3 MNF PARLAY SWEEP
-            </span>
-          </div>
-          <h2 class="text-sm sm:text-base font-black text-white tracking-tight">
-            💥 MNF Passing + TD Shootout Lotto (<span class="text-amber-300 font-mono-code">+1980</span>) — <span class="text-emerald-400">ALL 4 LEGS HIT!</span>
-          </h2>
-          <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono-code">
-            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Bryce Young <strong>304/250</strong> Pass Yds ✅</span>
-            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Donovan Mitchell <strong>O25.5 PTS</strong> (-105) 🔥</span>
-            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Brandin Podziemski <strong>O18.5 PTS</strong> (+100) 🔥</span>
-            <span class="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-emerald-500/35 text-emerald-200">Pulse 1 Cushion SGP <strong>+142</strong> 🛡️</span>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" onclick="window.openWinReceiptModal('RECEIPT')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-emerald-400 hover:from-amber-300 hover:to-emerald-300 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition cursor-pointer flex items-center gap-1.5">
-            <span>🧾 Share CLV &amp; Win Receipt</span>
-          </button>
-          <button type="button" onclick="document.getElementById('flagshipLottoSpotlightBanner').classList.add('hidden')" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white text-[11px] font-bold border border-white/10 cursor-pointer" title="Dismiss banner">
-            ✕
-          </button>
-        </div>
-      </div>
-    </section>
+    
 
+
+    
+    <!-- AUTOMATIC DYNAMIC PRIOR-DAY WIN BANNER (Pulse 1 Rule: +3.00u+ Day | +250+ SGP | +1000+ Moonshot | Strict 24h Auto-Expiry) -->
+    <section id="dynamicPriorDayWinBanner" class="hidden glass-card rounded-2xl p-3.5 sm:p-4 border border-emerald-400/45 bg-gradient-to-r from-emerald-950/60 via-slate-950/95 to-cyan-950/50 shadow-lg" aria-live="polite"></section>
 
     <!-- KPI SUMMARY STRIP (Displayed on Tab 1 Today's Board Only) -->
     <section id="kpiSummarySection" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -4079,8 +4052,8 @@ body { font-variant-numeric: tabular-nums; }
               <h3 class="text-sm sm:text-base font-extrabold text-white">Bankroll Equity Curve (Net Units)</h3>
             </div>
             <div class="flex items-center gap-2">
-              <span id="equityCurveNetBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono-code font-extrabold text-xs">+0.00u</span>
-              <span id="equityCurvePeakBadge" class="px-2 py-1 rounded-full bg-slate-900 border border-white/10 text-slate-300 font-mono-code text-[10px] font-bold">Peak: +0.00u</span>
+              <span id="equityCurveNetBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono-code font-extrabold text-xs">+63.26u</span>
+              <span id="equityCurvePeakBadge" class="px-2 py-1 rounded-full bg-slate-900 border border-white/10 text-slate-300 font-mono-code text-[10px] font-bold">Peak: +94.03u</span>
             </div>
           </div>
           <div id="bankrollEquityCurveSvgHost" class="w-full overflow-hidden rounded-xl bg-slate-950/80 border border-white/5 p-2"></div>
@@ -4226,8 +4199,8 @@ body { font-variant-numeric: tabular-nums; }
               <h3 class="text-sm sm:text-base font-extrabold text-white">Bankroll Equity Curve (Net Units)</h3>
             </div>
             <div class="flex items-center gap-2">
-              <span class="js-equity-net-badge px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono-code font-extrabold text-xs">+0.00u</span>
-              <span class="js-equity-peak-badge px-2 py-1 rounded-full bg-slate-900 border border-white/10 text-slate-300 font-mono-code text-[10px] font-bold">Peak: +0.00u</span>
+              <span class="js-equity-net-badge px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono-code font-extrabold text-xs">+63.26u</span>
+              <span class="js-equity-peak-badge px-2 py-1 rounded-full bg-slate-900 border border-white/10 text-slate-300 font-mono-code text-[10px] font-bold">Peak: +94.03u</span>
             </div>
           </div>
           <div class="js-equity-curve-host w-full overflow-hidden rounded-xl bg-slate-950/80 border border-white/5 p-2"></div>
@@ -12720,6 +12693,8 @@ updateBetSlipCartWidget();
     }
 
     function renderRecapTab() {
+      if (typeof window.renderBankrollEquityAndClvDonut === 'function') window.renderBankrollEquityAndClvDonut();
+      if (typeof window.renderDynamicPriorDayWinBanner === 'function') window.renderDynamicPriorDayWinBanner();
       const selEl = document.getElementById('recapDateSelect');
       const selectedDate = (selEl && selEl.value) || '2026-11-25';
       const data = RECAP_ARCHIVE[selectedDate] || RECAP_ARCHIVE['2026-11-05'];
@@ -13269,8 +13244,10 @@ updateBetSlipCartWidget();
     window.renderBankrollEquityAndClvDonut = function() {
       const curveHost = document.getElementById('bankrollEquityCurveSvgHost');
       const donutHost = document.getElementById('clvDonutSvgHost');
-      if (!curveHost && !donutHost) return;
-      const rows = (state.ledger || []).slice();
+      const altCurveHosts = document.querySelectorAll('.js-equity-curve-host');
+      const altDonutHosts = document.querySelectorAll('.js-clv-donut-host');
+      if (!curveHost && !donutHost && !altCurveHosts.length && !altDonutHosts.length) return;
+      const rows = (state.ledger && state.ledger.length ? state.ledger : (typeof INITIAL_LEDGER !== 'undefined' ? INITIAL_LEDGER : [])).slice();
 
       const byDate = {};
       rows.forEach(r => {
@@ -13294,7 +13271,7 @@ updateBetSlipCartWidget();
       document.querySelectorAll('.js-equity-net-badge').forEach(el => el.textContent = `${netUnits >= 0 ? '+' : ''}${netUnits.toFixed(2)}u`);
       document.querySelectorAll('.js-equity-peak-badge').forEach(el => el.textContent = `Peak: ${peakUnits >= 0 ? '+' : ''}${peakUnits.toFixed(2)}u`);
 
-      if (curveHost) {
+      if (curveHost || altCurveHosts.length) {
         const W = 580, H = 152, pL = 36, pR = 16, pT = 16, pB = 24;
         const vals = series.map(s => s.val);
         const minV = Math.min(0, ...vals) - 1;
@@ -13329,11 +13306,11 @@ updateBetSlipCartWidget();
             }).join('')}
           </svg>
         `;
-        curveHost.innerHTML = eqSvgMarkup;
+        if (curveHost) curveHost.innerHTML = eqSvgMarkup;
         document.querySelectorAll('.js-equity-curve-host').forEach(el => el.innerHTML = eqSvgMarkup);
       }
 
-      if (donutHost) {
+      if (donutHost || altDonutHosts.length) {
         const activeRows = rows.filter(r => r.result !== 'VOID');
         const clvStats = window.summarizePortfolioNoVigClv(activeRows);
         const strictPct = clvStats.strictBeatRatePct;
@@ -13350,7 +13327,7 @@ updateBetSlipCartWidget();
             <text x="58" y="80" fill="#38BDF8" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">${avgDeltaSign}${clvStats.avgClvDeltaPct.toFixed(2)}% AVG</text>
           </svg>
         `;
-        donutHost.innerHTML = donutSvgMarkup;
+        if (donutHost) donutHost.innerHTML = donutSvgMarkup;
         document.querySelectorAll('.js-clv-donut-host').forEach(el => el.innerHTML = donutSvgMarkup);
         const foot = document.getElementById('clvDonutFooterMeta');
         if (foot) {
@@ -13572,6 +13549,147 @@ updateBetSlipCartWidget();
         </div>
       `).join('');
     };
+
+    
+    // === AUTOMATIC DYNAMIC PRIOR-DAY WIN BANNER ENGINE ===
+    const DYNAMIC_WIN_BANNER_THRESHOLDS = {
+      minNetUnitsDay: 3.00,
+      minSgpOdds: 250,
+      minMoonshotOdds: 1000
+    };
+
+    function getPriorIsoDate(isoDateStr) {
+      const m = String(isoDateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return '';
+      const dt = new Date(Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10)));
+      dt.setUTCDate(dt.getUTCDate() - 1);
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function parseAmericanOddsNum(oddsVal) {
+      if (typeof oddsVal === 'number' && !isNaN(oddsVal)) return oddsVal;
+      const m = String(oddsVal || '').match(/([+-]?\d+)/);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    window.evaluatePriorDayWinBanner = function(ledgerOverride, slateDateOverride) {
+      const slateDate = slateDateOverride || (typeof CURRENT_SLATE_DATE === 'string' ? CURRENT_SLATE_DATE : '');
+      const priorDate = getPriorIsoDate(slateDate);
+      const rows = Array.isArray(ledgerOverride)
+        ? ledgerOverride
+        : ((state && Array.isArray(state.ledger) && state.ledger.length) ? state.ledger : (typeof INITIAL_LEDGER !== 'undefined' ? INITIAL_LEDGER : []));
+
+      const yRows = rows.filter(r => r && String(r.date || '') === priorDate);
+      if (!priorDate || yRows.length === 0) {
+        return { qualify: false, priorDate, netUnits: 0, triggers: [], topHit: null };
+      }
+
+      const netUnits = +yRows.reduce((acc, r) => acc + (Number(r.units) || 0), 0).toFixed(2);
+      const triggers = [];
+      let topHit = null;
+
+      // Threshold 3 (Highest priority): +1000+ Moonshot / Lotto Win
+      const moonWins = yRows.filter(r => {
+        if (r.result !== 'WON') return false;
+        const cat = String(r.category || '').toUpperCase();
+        const txt = `${r.player || ''} ${r.prop || ''}`.toLowerCase();
+        const odds = parseAmericanOddsNum(r.odds);
+        return (cat.includes('MOONSHOT') || txt.includes('moonshot') || txt.includes('lotto')) && odds >= DYNAMIC_WIN_BANNER_THRESHOLDS.minMoonshotOdds;
+      }).sort((a, b) => parseAmericanOddsNum(b.odds) - parseAmericanOddsNum(a.odds));
+
+      if (moonWins.length > 0) {
+        const best = moonWins[0];
+        triggers.push({ type: 'MOONSHOT', label: `🚀 +${parseAmericanOddsNum(best.odds)} Moonshot Hit`, detail: `${best.player} (${best.odds})` });
+        topHit = topHit || best;
+      }
+
+      // Threshold 2: +250+ SGP / Parlay Win
+      const sgpWins = yRows.filter(r => {
+        if (r.result !== 'WON') return false;
+        const cat = String(r.category || '').toUpperCase();
+        const txt = `${r.player || ''} ${r.prop || ''}`.toLowerCase();
+        const odds = parseAmericanOddsNum(r.odds);
+        return (cat.includes('PARLAY') || cat.includes('SGP') || txt.includes('sgp') || txt.includes('parlay')) && odds >= DYNAMIC_WIN_BANNER_THRESHOLDS.minSgpOdds;
+      }).sort((a, b) => parseAmericanOddsNum(b.odds) - parseAmericanOddsNum(a.odds));
+
+      if (sgpWins.length > 0) {
+        const best = sgpWins[0];
+        triggers.push({ type: 'SGP', label: `🎯 +${parseAmericanOddsNum(best.odds)} SGP Cashed`, detail: `${best.player} (+${Number(best.units || 0).toFixed(2)}u)` });
+        topHit = topHit || best;
+      }
+
+      // Threshold 1: +3.00u+ Net Day
+      if (netUnits >= DYNAMIC_WIN_BANNER_THRESHOLDS.minNetUnitsDay) {
+        triggers.push({ type: 'BIG_DAY', label: `🔥 +${netUnits.toFixed(2)}u Verified Day`, detail: `${yRows.filter(r => r.result === 'WON').length}-${yRows.filter(r => r.result === 'LOST').length} graded on ${priorDate}` });
+      }
+
+      return {
+        qualify: triggers.length > 0,
+        priorDate,
+        netUnits,
+        triggers,
+        topHit,
+        winsCount: yRows.filter(r => r.result === 'WON').length,
+        lossesCount: yRows.filter(r => r.result === 'LOST').length
+      };
+    };
+
+    window.dismissDynamicPriorDayWinBanner = function() {
+      const el = document.getElementById('dynamicPriorDayWinBanner');
+      if (el) el.classList.add('hidden');
+      try {
+        localStorage.setItem(`sharpslate_win_banner_dismissed_${CURRENT_SLATE_DATE}`, '1');
+      } catch (e) {}
+    };
+
+    window.renderDynamicPriorDayWinBanner = function() {
+      const el = document.getElementById('dynamicPriorDayWinBanner');
+      if (!el) return;
+
+      let dismissed = false;
+      try {
+        dismissed = localStorage.getItem(`sharpslate_win_banner_dismissed_${CURRENT_SLATE_DATE}`) === '1';
+      } catch (e) {}
+
+      const res = window.evaluatePriorDayWinBanner();
+      if (!res.qualify || dismissed) {
+        el.innerHTML = '';
+        el.classList.add('hidden');
+        return;
+      }
+
+      const primary = res.triggers[0];
+      const badgesHtml = res.triggers.map(t =>
+        `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/45 font-mono-code font-extrabold text-[10px]">${t.label}</span>`
+      ).join('');
+
+      el.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-emerald-400 text-slate-950 font-mono-code font-black text-[9.5px] uppercase tracking-wider">Verified Yesterday (${res.priorDate})</span>
+              ${badgesHtml}
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-white truncate">
+              ${primary.detail} <span class="text-slate-300 font-normal">• Auto-expires next morning at Pulse 1</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="if(typeof switchTab==='function') switchTab('recap');" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-extrabold text-[11px] cursor-pointer transition">
+              📰 View Audit
+            </button>
+            <button type="button" onclick="if(typeof window.openWinReceiptModal==='function') window.openWinReceiptModal('RECEIPT');" class="px-2.5 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-[11px] cursor-pointer transition">
+              🧾 Win Receipt
+            </button>
+            <button type="button" onclick="window.dismissDynamicPriorDayWinBanner()" class="w-7 h-7 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-400 hover:text-white border border-white/10 flex items-center justify-center text-xs cursor-pointer transition" title="Dismiss banner for today" aria-label="Dismiss banner">
+              ✕
+            </button>
+          </div>
+        </div>
+      `;
+      el.classList.remove('hidden');
+    };
+    // === END AUTOMATIC DYNAMIC PRIOR-DAY WIN BANNER ENGINE ===
 
     function renderLedgerTab() {
       state.ledger = deduplicateLedgerArray(state.ledger);
@@ -14565,6 +14683,7 @@ updateBetSlipCartWidget();
         const homeMargin = +(g.modelHomeScore - g.modelAwayScore).toFixed(1);
         if (homeMargin >= 0) {
           g.modelSpread = `${g.homeAbbr} -${Math.abs(homeMargin).toFixed(1)}`;
+          document.querySelectorAll('.js-clv-footer-host').forEach(el => el.innerHTML = foot.innerHTML);
         } else {
           g.modelSpread = `${g.awayAbbr} -${Math.abs(homeMargin).toFixed(1)}`;
         }
