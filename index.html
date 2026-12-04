@@ -3033,6 +3033,51 @@ body { font-variant-numeric: tabular-nums; }
           </div>
         </div>
       </div>
+
+      <!-- ⚡ LIVE API +EV SCANNER (Surfaces newly scored plays straight from /api/props/scored) -->
+      <div id="liveApiEvScannerCard" class="glass-card rounded-2xl p-4 sm:p-5 border border-cyan-500/35 bg-gradient-to-br from-slate-950 via-slate-950 to-cyan-950/20 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/45 font-mono-code font-extrabold text-[10px] uppercase">⚡ Live API +EV Scanner</span>
+              <span id="liveApiAutoSyncStatusPill" class="px-2.5 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-white/10 font-mono-code font-bold text-[10px]">🟡 Auto-Sync Standby</span>
+              <span id="liveApiScannerCountBadge" class="text-[11px] font-mono-code text-emerald-300 font-bold">0 Live Plays</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">Real-Time +EV Plays from Live Odds &amp; Scoring API</h3>
+            <p class="text-xs text-slate-300">Auto-refreshes silently in the background on load without blocking the board. Highlights newly discovered +EV lines not yet on your static VIP card.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <select id="liveEvMinFilter" onchange="window.renderLiveApiEvScanner()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-white/15 text-[11px] text-white font-mono-code cursor-pointer">
+              <option value="0">All Scored</option>
+              <option value="2" selected>EV ≥ +2.0%</option>
+              <option value="4">EV ≥ +4.0%</option>
+              <option value="6">EV ≥ +6.0%</option>
+            </select>
+            <select id="liveEvStatFilter" onchange="window.renderLiveApiEvScanner()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-white/15 text-[11px] text-white font-mono-code cursor-pointer">
+              <option value="ALL">All Stats</option>
+              <option value="PTS">PTS</option>
+              <option value="REB">REB</option>
+              <option value="AST">AST</option>
+              <option value="3PM">3PM</option>
+              <option value="PRA">PRA</option>
+            </select>
+            <button type="button" id="liveEvNewOnlyBtn" onclick="window.toggleLiveEvNewOnly()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-white/15 font-mono-code font-bold text-[11px] cursor-pointer transition">
+              🆕 New Only: OFF
+            </button>
+            <button type="button" id="liveEvManualRefreshBtn" onclick="window.runSilentBackgroundAutoSync(true)" class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-[11px] cursor-pointer transition flex items-center gap-1">
+              <i id="liveEvRefreshIcon" class="fa-solid fa-rotate text-[10px]"></i>
+              <span>Scan Now</span>
+            </button>
+          </div>
+        </div>
+        <div id="liveApiEvScannerGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+          <div class="col-span-full rounded-xl border border-white/10 bg-slate-900/60 p-4 text-xs text-slate-300 flex items-center justify-between gap-2">
+            <span>⏳ Connecting to live scoring feed (<code class="text-cyan-300">/api/props/scored</code>) in the background...</span>
+            <button type="button" onclick="window.runSilentBackgroundAutoSync(true)" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 font-bold text-[11px] cursor-pointer">Refresh</button>
+          </div>
+        </div>
+      </div>
+
     </section>
 
     <!-- ==========================================
@@ -15009,6 +15054,284 @@ updateBetSlipCartWidget();
       return updatedCount;
     };
 
+
+    // =========================================================================
+    // SILENT BACKGROUND AUTO-SYNC + LIVE API +EV SCANNER (/api/props/scored)
+    // =========================================================================
+    state.liveEvScannerPlays = state.liveEvScannerPlays || [];
+    state.liveEvNewOnly = false;
+    state.liveApiSyncState = 'STANDBY';
+    state.liveApiLastSyncStr = '';
+    window.__LIVE_API_COLD_RETRY_SCHEDULED = false;
+
+    window.toggleLiveEvNewOnly = function() {
+      state.liveEvNewOnly = !state.liveEvNewOnly;
+      const btn = document.getElementById('liveEvNewOnlyBtn');
+      if (btn) {
+        btn.textContent = state.liveEvNewOnly ? '🆕 New Only: ON' : '🆕 New Only: OFF';
+        btn.className = state.liveEvNewOnly
+          ? 'px-2.5 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/45 font-mono-code font-extrabold text-[11px] cursor-pointer transition'
+          : 'px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-white/15 font-mono-code font-bold text-[11px] cursor-pointer transition';
+      }
+      window.renderLiveApiEvScanner();
+    };
+
+    window.logLiveEvScannerBet = function(idx) {
+      const list = window.__LAST_RENDERED_LIVE_EV || [];
+      const item = list[idx];
+      if (!item) return;
+      const betKey = `LIVE_EV::${item.player}::${item.stat}::${item.line}`;
+      if (typeof state.mySavedBets === 'object' && state.mySavedBets !== null) {
+        const vKey = `${CURRENT_SLATE_DATE}::${betKey}`;
+        state.mySavedBets[vKey] = {
+          vKey,
+          betKey,
+          slateDate: CURRENT_SLATE_DATE,
+          category: 'LIVE_API_EV',
+          player: item.player,
+          title: `${item.player} ${item.side} ${item.line} ${item.stat} (${item.oddsStr})`,
+          odds: item.oddsStr,
+          units: item.units || 0.5,
+          savedAt: new Date().toISOString()
+        };
+        try { localStorage.setItem(MY_BETS_STORAGE_KEY, JSON.stringify(state.mySavedBets)); } catch (e) {}
+      }
+      if (typeof renderMyBetsTab === 'function') renderMyBetsTab();
+      if (typeof showToast === 'function') {
+        showToast(`✅ Logged ${item.player} ${item.side} ${item.line} ${item.stat} to My Bets!`, 'emerald');
+      }
+    };
+
+    window.setLiveApiStatusPill = function(mode, detail) {
+      state.liveApiSyncState = mode;
+      const pill = document.getElementById('liveApiAutoSyncStatusPill');
+      if (!pill) return;
+      if (mode === 'SYNCING') {
+        pill.textContent = detail || '🟡 Background Syncing...';
+        pill.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40 font-mono-code font-bold text-[10px]';
+      } else if (mode === 'LIVE') {
+        pill.textContent = detail || `🟢 Live API Synced (${state.liveApiLastSyncStr})`;
+        pill.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/45 font-mono-code font-extrabold text-[10px]';
+      } else if (mode === 'WAKING') {
+        pill.textContent = detail || '⏳ Waking Render API (Auto-Retry 20s)';
+        pill.className = 'px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/35 font-mono-code font-bold text-[10px]';
+      } else {
+        pill.textContent = detail || '⚪ Standby • Click Scan Now';
+        pill.className = 'px-2.5 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-white/10 font-mono-code font-bold text-[10px]';
+      }
+    };
+
+    window.normalizeScoredPropRow = function(sp) {
+      if (!sp || !sp.player) return null;
+      const lineNum = Number(sp.line);
+      const rawOddsVal = sp.baseOdds ?? sp.best_odds ?? sp.odds ?? sp.price;
+      const rawOdds = Number(rawOddsVal);
+      const oddsNum = Number.isFinite(rawOdds) && rawOdds !== 0 ? rawOdds : -110;
+      const oddsStr = oddsNum > 0 ? `+${oddsNum}` : `${oddsNum}`;
+      const implied = typeof oddsToImpliedProb === 'function' ? oddsToImpliedProb(oddsNum) : (oddsNum < 0 ? (-oddsNum / (-oddsNum + 100)) * 100 : (100 / (oddsNum + 100)) * 100);
+      const rawTrue = sp.trueProb ?? sp.true_prob ?? sp.modelProb ?? sp.model_prob;
+      const trueProbNum = Number.isFinite(Number(rawTrue)) ? (Number(rawTrue) <= 1 ? Number(rawTrue) * 100 : Number(rawTrue)) : implied;
+      const rawEv = sp.evPct ?? sp.ev_pct ?? sp.ev;
+      const evNum = Number.isFinite(Number(rawEv)) ? Number(rawEv) : +(trueProbNum - implied).toFixed(1);
+      const statStr = String(sp.stat || sp.market || 'PTS').toUpperCase();
+      const sideStr = String(sp.side || 'OVER').toUpperCase();
+      const bookKey = String(sp.bestBook || sp.best_book || sp.book || 'fanduel').toLowerCase();
+      const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const existingKeys = new Set([
+        ...(state.props || []).map(x => `${norm(x.player)}::${String(x.stat || '').toUpperCase()}`),
+        ...(state.bubbleWatchlist || []).map(x => `${norm(x.player)}::${String(x.stat || '').toUpperCase()}`)
+      ]);
+      const isNew = !existingKeys.has(`${norm(sp.player)}::${statStr}`);
+      return {
+        player: String(sp.player),
+        team: String(sp.team || '').toUpperCase(),
+        opp: String(sp.opp || '').toUpperCase(),
+        matchup: String(sp.matchup || (sp.team && sp.opp ? `${sp.team} vs ${sp.opp}` : 'Live Slate')),
+        stat: statStr,
+        side: sideStr,
+        line: Number.isFinite(lineNum) ? lineNum : 0,
+        oddsNum,
+        oddsStr,
+        bookKey,
+        implied: +implied.toFixed(1),
+        trueProb: +trueProbNum.toFixed(1),
+        evPct: +evNum.toFixed(1),
+        units: Number(sp.units) > 0 ? Number(sp.units) : (evNum >= 6 ? 1.0 : 0.5),
+        gateStatus: String(sp.gateStatus || (evNum >= 4 ? 'QUALIFIED' : 'WATCH')),
+        isNew
+      };
+    };
+
+    window.renderLiveApiEvScanner = function() {
+      const grid = document.getElementById('liveApiEvScannerGrid');
+      const countBadge = document.getElementById('liveApiScannerCountBadge');
+      if (!grid) return;
+
+      const minEvEl = document.getElementById('liveEvMinFilter');
+      const statEl = document.getElementById('liveEvStatFilter');
+      const minEv = minEvEl ? parseFloat(minEvEl.value || '0') : 0;
+      const statFilter = statEl ? String(statEl.value || 'ALL').toUpperCase() : 'ALL';
+
+      const allNormalized = (state.liveEvScannerPlays || [])
+        .map(window.normalizeScoredPropRow)
+        .filter(Boolean)
+        .sort((a, b) => b.evPct - a.evPct);
+
+      const filtered = allNormalized.filter(item => {
+        if (item.evPct < minEv) return false;
+        if (statFilter !== 'ALL' && item.stat !== statFilter) return false;
+        if (state.liveEvNewOnly && !item.isNew) return false;
+        return true;
+      });
+
+      window.__LAST_RENDERED_LIVE_EV = filtered;
+      if (countBadge) {
+        const newCnt = filtered.filter(x => x.isNew).length;
+        countBadge.textContent = `${filtered.length} Live Plays${newCnt > 0 ? ` (${newCnt} New)` : ''}`;
+      }
+
+      if (filtered.length === 0) {
+        const msg = allNormalized.length === 0
+          ? (state.liveApiSyncState === 'WAKING'
+              ? '⏳ Render backend is waking up from sleep (~20s) — background auto-retry is scheduled automatically.'
+              : '📡 Background auto-sync is ready. Newly scored +EV plays from /api/props/scored will appear here as soon as the live feed responds.')
+          : 'No live API plays match the active EV% or Stat filter. Lower the Min EV filter to see all scored lines.';
+        grid.innerHTML = `
+          <div class="col-span-full rounded-xl border border-white/10 bg-slate-900/60 p-4 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+            <span>${msg}</span>
+            <button type="button" onclick="window.runSilentBackgroundAutoSync(true)" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 font-bold text-[11px] cursor-pointer">Scan Now</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.slice(0, 12).map((item, idx) => {
+        const bookUrl = typeof getSportsbookDeepLink === 'function' ? getSportsbookDeepLink(item.bookKey) : '#';
+        const evBadgeClass = item.evPct >= 5
+          ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/50'
+          : (item.evPct >= 2 ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/40' : 'bg-slate-800 text-slate-300 border-white/10');
+        return `
+          <div class="rounded-2xl p-3.5 bg-slate-950/90 border ${item.isNew ? 'border-cyan-400/45' : 'border-white/10'} flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-extrabold text-sm text-white truncate">${item.player}</span>
+                    ${item.isNew
+                      ? '<span class="px-1.5 py-0.5 rounded bg-cyan-500/25 text-cyan-200 border border-cyan-400/45 font-mono-code font-extrabold text-[9px]">🆕 NEW EDGE</span>'
+                      : '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-mono-code font-bold text-[9px]">✅ ON CARD</span>'}
+                  </div>
+                  <div class="text-[10px] font-mono-code text-slate-400">${item.matchup} • ${item.bookKey.toUpperCase()}</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-lg border font-mono-code font-black text-xs shrink-0 ${evBadgeClass}">${item.evPct >= 0 ? '+' : ''}${item.evPct.toFixed(1)}% EV</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-white/8 font-mono-code text-xs">
+                <span class="font-extrabold ${item.side === 'UNDER' ? 'text-rose-300' : 'text-emerald-300'}">${item.side} ${item.line} ${item.stat}</span>
+                <span class="font-bold text-white">${item.oddsStr}</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-mono-code text-slate-300">
+                <span>Model <strong class="text-emerald-300">${item.trueProb.toFixed(1)}%</strong></span>
+                <span>Book <strong class="text-slate-200">${item.implied.toFixed(1)}%</strong></span>
+                <span>Stake <strong class="text-amber-300">${item.units.toFixed(1)}u</strong></span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 pt-1 border-t border-white/8">
+              <button type="button" onclick="window.logLiveEvScannerBet(${idx})" class="flex-1 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-cyan-500/20 text-cyan-200 border border-white/10 font-extrabold text-[11px] cursor-pointer transition">
+                + Log Bet
+              </button>
+              <a href="${bookUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] transition no-underline">
+                Bet ↗
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.runSilentBackgroundAutoSync = async function(isManual = false) {
+      const refIcon = document.getElementById('liveEvRefreshIcon');
+      if (refIcon) refIcon.classList.add('fa-spin');
+      window.setLiveApiStatusPill('SYNCING', isManual ? '🟡 Scanning /api/props/scored...' : '🟡 Silent Auto-Sync...');
+
+      const sportParam = (state && state.activeSport === 'NFL') ? 'nfl' : 'nba';
+      const scoredUrl = `${RENDER_SCORED_PROPS_ENDPOINT}?sport=${sportParam}`;
+      const oddsUrl = `${RENDER_LIVE_ODDS_ENDPOINT}?sport=${sportParam}&provider=auto`;
+
+      const fetchWithTimeout = async (url, ms) => {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+        try {
+          const res = await fetch(url, {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' },
+            signal: ctrl ? ctrl.signal : undefined
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      };
+
+      try {
+        const [scoredRes, oddsRes] = await Promise.allSettled([
+          fetchWithTimeout(scoredUrl, 16000),
+          fetchWithTimeout(oddsUrl, 16000)
+        ]);
+
+        let scoredList = [];
+        if (scoredRes.status === 'fulfilled' && scoredRes.value) {
+          const sv = scoredRes.value;
+          if (Array.isArray(sv)) scoredList = sv;
+          else if (Array.isArray(sv.scored_props)) scoredList = sv.scored_props;
+          else if (Array.isArray(sv.props)) scoredList = sv.props;
+          else if (Array.isArray(sv.data)) scoredList = sv.data;
+        }
+        if (scoredList.length === 0 && oddsRes.status === 'fulfilled' && oddsRes.value && Array.isArray(oddsRes.value.scored_props)) {
+          scoredList = oddsRes.value.scored_props;
+        }
+
+        const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (scoredList.length > 0) {
+          state.liveEvScannerPlays = scoredList;
+          state.liveApiLastSyncStr = nowStr;
+          const updatedCards = typeof window.applyLiveScoredPropsPayload === 'function'
+            ? window.applyLiveScoredPropsPayload(scoredList)
+            : 0;
+          if (updatedCards > 0 && typeof renderVipPropsBoard === 'function') renderVipPropsBoard();
+          window.setLiveApiStatusPill('LIVE', `🟢 Live API Synced (${nowStr})`);
+          window.renderLiveApiEvScanner();
+          if (isManual && typeof showToast === 'function') {
+            showToast(`⚡ Live API synced: ${scoredList.length} scored plays (${updatedCards} cards refreshed)`, 'emerald');
+          }
+        } else if (oddsRes.status === 'fulfilled' && oddsRes.value && oddsRes.value.ok) {
+          state.liveApiLastSyncStr = nowStr;
+          window.setLiveApiStatusPill('LIVE', `🟢 Odds Feed Live (${nowStr})`);
+          window.renderLiveApiEvScanner();
+          if (isManual && typeof showToast === 'function') {
+            showToast(`⚡ Live Odds connected (${sportParam.toUpperCase()}) — waiting for scored props.`, 'emerald');
+          }
+        } else {
+          throw new Error('Backend cold-start or empty response');
+        }
+      } catch (err) {
+        if (!window.__LIVE_API_COLD_RETRY_SCHEDULED && !isManual) {
+          window.__LIVE_API_COLD_RETRY_SCHEDULED = true;
+          window.setLiveApiStatusPill('WAKING', '⏳ Waking Render API (Auto-Retry 22s)');
+          window.renderLiveApiEvScanner();
+          setTimeout(() => { window.runSilentBackgroundAutoSync(false); }, 22000);
+        } else {
+          window.setLiveApiStatusPill('STANDBY', '⚪ API Standby • Click Scan Now');
+          window.renderLiveApiEvScanner();
+          if (isManual && typeof showToast === 'function') {
+            showToast('⏳ Render backend is waking up (~20s on free tier) — tap Scan Now again shortly.', 'amber');
+          }
+        }
+      } finally {
+        if (refIcon) refIcon.classList.remove('fa-spin');
+      }
+    };
+
     async function syncLiveOddsFeed() {
       const icon = document.getElementById('syncOddsIcon');
       const label = document.getElementById('syncOddsLabel');
@@ -15036,6 +15359,9 @@ updateBetSlipCartWidget();
           let scoredApplied = 0;
           if (Array.isArray(payload.scored_props) && payload.scored_props.length > 0) {
             scoredApplied = window.applyLiveScoredPropsPayload(payload.scored_props);
+            state.liveEvScannerPlays = payload.scored_props;
+            window.setLiveApiStatusPill('LIVE', `🟢 Live API Synced (${nowStr})`);
+            if (typeof window.renderLiveApiEvScanner === 'function') window.renderLiveApiEvScanner();
           }
           const extraMeta = scoredApplied > 0
             ? ` • ${payload.scored_props.length} v9.1 Scored (${scoredApplied} cards updated w/ Shin No-Vig)`
@@ -20287,10 +20613,19 @@ updateBetSlipCartWidget();
         `Foul Mult: ${fMult.toFixed(4)} | Stint Mult: ${sMult.toFixed(4)} | Vacuum: ${vMult.toFixed(4)} | Fatigue: ${bMult.toFixed(4)} → <span class="text-purple-300 font-bold">Composite: ${comp.toFixed(4)}x</span>`;
     };
 
-    if (document.readyState === 'loading') {
-      window.addEventListener('DOMContentLoaded', initAlphaPropApp);
-    } else {
+    function bootSharpSlateApp() {
       initAlphaPropApp();
+      if (typeof window.renderLiveApiEvScanner === 'function') window.renderLiveApiEvScanner();
+      setTimeout(() => {
+        if (typeof window.runSilentBackgroundAutoSync === 'function') {
+          window.runSilentBackgroundAutoSync(false);
+        }
+      }, 900);
+    }
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootSharpSlateApp);
+    } else {
+      bootSharpSlateApp();
     }
 
 
